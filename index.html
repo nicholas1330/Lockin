@@ -186,6 +186,42 @@ input{font:inherit;color:inherit;user-select:text;-webkit-user-select:text}
 .plates{display:flex;align-items:center;justify-content:center;gap:3px;margin:16px 0;min-height:90px}
 .plate{border-radius:4px;display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--onac)}
 .barbar{height:10px;width:60px;background:#9b97a6;border-radius:3px}
+.flame{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:var(--sh);font-size:17px}
+.flame b{font-size:17px;font-weight:800}
+.txtbtn{padding:9px 14px;border-radius:999px;background:var(--card);box-shadow:var(--sh);font-weight:700;color:var(--ac);font-size:15px}
+.callout{margin:10px 6px 0;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--ac) 12%,var(--card));color:var(--ac);font-weight:700;text-align:center;font-size:15px}
+.dia{width:13px;height:13px;transform:rotate(45deg);border-radius:3px;border:2px solid var(--mu2);display:inline-block;margin:0 2px}
+.dia.on{background:var(--ac);border-color:var(--ac)}
+.cal.sc .d{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1}
+.cal.sc .d em{font-style:normal;font-size:9px;height:9px}
+.cal.sc .d.s-t{background:var(--acg);color:#fff}
+.cal.sc .d.s-r{background:color-mix(in srgb,var(--ac) 14%,var(--card));color:var(--ac)}
+.cal.sc .d.s-j{background:color-mix(in srgb,var(--ac) 22%,var(--card));color:var(--ac)}
+.cal.sc .d.s-x{background:color-mix(in srgb,var(--down) 10%,var(--card));color:var(--down)}
+.rec.hl{background:var(--acg);color:#fff}.rec.hl .l,.rec.hl .s{color:rgba(255,255,255,.8)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:170px;position:relative;padding-top:18px}
+.bc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.bc i{width:100%;max-width:22px;border-radius:6px 6px 3px 3px;background:var(--acg);display:block;max-height:78%}
+.bv{font-size:10px;color:var(--mu);font-weight:700}
+.bl{font-size:10px;color:var(--mu2);font-weight:700;height:12px}
+.goal{position:absolute;left:0;right:0;border-top:2px dashed color-mix(in srgb,var(--ac) 45%,transparent)}
+.goal span{position:absolute;right:0;top:-16px;font-size:10px;color:var(--ac);font-weight:700}
+.hb{display:flex;align-items:center;gap:10px;margin:8px 0}
+.hn{width:62px;font-size:13px;font-weight:700;color:var(--mu)}
+.ht{flex:1;height:12px;border-radius:6px;background:var(--off);overflow:hidden}
+.ht i{display:block;height:100%;background:var(--acg);border-radius:6px}
+.hb b{width:28px;text-align:right;font-size:14px}
+.del{width:24px;height:24px;border-radius:50%;background:var(--down);color:#fff;font-weight:800;flex:none;line-height:1}
+.bk.off{opacity:.55}
+.chk2{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.chk2.ok{background:var(--acg);border:0;color:#fff}.chk2 svg{width:14px;height:14px}
+.bkh,.bkr{display:grid;grid-template-columns:22px 1fr 1fr 30px;gap:8px;align-items:center}
+.bkh span{font-size:11px;font-weight:700;color:var(--mu);text-align:center}
+.bkr{margin-bottom:6px}.bkr .n{color:var(--mu2);font-weight:700;font-size:13px;text-align:center}
+.bkr input{width:100%;min-width:0;text-align:center;border:0;outline:0;background:var(--card2);border-radius:10px;padding:9px 4px;font-size:17px;font-weight:800}
+.bkr input.w{color:var(--lb)}.bkr input.r{color:var(--rep)}
+.bkr .x{color:var(--mu2);font-size:14px}
+.addset{width:100%;padding:8px;border-radius:10px;border:1.5px dashed var(--line);color:var(--ac);font-weight:700;font-size:14px;margin-top:2px}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .confetti i{position:absolute;top:-20px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{top:110vh;transform:rotate(720deg) translateX(40px)}}
@@ -318,8 +354,8 @@ function seed(){
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.v)S=seed();
-const DEF={rest:120,step:5,bar:45,accent:'mauve',theme:'light',goal:4,celebrate:true};
-const ACCENTS={mauve:['Mauve','#7c3aed','#c14dff'],braise:['Braise','#ff5a36','#ff9a3d'],ocean:['Océan','#2f8cff','#5fd3ff'],violet:['Violet','#7b5cff','#c48bff'],rose:['Framboise','#ff3d7f','#ff8fb1'],or:['Or','#f5a524','#ffd860'],glace:['Glace','#9fb3c8','#e6eef7']};
+const DEF={rest:120,step:5,bar:45,accent:'mauve',theme:'light',restDays:3,celebrate:true};
+const ACCENTS={mauve:['Mauve','#7c3aed','#c14dff'],braise:['Braise','#ff5a36','#ff9a3d'],ocean:['Océan','#2f8cff','#5fd3ff'],indigo:['Indigo','#4f46e5','#818cf8'],rose:['Framboise','#ff3d7f','#ff8fb1'],or:['Or','#f5a524','#ffd860'],glace:['Glace','#9fb3c8','#e6eef7']};
 function applyAccent(){document.documentElement.dataset.theme=S.settings.theme;const a=ACCENTS[S.settings.accent]||ACCENTS.mauve,r=document.documentElement.style;r.setProperty('--ac',a[1]);r.setProperty('--ac2',a[2]);r.setProperty('--acg',`linear-gradient(135deg,${a[1]},${a[2]})`);document.querySelector('meta[name=theme-color]').setAttribute('content',S.settings.theme==='dark'?'#0d0e12':'#f5f4fa')}
 S.settings=Object.assign({},DEF,S.settings);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Mémoire pleine : exporte une sauvegarde')}}
@@ -371,7 +407,7 @@ function renderTabs(){
 function render(){
   const v=stack[stack.length-1];
   let h='';
-  if(v&&v.t==='ex')h=vEx(v.id);else if(v&&v.t==='list')h=vList(v.id);else if(v&&v.t==='all')h=vAll();
+  if(v&&v.t==='ex')h=vEx(v.id);else if(v&&v.t==='list')h=vList(v.id);else if(v&&v.t==='all')h=vAll();else if(v&&v.t==='bulk')h=vBulk();
   else h={today:vToday,lists:vLists,body:vBody,cal:vCal}[tab]();
   $('#app').innerHTML=h;renderTabs();renderRest();
 }
@@ -398,15 +434,6 @@ function endSession(at,silent){
 /* ============ Séries consécutives (semaines) ============ */
 function wkStart(d){d=new Date(d);d.setHours(12,0,0,0);d.setDate(d.getDate()-d.getDay());return dk(d)}
 function prevWk(k){const d=new Date(k+'T12:00');d.setDate(d.getDate()-7);return dk(d)}
-function streak(){
-  const c={};trainedDays().forEach(k=>{const w=wkStart(k+'T12:00');c[w]=(c[w]||0)+1});
-  const g=S.settings.goal,cur=wkStart(Date.now()),thisW=c[cur]||0;
-  let n=thisW>=g?1:0,w=prevWk(cur);while((c[w]||0)>=g){n++;w=prevWk(w)}
-  const ws=Object.keys(c).sort();let best=0,run=0,p=null;
-  ws.forEach(k=>{if(c[k]>=g){run=(p&&prevWk(k)===p)?run+1:1;p=k;best=Math.max(best,run)}else{run=0;p=null}});
-  return {n,thisW,g,best:Math.max(best,n)};
-}
-
 /* ============ Vue : Aujourd'hui ============ */
 function vToday(){
   const now=new Date();const wd=now.getDay();
@@ -429,8 +456,8 @@ function vToday(){
     h+=`<div class="hero"><div class="lbl">Pas de séance en cours</div><div class="clock" style="font-size:30px;letter-spacing:-.6px;margin:6px 0 16px">On lève quoi aujourd’hui ?</div>
     <button class="btn pri" onclick="pickStart()">Commencer une séance</button></div>`;
   }
-  const st=streak();
-  h+=`<div class="sec">Cette semaine</div><div class="card"><div class="streak"><div class="fl">🔥</div><div style="flex:1"><div class="n num">${st.n} semaine${st.n>1?'s':''} de suite</div><div class="s" style="color:var(--mu);font-size:13px">${st.thisW}/${st.g} séances cette semaine${st.thisW>=st.g?' · objectif atteint ✓':' · encore '+(st.g-st.thisW)}${st.best>st.n?' · record : '+st.best:''}</div><div class="prog"><i style="width:${Math.min(100,st.thisW/st.g*100)}%"></i></div></div></div><div class="week" style="margin-top:16px">${week}</div></div>`;
+  const z=dayStreak(),g=7-S.settings.restDays,thisW=[...days].filter(k=>wkStart(k+'T12:00')===wkStart(Date.now())).length;
+  h+=`<div class="sec">Cette semaine</div><button class="card" style="display:block;width:100%;text-align:left" onclick="streakSheet()"><div class="streak"><div class="fl">🔥</div><div style="flex:1"><div class="n num">${z.n} jour${z.n>1?'s':''} de série</div><div class="s" style="color:var(--mu);font-size:13px">${thisW}/${g} séances cette semaine · ${z.restLeft} repos restant${z.restLeft>1?'s':''}${z.jok?' · ◆ '+z.jok:''}</div><div class="prog"><i style="width:${Math.min(100,thisW/g*100)}%"></i></div></div><span class="chev">›</span></div><div class="week" style="margin-top:16px">${week}</div></button>`;
   // récupération
   const rec=recovery();const ready=Object.keys(MUSCLES).filter(m=>rec[m].st==='ok'&&rec[m].t).map(m=>MUSCLES[m]);
   const tired=Object.keys(MUSCLES).filter(m=>rec[m].st==='red').map(m=>MUSCLES[m]);
@@ -448,7 +475,8 @@ function exRowToday(id,sets){
 }
 function pickStart(){
   sheet('Commencer',`<div class="list">${S.lists.map(l=>`<button class="row" onclick="startSession('${l.id}')"><i class="bar" style="background:${l.color}"></i><div class="grow"><div class="t">${esc(l.name)}</div><div class="s">${l.ex.length} exercice${l.ex.length>1?'s':''}${lastDone(l)?' · '+lastDone(l):''}</div></div><span class="chev">›</span></button>`).join('')}</div>
-  <button class="btn" onclick="startSession()">Séance libre</button>`);
+  <button class="btn" style="margin-bottom:10px" onclick="startSession()">Séance libre</button>
+  <button class="btn ghost" onclick="bulkStart()">Ajouter une séance complète d’un coup</button>`);
 }
 function lastDone(l){const t=Math.max(0,...S.sessions.filter(s=>s.list===l.id).map(s=>s.start));return t?ago(t):''}
 function confirmEnd(){
@@ -457,14 +485,6 @@ function confirmEnd(){
 }
 
 /* ============ Vue : Séances (listes) ============ */
-function vLists(){
-  let h=`<div class="top"><h1>Séances</h1><button class="ib" onclick="editListSheet()">${IC.plus.replace('stroke-width="3"','stroke-width="2.4"')}</button></div>
-  <div class="list"><button class="row" onclick="push({t:'all'})"><i class="bar" style="background:var(--acg)"></i><div class="grow"><div class="t">Mes exercices</div><div class="s">Tous les exercices avec un historique</div></div><span class="r num">${Object.values(S.exercises).filter(e=>!e.lib||S.sets.some(s=>s.ex===e.id)).length}</span><span class="chev">›</span></button></div>
-  <div class="sec">Mes séances</div>`;
-  if(!S.lists.length)return h+`<div class="card empty"><b>Aucune séance</b>Crée ta première avec le +.</div>`;
-  h+='<div class="list">'+S.lists.map(l=>`<button class="row" onclick="push({t:'list',id:'${l.id}'})"><i class="bar" style="background:${l.color}"></i><div class="grow"><div class="t">${esc(l.name)}</div><div class="s">${l.note?esc(l.note)+' · ':''}${l.ex.length} exercice${l.ex.length>1?'s':''}${lastDone(l)?' · '+lastDone(l):''}</div></div><span class="chev">›</span></button>`).join('')+'</div>';
-  return h;
-}
 function exLine(id,extra){
   const e=S.exercises[id];if(!e)return'';
   const s=exSets(id);const g=s.length?groupDays(s)[0]:null;
@@ -541,8 +561,8 @@ function drawSearch(){
 function hl(name,words){let s=esc(name);if(!words.length)return s;return s}
 function pickEx(id){
   if(srch.mode==='list'){const l=S.lists.find(x=>x.id===srch.target);const i=l.ex.indexOf(id);if(i>=0)l.ex.splice(i,1);else l.ex.push(id);save();drawSearch();return}
+  if(srch.mode==='bulk'){closeSheet();return bulkAdd(id)}
   closeSheet();
-  if(srch.mode==='session'&&S.active){S.active.extra=S.active.extra||[];}
   push({t:'ex',id});
 }
 function newExSheet(name){
@@ -770,34 +790,39 @@ function recovery(){
 }
 const RC={red:'var(--red)',amb:'var(--amb)',ok:'var(--grn)',none:'var(--nomu)'};
 function bodySVG(side,rec){
-  // demi-corps gauche dessiné une fois, puis copié en miroir (axe x = 100)
+  // moitié gauche dessinée une fois puis copiée en miroir (axe x = 100) ; silhouette élancée
   const f=m=>`class="mu" style="fill:${RC[rec[m].st]}" onclick="muscleInfo('${m}')"`;
-  const sil=`M100 58 L90 58 Q86 66 70 70 Q50 74 43 88 Q38 104 38 124 Q36 142 33 160 Q28 186 25 212 Q22 228 18 240 Q20 250 30 248 Q34 236 36 224 Q42 196 48 172 Q52 152 56 134 Q60 150 62 168 Q63 186 60 204 Q56 236 58 268 Q60 290 64 304 Q60 330 64 360 Q66 380 68 394 Q60 404 64 410 L86 410 Q88 400 86 390 Q88 360 90 334 Q92 312 90 300 Q96 268 98 236 L100 228 Z`;
-  const head=`<ellipse cx="100" cy="32" rx="19" ry="23" class="sk"/><path d="M90 50 L110 50 L112 62 L88 62Z" class="sk"/>`;
-  let L,C='';
+  const sil=`M100 46 L93 46 Q92 54 91 58 Q84 63 68 66 Q55 69 51 80 Q47 92 47 106 Q46 124 44 140 Q42 156 40 170 Q37 190 35 206 Q33 216 30 224 Q26 234 29 240 Q33 242 36 236 L38 226 Q41 214 43 204 Q48 184 51 166 Q54 150 56 136 Q58 122 60 108 Q62 122 64 140 Q66 158 68 172 Q66 186 64 198 Q60 226 62 256 Q64 280 68 298 Q66 316 68 340 Q70 366 73 392 Q72 402 70 410 Q74 416 90 414 Q90 404 88 396 Q90 368 92 340 Q94 318 92 300 Q96 276 97 252 Q98 236 100 228 Z`;
+  let L;
   if(side==='front'){
-    L=`<path ${f('trapezes')} d="M90 60 Q84 66 70 71 L90 74 Z"/>
-    <path ${f('epaules')} d="M68 72 Q50 74 44 92 Q44 106 52 110 Q56 92 72 80 Z"/>
-    <path ${f('pecs')} d="M74 78 Q88 74 99 77 L99 110 Q84 117 68 108 Q60 96 74 78 Z"/>
-    <path ${f('biceps')} d="M44 110 Q38 126 40 148 Q46 154 52 148 Q57 128 54 112 Z"/>
-    <path ${f('avantbras')} d="M38 158 Q30 184 27 214 L35 217 Q44 190 50 160 Z"/>
-    <path ${f('obliques')} d="M66 114 Q74 120 84 118 L84 186 Q72 180 66 162 Q63 136 66 114 Z"/>
-    <rect ${f('abdos')} x="87" y="117" width="12" height="15" rx="4"/><rect ${f('abdos')} x="87" y="135" width="12" height="15" rx="4"/><rect ${f('abdos')} x="87" y="153" width="12" height="15" rx="4"/><path ${f('abdos')} d="M87 171 L99 171 L99 200 Q92 196 88 188 Z"/>
-    <path ${f('adducteurs')} d="M90 222 L99 230 L97 268 Q90 254 90 222 Z"/>
-    <path ${f('quads')} d="M64 208 Q58 244 63 288 Q74 300 86 292 Q92 256 89 222 Q80 208 64 208 Z"/>
-    <path ${f('mollets')} d="M66 314 Q62 342 70 380 L79 380 Q82 344 78 314 Z"/>`;
+    L=`<path ${f('trapezes')} d="M91 59 Q85 64 72 67 Q84 70 91 68 Z"/>
+    <path ${f('epaules')} d="M69 68 Q56 70 52 82 Q50 94 54 104 Q58 92 66 84 Q72 78 76 74 Z"/>
+    <path ${f('pecs')} d="M78 73 Q90 70 99 72 L99 100 Q88 106 76 102 Q66 98 62 92 Q66 80 78 73 Z"/>
+    <path ${f('biceps')} d="M53 106 Q49 118 50 134 Q52 142 56 140 Q60 126 60 110 Q57 104 53 106 Z"/>
+    <path ${f('avantbras')} d="M48 148 Q43 168 40 198 L43 199 Q48 176 52 152 Z"/><path ${f('avantbras')} d="M53 150 Q49 172 45 200 L48 200 Q54 176 56 150 Z"/>
+    <path ${f('obliques')} d="M65 104 L71 107 L70 112 L65 110 Z M65 113 L72 116 L71 121 L65 119 Z M66 122 L73 125 L72 130 L66 128 Z"/>
+    <path ${f('obliques')} d="M75 108 Q80 112 85 112 L85 172 Q76 170 70 158 Q70 132 75 108 Z"/>
+    <rect ${f('abdos')} x="88" y="104" width="11" height="12" rx="3.5"/><rect ${f('abdos')} x="88" y="118" width="11" height="13" rx="3.5"/><rect ${f('abdos')} x="88" y="133" width="11" height="13" rx="3.5"/><path ${f('abdos')} d="M88 148 L99 148 L99 186 Q93 182 89 174 Z"/>
+    <path ${f('adducteurs')} d="M89 198 Q95 206 98 220 L96 254 Q91 236 88 214 Z"/>
+    <path ${f('quads')} d="M67 196 Q62 226 64 262 Q66 276 71 280 Q71 240 75 206 Z"/>
+    <path ${f('quads')} d="M76 200 Q72 236 74 278 Q79 286 84 280 Q88 244 86 210 Q82 202 76 200 Z"/>
+    <path ${f('quads')} d="M87 246 Q90 266 86 284 Q91 288 94 280 Q95 262 91 248 Z"/>
+    <path ${f('mollets')} d="M71 306 Q69 336 74 380 L78 380 Q78 340 76 306 Z"/><path ${f('mollets')} d="M86 310 Q91 334 88 368 L84 368 Q86 340 82 310 Z"/>`;
   }else{
-    L=`<path ${f('trapezes')} d="M100 60 L100 124 Q92 100 78 84 Q72 76 66 72 Q86 68 92 60 Z"/>
-    <path ${f('epaules')} d="M66 73 Q50 74 44 92 Q44 106 52 110 Q58 92 74 82 Z"/>
-    <path ${f('dorsaux')} d="M74 88 Q60 108 66 148 Q80 160 98 164 L98 132 Q88 108 74 88 Z"/>
-    <path ${f('triceps')} d="M44 110 Q38 126 40 148 Q46 154 52 148 Q57 128 54 112 Z"/>
-    <path ${f('avantbras')} d="M38 158 Q30 184 27 214 L35 217 Q44 190 50 160 Z"/>
-    <path ${f('basdos')} d="M84 166 L99 168 L99 196 L82 192 Z"/>
-    <path ${f('fessiers')} d="M63 200 Q66 192 99 196 L99 236 Q80 244 66 232 Q59 216 63 200 Z"/>
-    <path ${f('ischios')} d="M64 240 Q60 264 64 294 Q75 302 85 296 Q91 268 92 242 Q78 248 64 240 Z"/>
-    <path ${f('mollets')} d="M64 310 Q58 334 66 360 Q74 366 81 358 Q85 332 81 308 Q72 302 64 310 Z"/>`;
+    L=`<path ${f('trapezes')} d="M100 50 L100 128 Q95 112 88 98 Q80 84 70 68 Q86 64 92 56 Z"/>
+    <path ${f('epaules')} d="M68 68 Q56 70 52 82 Q50 94 54 104 Q58 92 66 84 Q70 78 72 74 Z"/>
+    <path ${f('epaules')} d="M74 80 Q82 86 86 98 Q78 102 70 98 Q68 88 74 80 Z"/>
+    <path ${f('dorsaux')} d="M67 100 Q74 104 88 104 Q95 120 98 146 L98 160 Q84 160 74 148 Q65 128 67 100 Z"/>
+    <path ${f('triceps')} d="M53 106 Q49 118 50 134 Q52 142 56 140 Q60 126 60 110 Q57 104 53 106 Z"/>
+    <path ${f('avantbras')} d="M48 148 Q43 168 40 198 L43 199 Q48 176 52 152 Z"/><path ${f('avantbras')} d="M53 150 Q49 172 45 200 L48 200 Q54 176 56 150 Z"/>
+    <path ${f('obliques')} d="M70 152 Q78 162 86 164 L86 182 Q74 180 68 168 Z"/>
+    <path ${f('basdos')} d="M90 140 L98 142 L98 186 L89 182 Q87 160 90 140 Z"/>
+    <path ${f('fessiers')} d="M67 192 Q70 184 98 190 L98 226 Q82 232 70 222 Q64 208 67 192 Z"/>
+    <path ${f('ischios')} d="M68 230 Q64 254 68 284 L77 286 Q77 258 80 236 Q74 236 68 230 Z"/><path ${f('ischios')} d="M81 236 Q80 260 80 286 L88 286 Q94 260 94 234 Q88 238 81 236 Z"/>
+    <path ${f('mollets')} d="M69 302 Q65 324 70 348 Q75 352 79 346 Q80 324 79 300 Z"/><path ${f('mollets')} d="M81 300 Q84 322 84 346 Q89 350 92 342 Q94 320 88 302 Z"/>`;
   }
-  return `<svg viewBox="10 0 180 418"><g class="sk"><path d="${sil}"/><path d="${sil}" transform="matrix(-1 0 0 1 200 0)"/></g>${head}${L}<g transform="matrix(-1 0 0 1 200 0)">${L}</g></svg>`;
+  const M='transform="matrix(-1 0 0 1 200 0)"';
+  return `<svg viewBox="20 0 160 420"><g class="sk"><ellipse cx="100" cy="26" rx="14" ry="18"/><path d="M93 40 L107 40 L109 60 L91 60 Z"/><path d="${sil}"/><path d="${sil}" ${M}/></g>${L}<g ${M}>${L}</g></svg>`;
 }
 function vBody(){
   const rec=recovery();
@@ -831,23 +856,101 @@ function bw2(d){const i=$('#bwv');i.value=fmtW(Math.max(0,parseNum(i.value)+d*.2
 function saveBw(){const w=parseNum($('#bwv').value);if(!w)return;S.bw=S.bw.filter(x=>dk(x.t)!==today());S.bw.push({t:Date.now(),w});save();closeSheet();render()}
 
 /* ============ Calendrier ============ */
+/* ============ Série de jours (avec jours de repos et jokers) ============ */
+const JOKER_EVERY=12, JOKER_MAX=5, MILES=[7,14,30,60,90,120,180,270,365,500,730,1000];
+function dayStreak(){
+  const days=trainedDays(),allow=S.settings.restDays,st={},T=today();
+  const all=[...days].sort();
+  let n=0,best=0,jok=0,wk=0,used=0,start=null;
+  if(all.length){
+    const d=new Date(all[0]+'T12:00');
+    while(dk(d)<=T){
+      const k=dk(d);
+      if(d.getDay()===0)used=0;
+      if(days.has(k)){if(!n)start=k;n++;wk++;st[k]='t';if(wk%JOKER_EVERY===0)jok=Math.min(JOKER_MAX,jok+1)}
+      else if(k===T){st[k]='p'}
+      else if(!n){st[k]=''}
+      else if(used<allow){used++;n++;st[k]='r'}
+      else if(jok>0){jok--;n++;st[k]='j'}
+      else{n=0;st[k]='x';start=null}
+      best=Math.max(best,n);d.setDate(d.getDate()+1);
+    }
+  }
+  const next=MILES.find(m=>m>n)||n+100,prev=[0,...MILES].filter(m=>m<=n).pop();
+  return {n,best,jok,restLeft:Math.max(0,allow-used),allow,toJoker:JOKER_EVERY-wk%JOKER_EVERY,next,prev,st,start,workouts:wk};
+}
+function gauge(n,next){
+  const cx=160,cy=150,r=112,a0=135,span=270,p=Math.min(1,n/next);
+  const P=(a,rr)=>{const t=a*Math.PI/180;return [cx+rr*Math.cos(t),cy+rr*Math.sin(t)]};
+  const arc=(from,to,rr)=>{const [x1,y1]=P(from,rr),[x2,y2]=P(to,rr);return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${rr} ${rr} 0 ${to-from>180?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`};
+  const end=a0+span*Math.max(.001,p);
+  let ticks='';for(let i=0;i<=36;i++){const a=a0+span*i/36,[x1,y1]=P(a,r+24),[x2,y2]=P(a,r+(i%6?31:36));ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${a<=end?'var(--ac)':'var(--mu2)'}" stroke-width="${i%6?2:3}" stroke-linecap="round" opacity="${a<=end?1:.6}"/>`}
+  let seps='';for(let i=1;i<30;i++){const a=a0+span*i/30,[x1,y1]=P(a,r-16),[x2,y2]=P(a,r+16);seps+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--card)" stroke-width="2.5"/>`}
+  const [kx,ky]=P(end,r),[mx,my]=P(a0+span,r);
+  return `<svg viewBox="0 0 320 290" style="width:100%;max-width:340px;display:block;margin:0 auto">
+  <defs><linearGradient id="gg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--ac)"/><stop offset="1" style="stop-color:var(--ac2)"/></linearGradient>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--off)"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--card)" stroke-width="2"/></pattern></defs>
+  ${ticks}
+  <path d="${arc(a0,a0+span,r)}" fill="none" stroke="url(#hatch)" stroke-width="32"/>
+  <path d="${arc(a0,end,r)}" fill="none" stroke="url(#gg)" stroke-width="32" filter="url(#glow)" opacity=".45"/>
+  <path d="${arc(a0,end,r)}" fill="none" stroke="url(#gg)" stroke-width="32" stroke-linecap="round"/>
+  ${seps}
+  <circle cx="${kx}" cy="${ky}" r="20" style="fill:var(--ac)" opacity=".18"/><circle cx="${kx}" cy="${ky}" r="9" fill="#fff" style="stroke:var(--ac)" stroke-width="4"/>
+  <g transform="translate(${mx} ${my+6}) rotate(45)"><rect x="-11" y="-11" width="22" height="22" rx="4" style="fill:var(--card);stroke:var(--ac)" stroke-width="3"/><rect x="-4" y="-4" width="8" height="8" rx="1.5" style="fill:var(--ac)"/></g>
+  <text x="${mx}" y="${my+42}" text-anchor="middle" font-size="17" font-weight="800" style="fill:var(--ac)">${next}</text>
+  <text x="${P(a0,r)[0]}" y="${P(a0,r)[1]+40}" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--mu)">0</text>
+  <text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="76" font-weight="900" letter-spacing="-3" style="fill:var(--tx)">${n}</text>
+  <text x="${cx}" y="${cy+50}" text-anchor="middle" font-size="17" font-weight="600" style="fill:var(--mu)">jour${n>1?'s':''} de série</text></svg>`;
+}
+let stkMonth=0;
+function streakSheet(){
+  const z=dayStreak();
+  const bars=Array.from({length:z.allow},(_,i)=>`<i style="flex:1;height:8px;border-radius:4px;background:${i<z.restLeft?'var(--ac)':'url(#)'};${i<z.restLeft?'':'background:repeating-linear-gradient(45deg,var(--off) 0 4px,var(--card2) 4px 8px)'}"></i>`).join('');
+  const dia=Array.from({length:JOKER_MAX},(_,i)=>`<span class="dia ${i<z.jok?'on':''}"></span>`).join('');
+  sheet('Série d’entraînements',`<div class="card" style="padding:18px 12px 16px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--ac) 10%,transparent),transparent 60%),var(--card)">${gauge(z.n,z.next)}
+  <div class="callout">◆ Encore <b>${z.toJoker}</b> séance${z.toJoker>1?'s':''} pour gagner un joker</div></div>
+  <div class="recs"><div class="rec"><div class="l">Repos restants</div><div class="v num">${z.restLeft} <span style="font-size:13px;color:var(--mu);font-weight:600">cette semaine</span></div><div style="display:flex;gap:5px;margin-top:10px">${bars||'<span class="s">Aucun repos permis</span>'}</div></div>
+  <div class="rec"><div class="l">Jokers</div><div class="v num">${z.jok}</div><div style="display:flex;gap:6px;margin-top:10px">${dia}</div></div></div>
+  <div class="recs"><div class="rec"><div class="l">Meilleure série</div><div class="v num">${z.best} j</div></div><div class="rec"><div class="l">Prochain palier</div><div class="v num">${z.next} j</div><div class="s">encore ${z.next-z.n} jours</div></div></div>
+  <div id="stkcal"></div>
+  <div class="legend" style="flex-wrap:wrap;margin-top:6px"><span><i class="dot" style="background:var(--ac)"></i>Entraînement</span><span><i class="dot" style="background:color-mix(in srgb,var(--ac) 35%,var(--card))"></i>Repos</span><span>◆ Joker</span></div>
+  <div class="hint">Ta série compte chaque jour. Tu as droit à <b>${z.allow} jour${z.allow>1?'s':''} de repos par semaine</b> (réglable). Si tu en prends plus, un joker est utilisé ; sans joker, la série repart à 0. Tu gagnes un joker toutes les ${JOKER_EVERY} séances (max ${JOKER_MAX}).</div>`,{tall:1});
+  stkMonth=0;drawStkCal(z);
+}
+function drawStkCal(z){
+  z=z||dayStreak();const now=new Date(),m=new Date(now.getFullYear(),now.getMonth()+stkMonth,1),Y=m.getFullYear(),Mo=m.getMonth();
+  let h=`<div style="display:flex;align-items:center;margin:18px 4px 10px"><h3 style="flex:1;font-size:19px;font-weight:800;text-transform:capitalize">${m.toLocaleDateString('fr-CA',{month:'long',year:'numeric'})}</h3><button class="ib" style="width:34px;height:34px" onclick="stkMonth--;drawStkCal()">${IC.back}</button><button class="ib" style="width:34px;height:34px;margin-left:8px;${stkMonth>=0?'opacity:.3':''}" onclick="if(stkMonth<0){stkMonth++;drawStkCal()}">${IC.back.replace('<svg','<svg style="transform:scaleX(-1)"')}</button></div><div class="cal sc">${'DLMMJVS'.split('').map(x=>`<div class="h">${x}</div>`).join('')}`;
+  for(let j=0;j<m.getDay();j++)h+='<div></div>';
+  const nd=new Date(Y,Mo+1,0).getDate();
+  for(let d=1;d<=nd;d++){const k=Y+'-'+String(Mo+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),s=z.st[k]||'';
+    h+=`<div class="d s-${s||'n'} ${k===today()?'td':''} ${k>today()?'fu':''}"><span>${d}</span><em>${s==='t'?'●':s==='r'?'—':s==='j'?'◆':''}</em></div>`}
+  $('#stkcal').innerHTML=h+'</div>';
+}
+
+/* ============ Calendrier + Stats ============ */
+let calTab='cal';
 function vCal(){
+  const z=dayStreak();
+  let h=`<div class="top"><h1>${calTab==='cal'?'Calendrier':'Stats'}</h1><button class="flame" onclick="streakSheet()">🔥 <b class="num">${z.n}</b></button></div>
+  <div class="seg">${[['cal','Calendrier'],['stats','Stats']].map(([k,l])=>`<button class="${calTab===k?'on':''}" onclick="calTab='${k}';render()">${l}</button>`).join('')}</div>`;
+  return h+(calTab==='cal'?calView(z):statsView());
+}
+function calView(z){
   const days=trainedDays(),now=new Date();
   const cnt=n=>[...days].filter(k=>(now-new Date(k+'T00:00'))/DAY<n).length;
   const all=[...days].sort();const firstK=all[0];
   const weeks=firstK?Math.max(1,Math.min(12,(now-new Date(firstK))/DAY/7)):1;
-  const avg=cnt(84)/weeks;
-  let h=`<div class="top"><h1>Calendrier</h1></div>
-  <div class="statg"><div class="rec"><div class="l">7 derniers jours</div><div class="v num">${cnt(7)}</div></div><div class="rec"><div class="l">30 derniers jours</div><div class="v num">${cnt(30)}</div></div><div class="rec"><div class="l">Moy. / semaine</div><div class="v num">${avg.toFixed(1).replace('.',',')}</div></div></div>`;
+  let h=`<div class="statg"><div class="rec"><div class="l">7 derniers jours</div><div class="v num">${cnt(7)}</div></div><div class="rec"><div class="l">30 derniers jours</div><div class="v num">${cnt(30)}</div></div><div class="rec"><div class="l">Moy. / semaine</div><div class="v num">${(cnt(84)/weeks).toFixed(1).replace('.',',')}</div></div></div>`;
   const nm=firstK?Math.min(24,(now.getFullYear()-+firstK.slice(0,4))*12+now.getMonth()-(+firstK.slice(5,7)-1)+1):1;
   for(let i=0;i<Math.max(nm,2);i++){
     const m=new Date(now.getFullYear(),now.getMonth()-i,1),Y=m.getFullYear(),Mo=m.getMonth();
     const n=[...days].filter(k=>k.startsWith(Y+'-'+String(Mo+1).padStart(2,'0'))).length;
-    h+=`<div class="month"><h3>${m.toLocaleDateString('fr-CA',{month:'long',year:'numeric'})} <span style="color:var(--mu);font-size:14px;font-weight:600;text-transform:none">· ${n} séance${n>1?'s':''}</span></h3><div class="cal">${'DLMMJVS'.split('').map(x=>`<div class="h">${x}</div>`).join('')}`;
+    h+=`<div class="month"><h3>${m.toLocaleDateString('fr-CA',{month:'long',year:'numeric'})} <span style="color:var(--mu);font-size:14px;font-weight:600;text-transform:none">· ${n} séance${n>1?'s':''}</span></h3><div class="cal sc">${'DLMMJVS'.split('').map(x=>`<div class="h">${x}</div>`).join('')}`;
     for(let j=0;j<m.getDay();j++)h+='<div></div>';
     const nd=new Date(Y,Mo+1,0).getDate();
-    for(let d=1;d<=nd;d++){const k=Y+'-'+String(Mo+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');const fut=k>today();
-      h+=`<button class="d ${days.has(k)?'on':''} ${k===today()?'td':''} ${fut?'fu':''}" ${days.has(k)?`onclick="daySheet('${k}')"`:''}>${d}</button>`}
+    for(let d=1;d<=nd;d++){const k=Y+'-'+String(Mo+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');const fut=k>today(),s=z.st[k]||'';
+      h+=`<button class="d s-${s||'n'} ${k===today()?'td':''} ${fut?'fu':''}" ${fut?'':`onclick="daySheet('${k}')"`}><span>${d}</span><em>${s==='t'?'●':s==='r'?'—':s==='j'?'◆':''}</em></button>`}
     h+='</div></div>';
   }
   return h;
@@ -857,8 +960,99 @@ function daySheet(k){
   const by=new Map();sets.forEach(s=>{if(!by.has(s.ex))by.set(s.ex,[]);by.get(s.ex).push(s)});
   const ses=S.sessions.filter(s=>dk(s.start)===k);
   const d=ses.reduce((a,s)=>a+(s.end-s.start),0)||(sets.length>1?sets[sets.length-1].t-sets[0].t:0);
-  sheet(dayLabel(k),`<div class="hint">${sets.length} séries · ${fmtN(vol(sets))} lb${d?' · '+dur(d):''}</div><div class="list">${[...by.entries()].map(([id,a])=>`<button class="row" onclick="closeSheet();push({t:'ex',id:'${id}'})"><div class="grow"><div class="t">${esc(S.exercises[id]?.name||'?')}</div><div class="pills">${a.map(s=>`<span class="pill">${setTxt(s,kindOf(id))}</span>`).join('')}</div></div><span class="chev">›</span></button>`).join('')}</div>`);
+  sheet(dayLabel(k),(sets.length?`<div class="hint">${sets.length} séries · ${fmtN(vol(sets))} lb${d?' · '+dur(d):''}</div><div class="list">${[...by.entries()].map(([id,a])=>`<button class="row" onclick="closeSheet();push({t:'ex',id:'${id}'})"><div class="grow"><div class="t">${esc(S.exercises[id]?.name||'?')}</div><div class="pills">${a.map(s=>`<span class="pill">${setTxt(s,kindOf(id))}</span>`).join('')}</div></div><span class="chev">›</span></button>`).join('')}</div>`:`<div class="hint">Aucun entraînement ce jour-là.</div>`)+
+  `<button class="btn ${sets.length?'':'pri'}" onclick="bulkStart('${k}')">${IC.plus.replace('<svg','<svg width="18" height="18"')} Ajouter une séance complète ce jour-là</button>`);
 }
+function statsView(){
+  if(!S.sets.length)return `<div class="card empty"><b>Pas encore de stats</b>Importe ton historique ou fais ta première séance.</div>`;
+  const days=trainedDays(),now=Date.now(),work=S.sets.filter(s=>s.tag!=='w');
+  const total=vol(S.sets),fmtBig=v=>v>=1e6?(v/1e6).toFixed(2).replace('.',',')+' M':v>=1e4?Math.round(v/1e3)+' k':fmtN(v);
+  const pr30=S.sets.filter(s=>s.t>now-30*DAY&&prSet(s.ex).has(s.id)).length;
+  // 12 dernières semaines
+  const W=[];let k=wkStart(now);for(let i=0;i<12;i++){W.unshift(k);k=prevWk(k)}
+  const wDays=W.map(w=>[...days].filter(d=>wkStart(d+'T12:00')===w).length);
+  const wVol=W.map(w=>vol(S.sets.filter(s=>wkStart(s.t)===w)));
+  const bar=(vals,fmt,goal)=>{const mx=Math.max(...vals,goal||0,1);return `<div class="bars">${vals.map((v,i)=>`<div class="bc"><span class="bv num">${v?fmt(v):''}</span><i style="height:${Math.max(3,v/mx*100)}%;${i===vals.length-1?'':'opacity:.55'}"></i><span class="bl">${new Date(W[i]+'T12:00').getDate()}</span></div>`).join('')}${goal?`<div class="goal" style="bottom:calc(${goal/mx*100}% * .78 + 18px)"><span>objectif</span></div>`:''}</div>`};
+  // répartition par groupe (30 j)
+  const G={};Object.keys(GROUPS).forEach(g=>G[g]=0);
+  S.sets.filter(s=>s.t>now-30*DAY&&s.tag!=='w').forEach(s=>{const e=S.exercises[s.ex];if(!e)return;const g=Object.keys(GROUPS).find(g=>GROUPS[g].some(m=>(e.p||[]).includes(m)));if(g)G[g]++});
+  const gm=Math.max(...Object.values(G),1);
+  // plus grosses progressions (1RM estimé : 30 derniers jours vs 30-90 jours avant)
+  const prog=Object.values(S.exercises).filter(e=>(e.k||'')==='').map(e=>{const a=work.filter(s=>s.ex===e.id);const rec=a.filter(s=>s.t>now-30*DAY),old=a.filter(s=>s.t<=now-30*DAY&&s.t>now-120*DAY);if(!rec.length||!old.length)return null;const r=Math.max(...rec.map(s=>e1rm(s.w,s.reps))),o=Math.max(...old.map(s=>e1rm(s.w,s.reps)));return {e,r,o,p:(r-o)/o*100}}).filter(x=>x&&x.p>0.5).sort((a,b)=>b.p-a.p).slice(0,5);
+  const goal=7-S.settings.restDays;
+  let h=`<div class="recs"><div class="rec hl"><div class="l">Total soulevé</div><div class="v num">${fmtBig(total)} lb</div><div class="s">depuis le début</div></div><div class="rec"><div class="l">Séances</div><div class="v num">${days.size}</div><div class="s">${Math.round(S.sets.length/Math.max(1,days.size)*10)/10} séries en moyenne</div></div></div>
+  <div class="recs"><div class="rec"><div class="l">Records (30 j)</div><div class="v num">🏆 ${pr30}</div></div><div class="rec"><div class="l">Ce mois-ci</div><div class="v num">${fmtBig(vol(S.sets.filter(s=>dk(s.t).slice(0,7)===today().slice(0,7))))} lb</div></div></div>
+  <div class="sec">Séances par semaine</div><div class="card">${bar(wDays,v=>v,goal)}</div>
+  <div class="sec">Volume par semaine (lb)</div><div class="card">${bar(wVol,v=>v>=1000?Math.round(v/1000)+'k':v)}</div>
+  <div class="sec">Séries par groupe · 30 jours</div><div class="card">${Object.entries(G).sort((a,b)=>b[1]-a[1]).map(([g,v])=>`<div class="hb"><span class="hn">${g}</span><span class="ht"><i style="width:${v/gm*100}%"></i></span><b class="num">${v}</b></div>`).join('')}</div>`;
+  if(prog.length)h+=`<div class="sec">Plus grosses progressions 💪</div><div class="list">${prog.map(x=>`<button class="row" onclick="exTab='chart';chartM='orm';push({t:'ex',id:'${x.e.id}'})"><div class="grow"><div class="t">${esc(x.e.name)}</div><div class="s">1RM estimé : ${fmtW(x.o)} → ${fmtW(x.r)} lb</div></div><span class="up" style="font-weight:800">+${x.p.toFixed(0)} %</span></button>`).join('')}</div><div class="hint">Comparaison du dernier mois avec les 3 mois d’avant.</div>`;
+  return h;
+}
+
+/* ============ Ajouter une séance complète ============ */
+let BK=null;
+function bulkStart(day){
+  const k=day||today();
+  sheet('Ajouter une séance complète',`<div class="hint">Pour entrer d’un coup une séance faite sans l’app, ou recopier ta dernière séance.</div>
+  <div class="sec" style="margin-top:0">Quand</div><div class="btns" style="margin-bottom:6px"><input class="field" type="date" id="bkd" value="${k}" max="${today()}"><input class="field" type="time" id="bkt" value="${day&&day!==today()?'17:00':hm(Date.now()).replace(' h ',':')}"></div>
+  <div class="sec" style="margin-top:4px">Quelle séance</div><div class="list">${S.lists.map(l=>`<button class="row" onclick="bulkOpen('${l.id}')"><i class="bar" style="background:${l.color}"></i><div class="grow"><div class="t">${esc(l.name)}</div><div class="s">${l.ex.length} exercice${l.ex.length>1?'s':''}</div></div><span class="chev">›</span></button>`).join('')}<button class="row" onclick="bulkOpen()"><i class="bar" style="background:var(--mu2)"></i><div class="grow t">Séance libre</div><span class="chev">›</span></button></div>`);
+}
+function bulkOpen(listId){
+  const d=$('#bkd').value||today(),t=($('#bkt').value||'17:00').replace(/[^\d:]/g,'');
+  const l=S.lists.find(x=>x.id===listId);
+  BK={date:d,time:t,list:listId||null,items:[]};
+  (l?l.ex:[]).forEach(id=>bulkAdd(id,true));
+  closeSheet();push({t:'bulk'});
+}
+function bulkAdd(id,quiet){
+  if(BK.items.some(x=>x.ex===id))return;
+  const k=kindOf(id),last=groupDays(exSets(id))[0];
+  const sets=last?last.sets.filter(s=>s.tag!=='w').map(s=>({w:s.w||0,reps:s.reps||0,dur:s.dur||0,km:s.km||0})):[{w:0,reps:k===''||k==='bw'?10:0,dur:k==='cardio'?1800:k==='time'?60:0,km:0}];
+  BK.items.push({ex:id,on:true,sets:sets.length?sets:[{w:0,reps:10,dur:0,km:0}]});
+  if(!quiet)render();
+}
+function vBulk(){
+  if(!BK){stack.pop();return render()}
+  const l=S.lists.find(x=>x.id===BK.list);
+  let h=`<div class="top"><button class="ib" onclick="BK=null;pop()">${IC.back}</button><h2>${l?esc(l.name):'Séance libre'}</h2></div>
+  <div class="sub" style="margin-top:-6px">${dayLabel(BK.date)} à ${BK.time.replace(':',' h ')} · valeurs reprises de ta dernière fois, ajuste au besoin</div>`;
+  BK.items.forEach((it,i)=>{const e=S.exercises[it.ex];if(!e)return;const k=e.k||'',F=FIELDS[k];
+    h+=`<div class="card bk ${it.on?'':'off'}"><div style="display:flex;align-items:center;gap:10px;margin-bottom:${it.on?10:0}px"><button class="chk2 ${it.on?'ok':''}" onclick="BK.items[${i}].on=!BK.items[${i}].on;render()">${it.on?IC.check:''}</button><div class="t" style="flex:1;font-weight:700">${esc(e.name)}</div>${it.on?`<span class="s" style="color:var(--mu);font-size:13px">${it.sets.length} série${it.sets.length>1?'s':''}</span>`:''}</div>`;
+    if(it.on){h+=`<div class="bkh"><span></span>${F.map(f=>`<span>${f[1]}</span>`).join('')}<span></span></div>`;
+      it.sets.forEach((s,j)=>{h+=`<div class="bkr"><span class="n">${j+1}</span>${F.map(([f,,c])=>{const v=f==='min'?Math.round((s.dur||0)/60):s[f];return `<input class="num ${c}" inputmode="decimal" value="${f==='w'||f==='km'?fmtW(v||0):v||0}" onchange="bkSet(${i},${j},'${f}',this.value)">`}).join('')}<button class="x" onclick="BK.items[${i}].sets.splice(${j},1);render()">✕</button></div>`});
+      h+=`<button class="addset" onclick="const a=BK.items[${i}].sets;a.push({...(a[a.length-1]||{w:0,reps:10})});render()">+ Série</button>`}
+    h+='</div>'});
+  h+=`<button class="btn" style="margin-bottom:10px" onclick="openSearch('bulk')">${IC.search.replace('<svg','<svg width="18" height="18"')} Ajouter un exercice</button>
+  <button class="btn pri" onclick="bulkSave()">Enregistrer la séance</button>`;
+  return h;
+}
+function bkSet(i,j,f,v){const s=BK.items[i].sets[j],n=parseNum(v);if(f==='min')s.dur=Math.round(n*60);else if(f==='dur')s.dur=Math.round(n);else if(f==='reps')s.reps=Math.round(n);else s[f]=n}
+function bulkSave(){
+  const start=new Date(BK.date+'T'+(BK.time.length===5?BK.time:'17:00')).getTime();
+  if(isNaN(start))return toast('Date invalide');
+  const sid=uid();let t=start,n=0;
+  BK.items.filter(x=>x.on).forEach(it=>{it.sets.forEach(s=>{if(!(s.reps||s.dur))return;S.sets.push({id:uid(),ex:it.ex,t,reps:s.reps||0,w:s.w||0,dur:s.dur||0,km:s.km||0,tag:'',sid});t+=150000;n++});t+=120000});
+  if(!n)return toast('Aucune série à enregistrer');
+  S.sessions.push({id:sid,start,end:t,list:BK.list,n});save();
+  toast(n+' séries ajoutées 💪');BK=null;stack=[];tab='cal';calTab='cal';render();scrollTo(0,0);
+}
+
+/* ============ Séances : mode Modifier ============ */
+let listsEdit=false;
+function vLists(){
+  let h=`<div class="top"><h1>Séances</h1><button class="txtbtn" onclick="listsEdit=!listsEdit;render()">${listsEdit?'OK':'Modifier'}</button><button class="ib" onclick="editListSheet()">${IC.plus.replace('stroke-width="3"','stroke-width="2.4"')}</button></div>
+  ${listsEdit?'':`<div class="list"><button class="row" onclick="push({t:'all'})"><i class="bar" style="background:var(--acg)"></i><div class="grow"><div class="t">Mes exercices</div><div class="s">Tous les exercices avec un historique</div></div><span class="r num">${Object.values(S.exercises).filter(e=>!e.lib||S.sets.some(s=>s.ex===e.id)).length}</span><span class="chev">›</span></button></div>
+  <button class="btn" style="margin-bottom:4px" onclick="bulkStart()">${IC.plus.replace('<svg','<svg width="18" height="18"')} Ajouter une séance complète</button>`}
+  <div class="sec">Mes séances${listsEdit?' · touche pour renommer':''}</div>`;
+  if(!S.lists.length)return h+`<div class="card empty"><b>Aucune séance</b>Crée ta première avec le +.</div>`;
+  h+='<div class="list">'+S.lists.map((l,i)=>listsEdit?
+    `<div class="row"><button class="del" onclick="delListInline('${l.id}')">−</button><i class="bar" style="background:${l.color}"></i><button class="grow" style="text-align:left" onclick="editListSheet('${l.id}')"><div class="t">${esc(l.name)}</div><div class="s">${l.ex.length} exercice${l.ex.length>1?'s':''}</div></button><button class="add" ${i?'':'style="opacity:.3"'} onclick="mvList(${i},-1)">↑</button><button class="add" ${i<S.lists.length-1?'':'style="opacity:.3"'} onclick="mvList(${i},1)">↓</button></div>`:
+    `<button class="row" onclick="push({t:'list',id:'${l.id}'})"><i class="bar" style="background:${l.color}"></i><div class="grow"><div class="t">${esc(l.name)}</div><div class="s">${l.note?esc(l.note)+' · ':''}${l.ex.length} exercice${l.ex.length>1?'s':''}${lastDone(l)?' · '+lastDone(l):''}</div></div><span class="chev">›</span></button>`).join('')+'</div>';
+  if(listsEdit)h+=`<div class="hint">Supprimer une séance garde l’historique de tes exercices.</div>`;
+  return h;
+}
+function mvList(i,d){const j=i+d;if(j<0||j>=S.lists.length)return;[S.lists[i],S.lists[j]]=[S.lists[j],S.lists[i]];save();render()}
+function delListInline(id){const l=S.lists.find(x=>x.id===id);sheet('Supprimer « '+esc(l.name)+' » ?',`<div class="hint">La liste disparaît, mais l’historique de tes exercices reste.</div><div class="btns"><button class="btn" onclick="closeSheet()">Annuler</button><button class="btn pri" style="background:var(--down)" onclick="S.lists=S.lists.filter(x=>x.id!=='${id}');save();closeSheet();render()">Supprimer</button></div>`)}
 
 /* ============ Feuilles (sheets) ============ */
 function sheet(title,body,o={}){
@@ -898,7 +1092,7 @@ function openSettings(){
   <div class="hint" style="margin:12px 0 8px">Poids de la barre</div>${opt('bar',[35,45],v=>v+' lb')}</div>
   <div class="list"><button class="row" onclick="calcSheet()"><div class="grow t">Calculateur de plaques</div><span class="chev">›</span></button></div>
   <div class="sec">Séries consécutives</div>
-  <div class="card"><div class="hint" style="margin:0 0 8px">Objectif de séances par semaine. Ta série monte chaque semaine où tu l’atteins.</div>${opt('goal',[2,3,4,5,6],v=>v+' / sem.')}</div>
+  <div class="card"><div class="hint" style="margin:0 0 8px">Jours de repos permis par semaine sans briser ta série.</div>${opt('restDays',[1,2,3,4],v=>v+' repos')}<div class="hint" style="margin:10px 0 0">Objectif : ${7-st.restDays} séances par semaine.</div></div>
   <div class="list"><button class="row" onclick="setS('celebrate',${!st.celebrate})"><div class="grow"><div class="t">Célébrations de records</div><div class="s">Confettis quand tu bats un record</div></div><span class="tog ${st.celebrate?'on':''}"></span></button></div>
   <div class="sec">Affichage</div>
   <div class="card"><div class="hint" style="margin:0 0 8px">Thème</div>${opt('theme',['light','dark'],v=>v==='light'?'Clair':'Sombre')}<div class="hint" style="margin:14px 0 10px">Couleur de l’app</div><div style="display:flex;gap:10px;flex-wrap:wrap">${Object.entries(ACCENTS).map(([k,a])=>`<button onclick="setS('accent','${k}')" style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:${st.accent===k?'var(--tx)':'var(--mu)'};font-weight:600"><span class="sw" style="background:linear-gradient(135deg,${a[1]},${a[2]});${st.accent===k?'box-shadow:0 0 0 3px var(--bg2),0 0 0 5px var(--tx)':''}"></span>${a[0]}</button>`).join('')}</div></div>
@@ -912,7 +1106,7 @@ function openSettings(){
   <button class="row" onclick="pickFile('csv')"><div class="grow t">Importer un CSV (Setgraph)</div><span class="chev">›</span></button>
   <button class="row" onclick="exportCSV()"><div class="grow t">Exporter en CSV</div><span class="chev">›</span></button>
   <button class="row" onclick="wipe()"><div class="grow t" style="color:var(--down)">Tout effacer</div></button></div>
-  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.1</div>`);
+  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.2</div>`);
   requestAnimationFrame(()=>{const n=document.querySelector('.sheet .sb');if(n)n.scrollTop=y});
 }
 function setS(k,v){S.settings[k]=v;save();if(k==='accent'||k==='theme')applyAccent();openSettings();render()}
