@@ -983,6 +983,13 @@ function healthIngest(text){
   const g=k=>{const m=text.match(new RegExp(k+'\\s*[=:]\\s*([^&\\n]*?)(?=\\s+\\w+\\s*[=:]|&|\\n|$)','i'));return m?m[1]:''};
   const pw=g('poids'),pf=g('gras'),pm=g('maigre');const o={};
   if(pw&&hsW(pw)>50)o.w=hsW(pw);if(pf&&hsF(pf)>2)o.f=hsF(pf);if(pm&&hsW(pm)>30)o.m=hsW(pm);
+  if(!Object.keys(o).length&&!n){
+    const ws=[...text.matchAll(/(\d+(?:[.,]\d+)?)\s*(lb|lbs|livres?|kg)\b/gi)],fs=[...text.matchAll(/(\d+(?:[.,]\d+)?)\s*%/g)];
+    if(ws[0]){const w=hsW(ws[0][0]);if(w>50&&w<700)o.w=w}
+    if(ws[1]){const m=hsW(ws[1][0]);if(m>30&&m<(o.w||700))o.m=m}
+    if(fs[0]){const f=hsF(fs[0][0]);if(f>2&&f<70)o.f=f}
+    if(!o.w&&!o.f){const b=text.trim().match(/^\d+(?:[.,]\d+)?$/);if(b){const w=hsNum(b[0]);if(w>50&&w<700)o.w=w}}
+  }
   if(Object.keys(o).length){bwPut(Date.now(),o);n++;last=o}
   if(n){save();render()}
   return {n,last};
@@ -995,7 +1002,8 @@ function healthReport(r){
 function runHealth(){localStorage.setItem('lockin-hs','1');location.href='shortcuts://run-shortcut?name='+encodeURIComponent(HS_NAME)}
 async function pasteHealth(){
   localStorage.removeItem('lockin-hs');
-  try{const t=await navigator.clipboard.readText();healthReport(healthIngest(t))}
+  try{const t=await navigator.clipboard.readText();const r=healthIngest(t);if(r.n)return healthReport(r);
+    sheet('Rien de reconnu',`<div class="hint" style="margin-top:0">Voici ce que Lock In a trouvé dans le presse-papiers :</div><div class="card" style="font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap;word-break:break-all;user-select:text;-webkit-user-select:text">${t.trim()?esc(t.slice(0,400)):'(vide)'}</div><div class="hint">${t.trim()?'Le texte devrait ressembler à « lockin poids=170,2 lb gras=15,3 % ». Vérifie l’étape 4 du raccourci (l’action Texte).':'Le raccourci n’a rien copié. Vérifie qu’il finit par « Copier dans le presse-papiers » et lance-le une fois dans l’app Raccourcis pour voir s’il trouve ton poids.'}</div><button class="btn" onclick="healthHelp()">Revoir les étapes</button>`)}
   catch(e){sheet('Coller depuis Santé',`<div class="hint">Colle ici le texte copié par le raccourci (touche longue → Coller).</div><textarea id="hst" class="field" rows="4"></textarea><button class="btn pri" onclick="healthReport(healthIngest($('#hst').value));closeSheet()">Importer</button>`)}
 }
 function healthHelp(){
@@ -1324,7 +1332,7 @@ function openSettings(){
   <button class="row" onclick="pickFile('csv')"><div class="grow t">Importer un CSV (Setgraph)</div><span class="chev">›</span></button>
   <button class="row" onclick="exportCSV()"><div class="grow t">Exporter en CSV</div><span class="chev">›</span></button>
   <button class="row" onclick="wipe()"><div class="grow t" style="color:var(--down)">Tout effacer</div></button></div>
-  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.7</div>`);
+  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.7.1</div>`);
   requestAnimationFrame(()=>{const n=document.querySelector('.sheet .sb');if(n)n.scrollTop=y});
 }
 function setS(k,v){S.settings[k]=v;if(k==='accentHex')S.settings.accent='custom';save();if(k==='accent'||k==='theme'||k==='accentHex')applyAccent();openSettings();render()}
