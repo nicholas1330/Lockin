@@ -258,6 +258,20 @@ input{font:inherit;color:inherit;user-select:text;-webkit-user-select:text}
 .tog::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
 .tog.on{background:var(--ac)}.tog.on::after{left:23px}
 .sw{width:30px;height:30px;border-radius:50%;flex:none}
+.dsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ds{background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:14px 12px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.ds::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--ac))}
+.ds b{font-size:22px;font-weight:800;letter-spacing:-.4px}.ds b small{font-size:12px;font-weight:700;opacity:.6}
+.ds span{font-size:12px;color:var(--mu);font-weight:600}
+.ds.a1{--c:var(--ac)}.ds.a2{--c:#ff8a3d}.ds.a3{--c:var(--rep)}.ds.a4{--c:var(--lb)}.ds.a5{--c:#2bb3c0}.ds.a6{--c:#f2b705}
+.dex{padding:0;overflow:hidden;margin-bottom:10px}
+.dexh{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dexh .grow{flex:1;min-width:0}.dexh .t{font-weight:700;font-size:16px}.dexh .s{color:var(--mu);font-size:13px;margin-top:2px}
+.calleg{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mu);font-weight:600;margin:2px 4px 4px}
+.calleg span{display:flex;align-items:center;gap:6px}.calleg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.calleg i.s-t{background:var(--acg)}.calleg i.s-r{background:color-mix(in srgb,var(--ac) 18%,var(--card))}.calleg i.s-j{background:color-mix(in srgb,var(--ac) 30%,var(--card))}
+.calleg .chip{margin-left:auto}
+.cal .d.sel{outline:3px solid var(--tx);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -404,6 +418,7 @@ const IC={
  lists:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
  body:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5M12 15l-3 6M12 15l3 6"/></svg>',
  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor"/><circle cx="12" cy="14.5" r="1" fill="currentColor"/></svg>',
+ stats:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V12M10 20V5M15 20v-9M20 20V8"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
  more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
@@ -414,19 +429,19 @@ const IC={
 };
 
 /* ============ Navigation ============ */
-let tab='today', stack=[], exTab='sets', chartM='max', chartR=90;
+let tab='today', viewDay=null, stack=[], exTab='sets', chartM='max', chartR=90;
 function go(t){tab=t;stack=[];render();scrollTo(0,0)}
 function push(v){stack.push(v);render();scrollTo(0,0)}
 function pop(){stack.pop();render();scrollTo(0,0)}
 function renderTabs(){
-  const T=[['today','Aujourd’hui'],['lists','Séances'],['body','Corps'],['cal','Calendrier']];
-  $('#tabs').innerHTML=T.map(([k,l])=>`<button class="${tab===k&&!stack.length?'on':''}" onclick="go('${k}')">${IC[k]}${l}</button>`).join('');
+  const T=[['lists','Séances'],['body','Corps'],['stats','Stats'],['today','Aujourd’hui']];
+  $('#tabs').innerHTML=T.map(([k,l])=>`<button class="${tab===k&&!stack.length?'on':''}" onclick="${k==='today'?'viewDay=null;':''}go('${k}')">${IC[k]}${l}</button>`).join('');
 }
 function render(){
   const v=stack[stack.length-1];
   let h='';
   if(v&&v.t==='ex')h=vEx(v.id);else if(v&&v.t==='list')h=vList(v.id);else if(v&&v.t==='all')h=vAll();else if(v&&v.t==='bulk')h=vBulk();
-  else h={today:vToday,lists:vLists,body:vBody,cal:vCal}[tab]();
+  else h=({today:vToday,lists:vLists,body:vBody,stats:vStats}[tab]||vToday)();
   $('#app').innerHTML=h;renderTabs();renderRest();
 }
 
@@ -453,13 +468,47 @@ function endSession(at,silent){
 function wkStart(d){d=new Date(d);d.setHours(12,0,0,0);d.setDate(d.getDate()-d.getDay());return dk(d)}
 function prevWk(k){const d=new Date(k+'T12:00');d.setDate(d.getDate()-7);return dk(d)}
 /* ============ Vue : Aujourd'hui ============ */
+const durS=ms=>{const m=Math.round(ms/6e4);return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0'):m+' min'};
+function dayTot(k){
+  const sets=S.sets.filter(s=>dk(s.t)===k).sort((a,b)=>a.t-b.t);
+  const ex=new Set(sets.map(s=>s.ex));
+  const reps=sets.reduce((a,s)=>a+(kindOf(s.ex)===''||kindOf(s.ex)==='bw'?s.reps||0:0),0);
+  const gaps=[];const last={};
+  sets.forEach(s=>{const g=(s.sid||'')+'|';if(last[g]!=null){const d=s.t-last[g];if(d>0&&d<=6e5)gaps.push(d)}last[g]=s.t});
+  const rest=gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:0;
+  let d=S.sessions.filter(x=>dk(x.start)===k).reduce((a,x)=>a+(x.end-x.start),0);
+  if(S.active&&dk(S.active.start)===k)d+=Date.now()-S.active.start;
+  if(!d&&sets.length>1)d=sets[sets.length-1].t-sets[0].t+(rest||0);
+  return {sets,n:sets.length,ex:ex.size,reps,vol:vol(sets),rest,dur:d};
+}
+function daySummary(k){
+  const z=dayTot(k);if(!z.n)return '';
+  const c=(v,l,cl)=>`<div class="ds ${cl||''}"><b class="num">${v}</b><span>${l}</span></div>`;
+  let h=`<div class="sec">${k===today()?'Ta journée':'Résumé'}</div><div class="dsum">${c(z.n,'séries','a1')}${c(z.ex,'exercices','a2')}${c(fmtN(z.reps),'répétitions','a3')}${c(fmtN(z.vol)+'<small> lb</small>','volume','a4')}${c(z.rest?dur(z.rest):'—','repos moyen','a5')}${c(z.dur?durS(z.dur):'—','durée','a6')}</div>`;
+  const by=new Map();z.sets.forEach(s=>{if(!by.has(s.ex))by.set(s.ex,[]);by.get(s.ex).push(s)});
+  h+=`<div class="sec">Détail des séries</div>`;
+  by.forEach((a,id)=>{const e=S.exercises[id],k2=kindOf(id),pr=prSet(id);
+    h+=`<div class="card dex"><button class="dexh" onclick="push({t:'ex',id:'${id}'})"><div class="grow"><div class="t">${esc(e?e.name:'?')}</div><div class="s">${a.length} série${a.length>1?'s':''}${k2===''?' · '+fmtN(vol(a))+' lb':''}</div></div><span class="chev">›</span></button>`+
+    a.map((s,i)=>`<button class="set" onclick="logSheet('${id}','${s.id}')"><span class="n">${i+1}</span><span class="tm num">${hm(s.t)}${s.tag?` <span class="tag ${s.tag}">${{w:'ÉCHAUF.',d:'DROP',s:'SUPERSET'}[s.tag]}</span>`:''}${pr.has(s.id)?` <span class="trophy">${IC.trophy}</span>`:''}</span>${setCells(s,k2)}</button>`).join('')+'</div>'});
+  return h;
+}
 function vToday(){
+  if(viewDay&&viewDay>=today())viewDay=null;
   const now=new Date();const wd=now.getDay();
   const days=trainedDays();
+  if(viewDay){
+    const k=viewDay,d=new Date(k+'T12:00');
+    let h=`<div class="top"><button class="ib" onclick="viewDay=null;render();scrollTo(0,0)">${IC.back}</button><h2>${dayLabel(k)}</h2>${calBtn()}</div>
+    <div class="sub">${d.toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>`;
+    const sm=daySummary(k);
+    if(!sm)h+=`<div class="card empty"><b>Aucun entraînement ce jour-là</b>Tu as oublié de l’entrer ? Ajoute-la d’un coup.</div><button class="btn pri" onclick="bulkStart('${k}')">${IC.plus.replace('<svg','<svg width="18" height="18"')} Ajouter une séance complète</button>`;
+    else h+=sm+`<button class="btn ghost" style="margin-top:14px" onclick="bulkStart('${k}')">${IC.plus.replace('<svg','<svg width="18" height="18"')} Ajouter une autre séance ce jour-là</button>`;
+    return h;
+  }
   let week='';const L='DLMMJVS';
   for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-wd+i);const k=dk(d);
     week+=`<div class="wd"><div class="l">${L[i]}</div><div class="c ${days.has(k)?'on':''} ${k===today()?'td':''}">${d.getDate()}</div></div>`}
-  let h=`<div class="top"><h1>${S.profile&&S.profile.name?'Salut '+esc(S.profile.name.split(' ')[0]):'Aujourd’hui'}</h1><button class="ib" onclick="openSettings()">${IC.gear}</button></div>
+  let h=`<div class="top"><h1>${S.profile&&S.profile.name?'Salut '+esc(S.profile.name.split(' ')[0]):'Aujourd’hui'}</h1>${calBtn()}<button class="ib" onclick="openSettings()">${IC.gear}</button></div>
   <div class="sub">${now.toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long'})}</div>`;
   if(S.active){
     const a=S.active,sets=S.sets.filter(x=>x.sid===a.id),list=S.lists.find(l=>l.id===a.list);
@@ -474,9 +523,9 @@ function vToday(){
     h+=`<div class="hero"><div class="lbl">Pas de séance en cours</div><div class="clock" style="font-size:30px;letter-spacing:-.6px;margin:6px 0 16px">On lève quoi aujourd’hui ?</div>
     <button class="btn pri" onclick="pickStart()">Commencer une séance</button></div>`;
   }
+  h+=daySummary(today());
   const z=dayStreak(),g=7-S.settings.restDays,thisW=[...days].filter(k=>wkStart(k+'T12:00')===wkStart(Date.now())).length;
   h+=`<div class="sec">Cette semaine</div><button class="card" style="display:block;width:100%;text-align:left" onclick="streakSheet()"><div class="streak"><div class="fl">🔥</div><div style="flex:1"><div class="n num">${z.n} jour${z.n>1?'s':''} de série</div><div class="s" style="color:var(--mu);font-size:13px">${thisW}/${g} séances cette semaine · ${z.restLeft} repos restant${z.restLeft>1?'s':''}${z.jok?' · ◆ '+z.jok:''}</div><div class="prog"><i style="width:${Math.min(100,thisW/g*100)}%"></i></div></div><span class="chev">›</span></div><div class="week" style="margin-top:16px">${week}</div></button>`;
-  // récupération
   const rec=recovery();const ready=Object.keys(MUSCLES).filter(m=>rec[m].st==='ok'&&rec[m].t).map(m=>MUSCLES[m]);
   const tired=Object.keys(MUSCLES).filter(m=>rec[m].st==='red').map(m=>MUSCLES[m]);
   if(S.sets.length)h+=`<div class="sec">Récupération</div><button class="card row" style="padding:16px" onclick="go('body')"><div class="grow"><div class="t">${tired.length?'Encore fatigués : '+tired.slice(0,4).join(', '):'Tout est récupéré'}</div><div class="s">${ready.length?'Prêts : '+ready.slice(0,5).join(', '):''}</div></div><span class="chev">›</span></button>`;
@@ -818,7 +867,7 @@ function vBody(){
   const rec=recovery();
   const bw=[...S.bw].sort((a,b)=>b.t-a.t);
   const old=bw.find(x=>x.t<Date.now()-30*DAY);
-  let h=`<div class="top"><h1>Corps</h1></div>
+  let h=`<div class="top"><h1>Corps</h1>${calBtn()}</div>
   <button class="card row" style="padding:16px" onclick="bwSheet()"><div class="grow"><div class="s" style="margin:0 0 2px">Poids corporel</div><div class="t num" style="font-size:24px;font-weight:800">${bw[0]?fmtW(bw[0].w)+' <span style="font-size:15px;color:var(--mu)">lb</span>':'<span style="font-size:17px;color:var(--ac)">+ Ajouter mon poids</span>'}</div></div><div class="r">${bw[0]?(old?`<span class="${bw[0].w-old.w>0?'up':'down'}">${bw[0].w-old.w>0?'+':'−'}${fmtW(Math.abs(bw[0].w-old.w))} lb</span><br>sur 30 j`:ago(bw[0].t)):''}${bw[0]&&S.profile&&S.profile.goalW&&S.profile.goalW!==bw[0].w?`<div style="color:var(--ac);font-weight:700;font-size:13px;margin-top:2px">Objectif ${fmtW(S.profile.goalW)} lb</div>`:''}</div><span class="chev">›</span></button>
   ${S.settings.sex?'':`<div class="card" style="text-align:center"><div style="font-weight:700;margin-bottom:10px">Choisis ta silhouette</div><div class="btns"><button class="btn" onclick="setS('sex','m')">Homme</button><button class="btn" onclick="setS('sex','f')">Femme</button></div></div>`}
   <div class="card" style="padding:18px 10px 8px"><div class="bodies">${bodySVG('front',rec)}${bodySVG('back',rec)}</div>
@@ -920,32 +969,39 @@ function drawStkCal(z){
 }
 
 /* ============ Calendrier + Stats ============ */
-let calTab='cal';
-function vCal(){
-  const z=dayStreak();
-  let h=`<div class="top"><h1>${calTab==='cal'?'Calendrier':'Stats'}</h1><button class="flame" onclick="streakSheet()">🔥 <b class="num">${z.n}</b></button></div>
-  <div class="seg">${[['cal','Calendrier'],['stats','Stats']].map(([k,l])=>`<button class="${calTab===k?'on':''}" onclick="calTab='${k}';render()">${l}</button>`).join('')}</div>`;
-  return h+(calTab==='cal'?calView(z):statsView());
-}
-function calView(z){
-  const days=trainedDays(),now=new Date();
+const calBtn=()=>`<button class="ib" aria-label="Calendrier" onclick="calSheet()">${IC.cal}</button>`;
+function vStats(){
+  const z=dayStreak(),days=trainedDays(),now=new Date();
   const cnt=n=>[...days].filter(k=>(now-new Date(k+'T00:00'))/DAY<n).length;
   const all=[...days].sort();const firstK=all[0];
   const weeks=firstK?Math.max(1,Math.min(12,(now-new Date(firstK))/DAY/7)):1;
-  let h=`<div class="statg"><div class="rec"><div class="l">7 derniers jours</div><div class="v num">${cnt(7)}</div></div><div class="rec"><div class="l">30 derniers jours</div><div class="v num">${cnt(30)}</div></div><div class="rec"><div class="l">Moy. / semaine</div><div class="v num">${(cnt(84)/weeks).toFixed(1).replace('.',',')}</div></div></div>`;
-  const nm=firstK?Math.min(24,(now.getFullYear()-+firstK.slice(0,4))*12+now.getMonth()-(+firstK.slice(5,7)-1)+1):1;
-  for(let i=0;i<Math.max(nm,2);i++){
+  let h=`<div class="top"><h1>Stats</h1><button class="flame" onclick="streakSheet()">🔥 <b class="num">${z.n}</b></button>${calBtn()}</div>`;
+  if(S.sets.length)h+=`<div class="statg"><div class="rec"><div class="l">7 derniers jours</div><div class="v num">${cnt(7)}</div></div><div class="rec"><div class="l">30 derniers jours</div><div class="v num">${cnt(30)}</div></div><div class="rec"><div class="l">Moy. / semaine</div><div class="v num">${(cnt(84)/weeks).toFixed(1).replace('.',',')}</div></div></div>`;
+  return h+statsView();
+}
+function calMonths(z){
+  const days=trainedDays(),now=new Date();
+  const all=[...days].sort();const firstK=all[0];
+  const nm=firstK?Math.min(36,(now.getFullYear()-+firstK.slice(0,4))*12+now.getMonth()-(+firstK.slice(5,7)-1)+1):1;
+  let h='';
+  for(let i=Math.max(nm,2)-1;i>=0;i--){
     const m=new Date(now.getFullYear(),now.getMonth()-i,1),Y=m.getFullYear(),Mo=m.getMonth();
     const n=[...days].filter(k=>k.startsWith(Y+'-'+String(Mo+1).padStart(2,'0'))).length;
     h+=`<div class="month"><h3>${m.toLocaleDateString('fr-CA',{month:'long',year:'numeric'})} <span style="color:var(--mu);font-size:14px;font-weight:600;text-transform:none">· ${n} séance${n>1?'s':''}</span></h3><div class="cal sc">${'DLMMJVS'.split('').map(x=>`<div class="h">${x}</div>`).join('')}`;
     for(let j=0;j<m.getDay();j++)h+='<div></div>';
     const nd=new Date(Y,Mo+1,0).getDate();
     for(let d=1;d<=nd;d++){const k=Y+'-'+String(Mo+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');const fut=k>today(),s=z.st[k]||'';
-      h+=`<button class="d s-${s||'n'} ${k===today()?'td':''} ${fut?'fu':''}" ${fut?'':`onclick="daySheet('${k}')"`}><span>${d}</span><em>${s==='t'?'●':s==='r'?'—':s==='j'?'◆':''}</em></button>`}
+      h+=`<button class="d s-${s||'n'} ${k===today()?'td':''} ${k===viewDay?'sel':''} ${fut?'fu':''}" ${fut?'':`onclick="openDay('${k}')"`}><span>${d}</span><em>${s==='t'?'●':s==='r'?'—':s==='j'?'◆':''}</em></button>`}
     h+='</div></div>';
   }
   return h;
 }
+function calSheet(){
+  const z=dayStreak();
+  sheet('Calendrier',`<div class="calleg"><span><i class="s-t"></i>Entraîné</span><span><i class="s-r"></i>Repos</span><span><i class="s-j"></i>Joker</span><button class="chip" onclick="openDay(today())">Aujourd’hui</button></div>`+calMonths(z)+'<div style="height:8px"></div>',{tall:true});
+  requestAnimationFrame(()=>{const b=document.querySelector('.sheet .sb');if(b)b.scrollTop=b.scrollHeight});
+}
+function openDay(k){closeSheet();viewDay=k===today()?null:k;go('today')}
 function daySheet(k){
   const sets=S.sets.filter(s=>dk(s.t)===k).sort((a,b)=>a.t-b.t);
   const by=new Map();sets.forEach(s=>{if(!by.has(s.ex))by.set(s.ex,[]);by.get(s.ex).push(s)});
@@ -1025,13 +1081,13 @@ function bulkSave(){
   BK.items.filter(x=>x.on).forEach(it=>{it.sets.forEach(s=>{if(!(s.reps||s.dur))return;S.sets.push({id:uid(),ex:it.ex,t,reps:s.reps||0,w:s.w||0,dur:s.dur||0,km:s.km||0,tag:'',sid});t+=150000;n++});t+=120000});
   if(!n)return toast('Aucune série à enregistrer');
   S.sessions.push({id:sid,start,end:t,list:BK.list,n});save();
-  toast(n+' séries ajoutées 💪');BK=null;stack=[];tab='cal';calTab='cal';render();scrollTo(0,0);
+  const bd=BK.date;toast(n+' séries ajoutées 💪');BK=null;stack=[];tab='today';viewDay=bd===today()?null:bd;render();scrollTo(0,0);
 }
 
 /* ============ Séances : mode Modifier ============ */
 let listsEdit=false;
 function vLists(){
-  let h=`<div class="top"><h1>Séances</h1><button class="txtbtn" onclick="listsEdit=!listsEdit;render()">${listsEdit?'OK':'Modifier'}</button><button class="ib" onclick="editListSheet()">${IC.plus.replace('stroke-width="3"','stroke-width="2.4"')}</button></div>
+  let h=`<div class="top"><h1>Séances</h1><button class="txtbtn" onclick="listsEdit=!listsEdit;render()">${listsEdit?'OK':'Modifier'}</button><button class="ib" onclick="editListSheet()">${IC.plus.replace('stroke-width="3"','stroke-width="2.4"')}</button>${calBtn()}</div>
   ${listsEdit?'':`<div class="list"><button class="row" onclick="push({t:'all'})"><i class="bar" style="background:var(--acg)"></i><div class="grow"><div class="t">Mes exercices</div><div class="s">Tous les exercices avec un historique</div></div><span class="r num">${Object.values(S.exercises).filter(e=>!e.lib||S.sets.some(s=>s.ex===e.id)).length}</span><span class="chev">›</span></button></div>
   <button class="btn" style="margin-bottom:4px" onclick="bulkStart()">${IC.plus.replace('<svg','<svg width="18" height="18"')} Ajouter une séance complète</button>`}
   <div class="sec">Mes séances${listsEdit?' · touche pour renommer':''}</div>`;
@@ -1101,7 +1157,7 @@ function openSettings(){
   <button class="row" onclick="pickFile('csv')"><div class="grow t">Importer un CSV (Setgraph)</div><span class="chev">›</span></button>
   <button class="row" onclick="exportCSV()"><div class="grow t">Exporter en CSV</div><span class="chev">›</span></button>
   <button class="row" onclick="wipe()"><div class="grow t" style="color:var(--down)">Tout effacer</div></button></div>
-  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.4.2</div>`);
+  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.5</div>`);
   requestAnimationFrame(()=>{const n=document.querySelector('.sheet .sb');if(n)n.scrollTop=y});
 }
 function setS(k,v){S.settings[k]=v;save();if(k==='accent'||k==='theme')applyAccent();openSettings();render()}
@@ -1169,7 +1225,7 @@ function doImport(){
   IMP.sets.forEach(s=>{const k=s.ex+'|'+Math.floor(s.t/1e3)+'|'+s.reps+'|'+s.w+'|'+(s.dur||0);if(seen.has(k))return;seen.add(k);S.sets.push(s);n++});
   // séances reconstruites par jour
   groupDays(IMP.sets).forEach(g=>{if(!S.sessions.some(x=>dk(x.start)===g.k))S.sessions.push({id:uid(),start:g.sets[0].t,end:g.sets[g.sets.length-1].t+3e5,list:null,n:g.sets.length})});
-  save();IMP=null;closeSheet();toast(n+' séries importées');if($('#ob')){OB.step=7;obStep(1)}else go('cal');
+  save();IMP=null;closeSheet();toast(n+' séries importées');if($('#ob')){OB.step=7;obStep(1)}else{viewDay=null;go('stats')}
 }
 function guessMuscles(n){const k=norm(n);const R=[[/bench|chest|pec|press couche|fly|dips/,'pecs'],[/shoulder|lateral|delt|military|overhead/,'epaules'],[/curl/,'biceps'],[/tricep|pushdown|skull/,'triceps'],[/row|pulldown|pull up|lat /,'dorsaux'],[/squat|leg press|extension|lunge|fente/,'quads'],[/leg curl|hamstring|rdl|romanian/,'ischios'],[/glute|hip thrust|fess/,'fessiers'],[/calf|mollet/,'mollets'],[/abs|crunch|plank|abdo/,'abdos'],[/shrug|trap/,'trapezes'],[/adduct/,'adducteurs']];
   const m=R.filter(([r])=>r.test(k)).map(x=>x[1]);return [...new Set(m)].slice(0,2)}
