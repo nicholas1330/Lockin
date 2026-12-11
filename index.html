@@ -307,6 +307,22 @@ input{font:inherit;color:inherit;user-select:text;-webkit-user-select:text}
 .hsteps i{font-style:normal;font-weight:600}
 .hsteps code,.hint code{background:var(--card2);padding:1px 6px;border-radius:6px;font-size:13px;word-break:break-all}
 @media (prefers-reduced-motion:reduce){.bwc .draw{stroke-dashoffset:0}}
+
+.obopts{display:flex;flex-direction:column;gap:12px}
+.obopts button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);box-shadow:var(--sh);border-radius:20px;padding:18px;border:2.5px solid transparent}
+.obopts button div{flex:1}.obopts b{display:block;font-size:17px;font-weight:600}.obopts span{display:block;color:var(--mu);font-size:14px;margin-top:3px}
+.obopts i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px;color:var(--onac);flex:none}
+.obopts button.on{border-color:var(--ac)}.obopts button.on i{background:var(--acg);border:0}
+.anim .obgoals button,.anim .obopts button,.anim .obpl{animation:rise .35s both}
+.anim .obgoals button:nth-child(2),.anim .obopts button:nth-child(2){animation-delay:.04s}.anim .obgoals button:nth-child(3),.anim .obopts button:nth-child(3){animation-delay:.08s}.anim .obgoals button:nth-child(n+4){animation-delay:.12s}
+.obdur{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.obdur button{background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:14px 0;font-weight:600;border:2.5px solid transparent}
+.obdur button.on{border-color:var(--ac);color:var(--act,var(--ac))}
+.obtags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.obtags span{background:var(--card);box-shadow:var(--sh);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}.obtags span:empty{display:none}
+.obwhy{padding:16px}.obwl{display:flex;gap:10px;font-size:14px;line-height:1.4;margin-top:6px;color:var(--mu)}.obwl b{color:var(--tx);font-weight:600}.obwl{}.obwl>:first-child{}
+.obwl{align-items:flex-start}.obwl::first-letter{color:var(--up)}
+.obpl{padding:14px 16px}.obex{display:flex;gap:10px;font-size:15px;padding:5px 0}.obex span{width:20px;color:var(--mu2);font-weight:600;font-size:13px;padding-top:1px}
+.obc.anim{animation:rise .35s both}
 </style>
 </head>
 <body>
@@ -395,6 +411,22 @@ const LIB=[...PERSO,
 ['Hack Squat','hack squat machine',['quads'],['fessiers']],
 ['Fentes','lunge lunges walking lunge',['quads','fessiers'],['ischios','adducteurs']],
 ['Hip Thrust','hip thrust pont fessier glute bridge barre',['fessiers'],['ischios']],
+['Squat goblet','goblet squat squat haltere',['quads','fessiers'],['adducteurs']],
+['Squat bulgare','bulgarian split squat fente arriere surelevee',['quads','fessiers'],['ischios']],
+['Soulevé de terre roumain (haltères)','dumbbell rdl romanian deadlift halteres',['ischios','fessiers'],['basdos']],
+['Élévations latérales (haltères)','dumbbell lateral raise elevations laterales',['epaules'],[]],
+['Oiseau (haltères)','rear delt fly bent over reverse fly oiseau',['epaules'],['trapezes']],
+['Curl haltères','dumbbell curl curl biceps halteres',['biceps'],['avantbras']],
+['Écarté (haltères)','dumbbell fly ecarte halteres',['pecs'],['epaules']],
+['Pullover (haltère)','dumbbell pullover',['dorsaux'],['pecs']],
+['Pont fessier','glute bridge pont fessier sol',['fessiers'],['ischios'],'bw'],
+['Squat au poids du corps','air squat bodyweight squat',['quads','fessiers'],[],'bw'],
+['Pike push-up','pike pushup pompes piquees',['epaules'],['triceps'],'bw'],
+['Pompes déclinées','decline push up pieds sureleves',['pecs'],['epaules','triceps'],'bw'],
+['Rowing inversé','inverted row australian pull up table',['dorsaux'],['biceps'],'bw'],
+['Superman','superman dos lombaires',['basdos'],['fessiers'],'bw'],
+['Mountain climbers','mountain climber grimpeur',['abdos'],['quads'],'time'],
+['Burpees','burpee',['quads','pecs'],['abdos'],'bw'],
 ['Mollets debout','standing calf raise',['mollets'],[]],
 ['Mollets assis','seated calf raise',['mollets'],[]],
 ['Crunch à la poulie','cable crunch',['abdos'],[]],
@@ -1368,7 +1400,7 @@ function openSettings(){
   <button class="row" onclick="pickFile('csv')"><div class="grow t">Importer un CSV (Setgraph)</div><span class="chev">›</span></button>
   <button class="row" onclick="exportCSV()"><div class="grow t">Exporter en CSV</div><span class="chev">›</span></button>
   <button class="row" onclick="wipe()"><div class="grow t" style="color:var(--down)">Tout effacer</div></button></div>
-  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.7.4</div>`);
+  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.8</div>`);
   requestAnimationFrame(()=>{const n=document.querySelector('.sheet .sb');if(n)n.scrollTop=y});
 }
 function setS(k,v){S.settings[k]=v;if(k==='accentHex')S.settings.accent='custom';save();if(k==='accent'||k==='theme'||k==='accentHex')applyAccent();openSettings();render()}
@@ -1436,7 +1468,7 @@ function doImport(){
   IMP.sets.forEach(s=>{const k=s.ex+'|'+Math.floor(s.t/1e3)+'|'+s.reps+'|'+s.w+'|'+(s.dur||0);if(seen.has(k))return;seen.add(k);S.sets.push(s);n++});
   // séances reconstruites par jour
   groupDays(IMP.sets).forEach(g=>{if(!S.sessions.some(x=>dk(x.start)===g.k))S.sessions.push({id:uid(),start:g.sets[0].t,end:g.sets[g.sets.length-1].t+3e5,list:null,n:g.sets.length})});
-  save();IMP=null;closeSheet();toast(n+' séries importées');if($('#ob')){OB.step=7;obStep(1)}else{viewDay=null;go('stats')}
+  save();IMP=null;closeSheet();toast(n+' séries importées');if($('#ob')){obDone()}else{viewDay=null;go('stats')}
 }
 function guessMuscles(n){const k=norm(n);const R=[[/bench|chest|pec|press couche|fly|dips/,'pecs'],[/shoulder|lateral|delt|military|overhead/,'epaules'],[/curl/,'biceps'],[/tricep|pushdown|skull/,'triceps'],[/row|pulldown|pull up|lat /,'dorsaux'],[/squat|leg press|extension|lunge|fente/,'quads'],[/leg curl|hamstring|rdl|romanian/,'ischios'],[/glute|hip thrust|fess/,'fessiers'],[/calf|mollet/,'mollets'],[/abs|crunch|plank|abdo/,'abdos'],[/shrug|trap/,'trapezes'],[/adduct/,'adducteurs']];
   const m=R.filter(([r])=>r.test(k)).map(x=>x[1]);return [...new Set(m)].slice(0,2)}
@@ -1444,45 +1476,120 @@ function guessMuscles(n){const k=norm(n);const R=[[/bench|chest|pec|press couche
 /* ============ Accueil (profil) ============ */
 let OB=null;
 const GOALS=[['muscle','Prendre du muscle','💪'],['gras','Perdre du gras','🔥'],['force','Gagner en force','🏋️'],['forme','Rester en forme','⚡']];
+const WHY=[['sante','Être en meilleure santé','❤️'],['look','Me sentir bien dans ma peau','✨'],['energie','Avoir plus d’énergie','⚡'],['sport','Performer dans mon sport','🏆'],['stress','Gérer mon stress','🧘'],['routine','Me bâtir une discipline','📅']];
+const LEVELS=[['deb','Débutant','Moins de 6 mois de gym'],['int','Intermédiaire','6 mois à 2 ans'],['ava','Avancé','Plus de 2 ans, je connais mes mouvements']];
+const LIFE=[['assis','Plutôt assis','Bureau, études, beaucoup d’écran'],['actif','Actif','Debout ou je marche pas mal'],['tres','Très actif','Travail physique ou sport souvent']];
+const EQUIP=[['gym','Gym complet','Machines, poulies, barres'],['db','Maison avec haltères','Haltères, un banc si possible'],['bw','Poids du corps','Rien, juste moi']];
 function onboard(){
   const p=S.profile||{};
   const lastBw=[...S.bw].filter(x=>x.w).sort((a,b)=>b.t-a.t)[0];
-  OB={step:0,name:p.name||'',sex:S.settings.sex||'',ft:p.heightIn?Math.floor(p.heightIn/12):5,inch:p.heightIn?p.heightIn%12:10,w:lastBw?lastBw.w:(p.weight||170),gw:p.goalW||(lastBw?lastBw.w:170),goal:p.goal||'',days:7-S.settings.restDays};
+  OB={step:0,name:p.name||'',sex:S.settings.sex||'',age:p.age||25,ft:p.heightIn?Math.floor(p.heightIn/12):5,inch:p.heightIn?p.heightIn%12:10,w:lastBw?lastBw.w:(p.weight||170),gw:p.goalW||(lastBw?lastBw.w:170),goal:p.goal||'',why:p.why||[],level:p.level||'',life:p.life||'',equip:p.equip||'',dur:p.dur||60,days:7-S.settings.restDays,plan:''};
   let el=$('#ob');if(!el){el=document.createElement('div');el.id='ob';document.body.appendChild(el)}
   drawOb();
 }
+const obSteps=()=>['name','sex','age','height','weight','why','goal','level','life','equip','freq','plan',OB.plan==='custom'?'lists':null,S.sets.length?null:'import'].filter(Boolean);
 function obStep(d){
+  const st=obSteps()[OB.step];
   if(d>0){
-    if(OB.step===0){OB.name=$('#obn').value.trim();if(!OB.name)return toast('Écris ton prénom')}
-    if(OB.step===1&&!OB.sex)return toast('Choisis une option');
-    if(OB.step===4&&!OB.goal)return toast('Choisis un objectif');
+    if(st==='name'){OB.name=$('#obn').value.trim();if(!OB.name)return toast('Écris ton prénom')}
+    if(st==='sex'&&!OB.sex)return toast('Choisis une option');
+    if(st==='goal'&&!OB.goal)return toast('Choisis un objectif');
+    if(st==='level'&&!OB.level)return toast('Choisis ton niveau');
+    if(st==='life'&&!OB.life)return toast('Choisis ce qui te ressemble');
+    if(st==='equip'&&!OB.equip)return toast('Choisis où tu t’entraînes');
   }
-  OB.step+=d;if(OB.step===7&&S.sets.length)OB.step+=d;if(OB.step>7)return obDone();if(OB.step<0)OB.step=0;drawOb();
+  OB.step+=d;const n=obSteps().length;if(OB.step>=n)return obDone();if(OB.step<0)OB.step=0;drawOb();
+  const c=document.querySelector('#ob .obc');if(c)c.scrollTop=0;haptic();
 }
-function obNum(k,d,step){OB[k]=Math.max(0,Math.round((OB[k]+d*step)*10)/10);if(k==='inch'){if(OB.inch>11){OB.inch=0;OB.ft++}if(OB.inch<0){OB.inch=11;OB.ft--}}drawOb()}
+function obNum(k,d,step){OB[k]=Math.max(0,Math.round((OB[k]+d*step)*10)/10);if(k==='inch'){if(OB.inch>11){OB.inch=0;OB.ft++}if(OB.inch<0){OB.inch=11;OB.ft--}}if(k==='days')OB.days=Math.min(7,Math.max(1,OB.days));if(k==='age')OB.age=Math.min(99,Math.max(12,OB.age));drawOb()}
+function obPick(k,v){if(k==='why'){OB.why=OB.why.includes(v)?OB.why.filter(x=>x!==v):[...OB.why,v]}else OB[k]=v;haptic();drawOb()}
+function obChoose(plan){OB.plan=plan;S.lists=S.lists.filter(l=>!l.gen);if(plan==='prog'){genPlan().lists.forEach(l=>S.lists.push(l))}save();obStep(1)}
 function obDone(){
-  S.profile={name:OB.name,heightIn:OB.ft*12+OB.inch,weight:OB.w,goalW:OB.gw,goal:OB.goal,done:true};
+  const firstTime=!(S.profile&&S.profile.done);
+  S.profile={name:OB.name,age:OB.age,heightIn:OB.ft*12+OB.inch,weight:OB.w,goalW:OB.gw,goal:OB.goal,why:OB.why,level:OB.level,life:OB.life,equip:OB.equip,dur:OB.dur,done:true};
   S.settings.sex=OB.sex;S.settings.restDays=Math.max(0,7-OB.days);
+  if(firstTime){S.settings.rest={force:180,muscle:120,gras:75,forme:90}[OB.goal]||120}
   if(!S.bw.some(x=>dk(x.t)===today()))S.bw.push({t:Date.now(),w:OB.w});
-  save();const el=$('#ob');el.classList.add('out');setTimeout(()=>el.remove(),400);go('today');
+  save();const el=$('#ob');el.classList.add('out');setTimeout(()=>el.remove(),400);go(OB.plan==='prog'?'lists':'today');
+  if(OB.plan==='prog')setTimeout(()=>toast('Ton programme est prêt 💪'),450);
+}
+/* --- Générateur de programme --- */
+function ensureLib(n){const id=libId(n);if(!S.exercises[id]){const L=LIB.find(x=>x[0]===n);if(!L)return null;const [nm,a,p,sec,k]=L;S.exercises[id]={id,name:nm,alias:a,p,s:sec,k:k||'',lib:1,h:0}}return id}
+const TPL={
+ push:['Push',[['Barbell Bench Press','Développé couché (haltères)','Pompes'],['Incline bench press','Écarté (haltères)','Pompes déclinées'],['Shoulder Press (machine)','Seated Dumbbell Shoulder Press','Pike push-up'],['Pec Fly À La Machine','Écarté (haltères)','Dips'],['Élévations latérales à la poulie','Élévations latérales (haltères)',null],['Pushdown Triceps (Corde)','Extension triceps au-dessus de la tête','Dips'],['Extension triceps au-dessus de la tête',null,'Planche']]],
+ pull:['Pull',[['Lat Pulldown','Rowing haltère','Rowing inversé'],['Rowing à la poulie basse','Pullover (haltère)','Superman'],['Rowing haltère','Oiseau (haltères)',null],['Face Pull À La Poulie','Oiseau (haltères)',null],['Curl barre','Curl haltères',null],['Hammer Curl','Hammer Curl',null],['Reverse Pec Deck',null,'Planche Latérale']]],
+ legs:['Jambes',[['Squat (barre)','Squat goblet','Squat au poids du corps'],['Machine Leg Press','Fentes','Fentes'],['Soulevé de terre roumain','Soulevé de terre roumain (haltères)','Pont fessier'],['Leg extension','Squat bulgare','Squat bulgare'],['Leg Curl Ischio-Jambiers','Pont fessier','Superman'],['Mollets debout','Mollets debout','Mollets debout'],['Crunch à la poulie','Dead bug','Dead bug']]],
+ upper:['Haut du corps',[['Barbell Bench Press','Développé couché (haltères)','Pompes'],['Lat Pulldown','Rowing haltère','Rowing inversé'],['Seated Dumbbell Shoulder Press','Seated Dumbbell Shoulder Press','Pike push-up'],['Rowing à la poulie basse','Pullover (haltère)','Superman'],['Élévations latérales à la poulie','Élévations latérales (haltères)','Pompes déclinées'],['Curl barre','Curl haltères',null],['Pushdown Triceps (Corde)','Extension triceps au-dessus de la tête','Dips']]],
+ lower:['Bas du corps',[['Squat (barre)','Squat goblet','Squat au poids du corps'],['Soulevé de terre roumain','Soulevé de terre roumain (haltères)','Pont fessier'],['Machine Leg Press','Squat bulgare','Squat bulgare'],['Leg Curl Ischio-Jambiers','Fentes','Fentes'],['Hip Thrust','Pont fessier','Superman'],['Mollets assis','Mollets debout','Mollets debout'],['Planche','Planche','Planche']]],
+ fbA:['Full body A',[['Squat (barre)','Squat goblet','Squat au poids du corps'],['Barbell Bench Press','Développé couché (haltères)','Pompes'],['Lat Pulldown','Rowing haltère','Rowing inversé'],['Soulevé de terre roumain','Soulevé de terre roumain (haltères)','Pont fessier'],['Shoulder Press (machine)','Seated Dumbbell Shoulder Press','Pike push-up'],['Curl à la poulie','Curl haltères','Superman'],['Planche','Planche','Planche']]],
+ fbB:['Full body B',[['Machine Leg Press','Fentes','Fentes'],['Développé couché (haltères)','Écarté (haltères)','Pompes déclinées'],['Rowing à la poulie basse','Pullover (haltère)','Superman'],['Hip Thrust','Pont fessier','Pont fessier'],['Élévations latérales à la poulie','Élévations latérales (haltères)','Dips'],['Pushdown Triceps (Corde)','Extension triceps au-dessus de la tête',null],['Crunch à la poulie','Dead bug','Dead bug']]],
+ fbC:['Full body C',[['Hack Squat','Squat bulgare','Squat bulgare'],['Incline bench press','Développé couché (haltères)','Pompes'],['Rowing haltère','Rowing haltère','Rowing inversé'],['Leg Curl Ischio-Jambiers','Soulevé de terre roumain (haltères)','Pont fessier'],['Face Pull À La Poulie','Oiseau (haltères)','Pike push-up'],['Hammer Curl','Hammer Curl',null],['Relevé de jambes suspendu','Russian Twist','Mountain climbers']]]
+};
+const EASY={'Squat (barre)':'Machine Leg Press','Barbell Bench Press':'Développé couché (haltères)','Soulevé de terre roumain':'Leg Curl Ischio-Jambiers','Hack Squat':'Machine Leg Press','Relevé de jambes suspendu':'Dead bug','Curl barre':'Curl à la poulie'};
+function genPlan(){
+  const d=OB.days,lv=OB.level,eq={gym:0,db:1,bw:2}[OB.equip]??0,easy=lv==='deb'||OB.age>=50;
+  let keys,split;
+  if(d<=2){keys=['fbA','fbB'];split='Full body'}
+  else if(d===3){keys=lv==='deb'||OB.goal==='forme'||OB.goal==='gras'?['fbA','fbB','fbC']:['push','pull','legs'];split=keys[0]==='fbA'?'Full body':'Push · Pull · Jambes'}
+  else if(d===4){keys=['upper','lower'];split='Haut / Bas'}
+  else if(d===5){keys=lv==='deb'?['upper','lower','fbA']:['push','pull','legs','upper','lower'];split=lv==='deb'?'Haut / Bas + Full body':'PPL + Haut / Bas'}
+  else{keys=lv==='deb'?['upper','lower','fbA']:['push','pull','legs'];split=lv==='deb'?'Haut / Bas + Full body':'Push · Pull · Jambes ×2'}
+  const nEx=OB.dur<=30?4:OB.dur<=45?5:OB.dur<=60?6:7;
+  const reps={muscle:'3 × 8–12',force:'4 × 4–6 (gros mouvements), 3 × 8–10 (le reste)',gras:'3 × 12–15, repos courts',forme:'3 × 10–15'}[OB.goal]||'3 × 8–12';
+  const rest={force:'2–3 min',muscle:'1 min 30–2 min',gras:'45–75 s',forme:'1–1 min 30'}[OB.goal]||'90 s';
+  const lists=keys.map((k,i)=>{const [nm,slots]=TPL[k];let ex=[];
+    slots.forEach(sl=>{let n=sl[eq];if(n&&eq===0&&easy&&EASY[n])n=EASY[n];if(n&&!ex.includes(n))ex.push(n)});
+    ex=ex.slice(0,nEx);
+    if(OB.goal==='gras')ex.push(eq===0?'Incline Walk':'Burpees');
+    return {id:uid(),gen:1,name:nm,color:COLORS[i%COLORS.length],note:reps+' · repos '+rest,ex:ex.map(ensureLib).filter(Boolean)}});
+  const why=[];
+  why.push(`<b>${split}</b> : le meilleur découpage pour ${d} séance${d>1?'s':''} par semaine${d>=6?', chaque séance revient 2 fois':''}.`);
+  why.push(`<b>${reps}</b>, repos ${rest} : ${({muscle:'la zone qui fait grossir le muscle',force:'des charges lourdes pour la force',gras:'un rythme élevé pour brûler plus',forme:'un bon équilibre force-endurance'})[OB.goal]||''}.`);
+  why.push(`<b>${nEx} exercices</b> pour tenir en ~${OB.dur} min.`);
+  if(eq===0&&easy)why.push(`Plus de <b>machines et d’haltères</b> au début : plus sécuritaire${OB.age>=50?' pour tes articulations':' le temps d’apprendre les mouvements'}.`);
+  if(eq===1)why.push('Tout se fait avec des <b>haltères à la maison</b>.');
+  if(eq===2)why.push('Aucun équipement : tout au <b>poids du corps</b>.');
+  if(OB.goal==='gras')why.push(`Un <b>cardio de fin</b> ${eq===0?'(marche inclinée)':'(burpees)'} pour brûler plus.`);
+  if(OB.life==='assis')why.push('Tu es souvent assis : ajoute de la <b>marche</b> et des étirements des hanches les jours de repos.');if(OB.life==='tres')why.push('Tu bouges déjà beaucoup : garde tes <b>jours de repos</b>, ils comptent.');
+  if(OB.why.includes('stress'))why.push('Pour le stress, essaie de garder les <b>mêmes jours chaque semaine</b>.');
+  return {lists,why,split,reps,rest,nEx};
+}
+function obPlanView(){
+  const P=genPlan();
+  return `<div class="obq">Ton programme, ${esc((OB.name||'').split(' ')[0])}</div><div class="obs" style="margin-bottom:16px">Bâti à partir de tes réponses. Tu pourras tout modifier après.</div>
+  <div class="obtags"><span>📅 ${OB.days} j/sem.</span><span>⏱ ${OB.dur} min</span><span>${({deb:'🌱 Débutant',int:'📈 Intermédiaire',ava:'🔥 Avancé'})[OB.level]||''}</span><span>${({gym:'🏢 Gym',db:'🏠 Haltères',bw:'🤸 Poids du corps'})[OB.equip]||''}</span></div>
+  <div class="card obwhy"><div style="font-weight:600;margin-bottom:8px">Pourquoi ce programme</div>${P.why.map(w=>`<div class="obwl">✓<span>${w}</span></div>`).join('')}</div>
+  ${P.lists.map(l=>`<div class="card obpl"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><i class="bar" style="background:${l.color};height:26px"></i><b style="font-size:17px;flex:1">${esc(l.name)}</b><span class="s" style="color:var(--mu);font-size:13px">${l.ex.length} exos</span></div>${l.ex.map((id,i)=>`<div class="obex"><span>${i+1}</span>${esc(S.exercises[id]?.name||'')}</div>`).join('')}</div>`).join('')}
+  <button class="btn pri" style="margin-top:6px" onclick="obChoose('prog')">Ajouter ce programme</button>
+  <button class="btn ghost" style="margin-top:10px" onclick="obChoose('custom')">Je préfère bâtir mes séances moi-même</button>
+  <button class="txtlink" style="margin:14px auto 4px" onclick="obChoose('none')">Rien ajouter pour le moment</button>`;
 }
 function drawOb(){
-  const s=OB.step,N=8,first=(OB.name||'').split(' ')[0];
+  const steps=obSteps(),st=steps[OB.step],N=steps.length,first=(OB.name||'').split(' ')[0];
   const big=(k,unit,step,lab)=>`<div class="obnum"><button onclick="obNum('${k}',-1,${step})">−</button><div><b class="num">${fmtW(OB[k])}</b><span>${unit}</span></div><button onclick="obNum('${k}',1,${step})">+</button></div>${lab?`<div class="obl">${lab}</div>`:''}`;
   const mini=g=>`<svg viewBox="${BODY.vb[g+'f']}"><path class="ol" d="${BODY.outline[g].front}"/>${BODY[g+'f'].map(p=>p.d.map(d=>`<path class="${BMAP[p.s]?'mu':'sk'}" d="${d}"/>`).join('')).join('')}</svg>`;
-  const V=[
-   `<div class="obh">Bienvenue dans<br><span class="grad">Lock In</span></div><div class="obs">Quelques questions pour que l’app soit à toi.</div><div class="obq">C’est quoi ton prénom ?</div><input id="obn" class="field obin" value="${esc(OB.name)}" placeholder="Prénom" autocomplete="given-name" onkeydown="if(event.key==='Enter')obStep(1)">`,
-   `<div class="obq">Salut ${esc(first)} 👋<br>Tu es…</div><div class="obs">Ça change la silhouette de ta carte musculaire.</div><div class="obsex">${[['m','Homme'],['f','Femme']].map(([k,l])=>`<button class="${OB.sex===k?'on':''}" onclick="OB.sex='${k}';drawOb()"><div class="bodies">${mini(k)}</div><b>${l}</b></button>`).join('')}</div>`,
-   `<div class="obq">Ta grandeur</div><div class="obs">En pieds et pouces.</div><div style="display:grid;gap:12px">${big('ft','pieds',1)}${big('inch','pouces',1)}</div><div class="obl">≈ ${Math.round((OB.ft*12+OB.inch)*2.54)} cm</div>`,
-   `<div class="obq">Ton poids</div>${big('w','lb',1,'Poids actuel')}<div style="height:18px"></div>${big('gw','lb',1,'Objectif de poids')}<div class="obl" style="color:var(--ac);font-weight:600">${OB.gw===OB.w?'Garder ton poids':OB.gw>OB.w?'+'+fmtW(OB.gw-OB.w)+' lb à prendre':'−'+fmtW(OB.w-OB.gw)+' lb à perdre'}</div>`,
-   `<div class="obq">Ton objectif principal</div><div class="obgoals">${GOALS.map(([k,l,e])=>`<button class="${OB.goal===k?'on':''}" onclick="OB.goal='${k}';drawOb()"><span>${e}</span>${l}</button>`).join('')}</div>`,
-   `<div class="obq">Combien de séances par semaine ?</div><div class="obs">Ça règle ta série 🔥 : les autres jours comptent comme repos permis.</div>${big('days','séances',1)}<div class="obl">${7-OB.days} jour${7-OB.days>1?'s':''} de repos par semaine</div>`,
-   obLists(),
-   `<div class="obq">Tu viens d’une autre app ?</div><div class="obs">Si tu utilisais Setgraph, exporte ton historique en CSV (Réglages du compte → Exporter) et importe-le ici. Sinon, passe cette étape.</div><button class="btn" onclick="pickFile('csv')">Importer un CSV Setgraph</button><div class="obl" style="margin-top:14px">Tu pourras aussi le faire plus tard dans Réglages.</div>`
-  ];
-  $('#ob').innerHTML=`<div class="obw"><div class="obp">${Array.from({length:N},(_,i)=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><div class="obc">${V[s]}</div>
-  <div class="obf">${s?`<button class="btn" style="flex:0 0 30%" onclick="obStep(-1)">Retour</button>`:''}<button class="btn pri" onclick="obStep(1)">${s===N-1?'C’est parti':'Continuer'}</button></div></div>`;
-  if(s===0)setTimeout(()=>{const i=$('#obn');i&&!i.value&&i.focus()},300);
+  const opts=(k,arr)=>`<div class="obopts">${arr.map(([v,l,sub])=>`<button class="${OB[k]===v?'on':''}" onclick="obPick('${k}','${v}')"><div><b>${l}</b><span>${sub}</span></div><i>${OB[k]===v?'✓':''}</i></button>`).join('')}</div>`;
+  const V={
+   name:`<div class="obh">Bienvenue dans<br><span class="grad">Lock In</span></div><div class="obs">Quelques questions (2 minutes) pour bâtir une app et un programme à ta mesure.</div><div class="obq">C’est quoi ton prénom ?</div><input id="obn" class="field obin" value="${esc(OB.name)}" placeholder="Prénom" autocomplete="given-name" onkeydown="if(event.key==='Enter')obStep(1)">`,
+   sex:`<div class="obq">Salut ${esc(first)} 👋<br>Tu es…</div><div class="obs">Ça change la silhouette de ta carte musculaire.</div><div class="obsex">${[['m','Homme'],['f','Femme']].map(([k,l])=>`<button class="${OB.sex===k?'on':''}" onclick="OB.sex='${k}';drawOb()"><div class="bodies">${mini(k)}</div><b>${l}</b></button>`).join('')}</div>`,
+   age:`<div class="obq">Quel âge as-tu ?</div><div class="obs">Pour ajuster le choix des exercices et le volume.</div>${big('age','ans',1)}`,
+   height:`<div class="obq">Ta grandeur</div><div class="obs">En pieds et pouces.</div><div style="display:grid;gap:12px">${big('ft','pieds',1)}${big('inch','pouces',1)}</div><div class="obl">≈ ${Math.round((OB.ft*12+OB.inch)*2.54)} cm</div>`,
+   weight:`<div class="obq">Ton poids</div>${big('w','lb',1,'Poids actuel')}<div style="height:18px"></div>${big('gw','lb',1,'Objectif de poids')}<div class="obl" style="color:var(--act,var(--ac));font-weight:600">${OB.gw===OB.w?'Garder ton poids':OB.gw>OB.w?'+'+fmtW(OB.gw-OB.w)+' lb à prendre':'−'+fmtW(OB.w-OB.gw)+' lb à perdre'}</div>`,
+   why:`<div class="obq">Pourquoi tu veux t’entraîner ?</div><div class="obs">Choisis tout ce qui s’applique.</div><div class="obgoals">${WHY.map(([k,l,e])=>`<button class="${OB.why.includes(k)?'on':''}" onclick="obPick('why','${k}')"><span>${e}</span>${l}</button>`).join('')}</div>`,
+   goal:`<div class="obq">Ton objectif principal</div><div class="obs">Celui qui compte le plus pour toi en ce moment.</div><div class="obgoals">${GOALS.map(([k,l,e])=>`<button class="${OB.goal===k?'on':''}" onclick="obPick('goal','${k}')"><span>${e}</span>${l}</button>`).join('')}</div>`,
+   level:`<div class="obq">Ton expérience au gym</div><div class="obs">Sois honnête, ça change le programme.</div>${opts('level',LEVELS)}`,
+   life:`<div class="obq">Ton quotidien, c’est plutôt…</div><div class="obs">En dehors du gym.</div>${opts('life',LIFE)}`,
+   equip:`<div class="obq">Où tu t’entraînes ?</div><div class="obs">On choisit les exercices selon ce que tu as.</div>${opts('equip',EQUIP)}`,
+   freq:`<div class="obq">Ton horaire</div><div class="obs">Séances par semaine. Les autres jours comptent comme repos permis pour ta série 🔥.</div>${big('days','séances',1)}<div class="obl" style="margin-bottom:22px">${7-OB.days} jour${7-OB.days>1?'s':''} de repos par semaine</div><div class="obq" style="font-size:20px">Durée d’une séance</div><div class="obdur">${[30,45,60,75].map(m=>`<button class="${OB.dur===m?'on':''}" onclick="obPick('dur',${m})">${m===75?'75+':m} min</button>`).join('')}</div>`,
+   plan:obPlanView(),
+   lists:obLists(),
+   import:`<div class="obq">Tu viens d’une autre app ?</div><div class="obs">Si tu utilisais Setgraph, exporte ton historique en CSV (Réglages du compte → Exporter) et importe-le ici. Sinon, passe cette étape.</div><button class="btn" onclick="pickFile('csv')">Importer un CSV Setgraph</button><div class="obl" style="margin-top:14px">Tu pourras aussi le faire plus tard dans Réglages.</div>`
+  };
+  const last=OB.step===N-1;
+  $('#ob').innerHTML=`<div class="obw"><div class="obp">${Array.from({length:N},(_,i)=>`<i class="${i<=OB.step?'on':''}"></i>`).join('')}</div><div class="obc ${OB._last!==st?'anim':''}">${V[st]}</div>
+  <div class="obf">${OB.step?`<button class="btn" style="flex:${st==='plan'?'1':'0 0 30%'}" onclick="obStep(-1)">Retour</button>`:''}${st==='plan'?'':`<button class="btn pri" onclick="obStep(1)">${last?'C’est parti':st==='why'&&!OB.why.length?'Passer':'Continuer'}</button>`}</div></div>`;
+  OB._last=st;
+  if(st==='name')setTimeout(()=>{const i=$('#obn');i&&!i.value&&i.focus()},300);
 }
 
 const SUGG={'Push':['Barbell Bench Press','Incline bench press','Seated Dumbbell Shoulder Press','Pec Fly À La Machine','Élévations latérales à la poulie','Pushdown Triceps (Corde)'],
