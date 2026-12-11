@@ -972,20 +972,21 @@ const HS_NAME='Lock In Santé';
 function hsNum(str){const m=String(str).match(/-?\d+(?:[.,]\d+)?/);if(!m)return 0;let v=parseFloat(m[0].replace(',','.'));return v}
 function hsW(str){let v=hsNum(str);if(/kg/i.test(str))v=v*2.20462;return Math.round(v*10)/10}
 function hsF(str){let v=hsNum(str);if(v>0&&v<1&&!/%/.test(str))v*=100;return Math.round(v*10)/10}
-function hsDate(str){str=String(str).trim();let t=NaN;
+function hsDate(str){str=String(str).normalize('NFC').replace(/[\u00a0\u202f\u2009]/g,' ').trim();let t=NaN;
   let m=str.match(/(\d{4}-\d{2}-\d{2})(?:[T ]\s*(\d{1,2})\s*[:h]\s*(\d{2}))?/);if(m)t=new Date(m[1]+'T'+(m[2]?m[2].padStart(2,'0')+':'+m[3]:'08:00')).getTime();
   else{const MO={jan:1,fév:2,fev:2,feb:2,mar:3,avr:4,apr:4,mai:5,may:5,juin:6,jun:6,juil:7,jul:7,aoû:8,aou:8,aug:8,sep:9,oct:10,nov:11,déc:12,dec:12};
     const mo=w=>{w=w.toLowerCase();return MO[w.slice(0,4)]||MO[w.slice(0,3)]};
-    m=str.match(/(\d{1,2})(?:er)?\s+([a-zéûô]{3,9})\.?\s+(\d{4})(?:\s*(?:à|,)?\s*(\d{1,2})\s*[:h]\s*(\d{2}))?/i);
+    m=str.match(/(\d{1,2})(?:er)?\s+([^\d\s.,]{3,10})\.?\s+(\d{4})(?:\s*(?:à|,)?\s*(\d{1,2})\s*[:h]\s*(\d{2}))?/i);
     if(m&&mo(m[2]))t=new Date(m[3]+'-'+String(mo(m[2])).padStart(2,'0')+'-'+m[1].padStart(2,'0')+'T'+(m[4]?m[4].padStart(2,'0')+':'+m[5]:'08:00')).getTime();
     else{m=str.match(/([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})/);if(m&&mo(m[1]))t=new Date(m[3]+'-'+String(mo(m[1])).padStart(2,'0')+'-'+m[2].padStart(2,'0')+'T08:00').getTime()}}
   return t}
 function healthIngest(text){
-  text=String(text||'');let n=0,last={};
+  text=String(text||'').normalize('NFC').replace(/[\u00a0\u202f\u2009]/g,' ').replace(/\r/g,'\n');let n=0,last={};
   // deux listes : « dates= [une date par ligne] poids= [une valeur par ligne] (gras= …) »
   const lm=text.match(/dates?\s*=([\s\S]*?)poids\s*=([\s\S]*?)(?:gras\s*=([\s\S]*))?$/i);
   if(lm){const ds=lm[1].split('\n').map(x=>x.trim()).filter(Boolean),ws=lm[2].split('\n').map(x=>x.trim()).filter(Boolean);
-    if(ds.length>1||ws.length>1){HSL={ds,ws,rev:false};if(hsPairs().length){showImport();return {n:-1,last}}}}
+    if(ds.length>1||ws.length>1){HSL={ds,ws,rev:false};if(hsPairs().length){showImport();return {n:-1,last}}
+      sheet('Dates illisibles',`<div class="hint" style="margin-top:0">Lock In a reçu ${ws.length} poids, mais n’a pas compris les dates. Envoie une capture de cet écran à Claude.</div><div class="card" style="font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap;word-break:break-all">${esc(ds.slice(0,3).join('\n'))}\n${esc([...ds[0]||''].slice(0,30).map(c=>c.charCodeAt(0).toString(16)).join(' '))}</div>`);return {n:-1,last}}}
   // historique : lignes « 2026-12-10… 170,2 lb » ou « … 15,3 % »
   const MO={janv:1,jan:1,févr:2,fevr:2,fév:2,feb:2,mars:3,mar:3,avr:4,apr:4,mai:5,may:5,juin:6,jun:6,juil:7,jul:7,août:8,aout:8,aug:8,sept:9,sep:9,oct:10,nov:11,déc:12,dec:12};
   const frD=line=>{let m=line.match(/(\d{1,2})(?:er)?\s+([a-zéûô]{3,9})\.?\s+(\d{4})(?:\s*(?:à|,)?\s*(\d{1,2})\s*[:h]\s*(\d{2}))?/i),M;
@@ -1367,7 +1368,7 @@ function openSettings(){
   <button class="row" onclick="pickFile('csv')"><div class="grow t">Importer un CSV (Setgraph)</div><span class="chev">›</span></button>
   <button class="row" onclick="exportCSV()"><div class="grow t">Exporter en CSV</div><span class="chev">›</span></button>
   <button class="row" onclick="wipe()"><div class="grow t" style="color:var(--down)">Tout effacer</div></button></div>
-  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.7.3</div>`);
+  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.7.4</div>`);
   requestAnimationFrame(()=>{const n=document.querySelector('.sheet .sb');if(n)n.scrollTop=y});
 }
 function setS(k,v){S.settings[k]=v;if(k==='accentHex')S.settings.accent='custom';save();if(k==='accent'||k==='theme'||k==='accentHex')applyAccent();openSettings();render()}
