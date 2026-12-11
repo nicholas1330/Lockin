@@ -323,6 +323,9 @@ input{font:inherit;color:inherit;user-select:text;-webkit-user-select:text}
 .obwl{align-items:flex-start}.obwl::first-letter{color:var(--up)}
 .obpl{padding:14px 16px}.obex{display:flex;gap:10px;font-size:15px;padding:5px 0}.obex span{width:20px;color:var(--mu2);font-weight:600;font-size:13px;padding-top:1px}
 .obc.anim{animation:rise .35s both}
+
+.bkcard{margin-top:12px;background:linear-gradient(135deg,color-mix(in srgb,#2f8cff 10%,var(--card)),var(--card))}
+.bkic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:22px;background:linear-gradient(135deg,#2f8cff,#5fd3ff);flex:none}
 </style>
 </head>
 <body>
@@ -551,7 +554,7 @@ function endSession(at,silent){
   const sets=S.sets.filter(x=>x.sid===S.active.id);
   if(sets.length)S.sessions.push({id:S.active.id,start:S.active.start,end:at||Date.now(),list:S.active.list,n:sets.length});
   S.active=null;save();closeSheet();
-  if(!silent){toast(sets.length?'Séance enregistrée 💪':'Séance annulée');render()}
+  if(!silent){toast(sets.length?'Séance enregistrée 💪':'Séance annulée');render();if(sets.length&&S.settings.endBk!==false)setTimeout(()=>endBkSheet(sets),500)}
 }
 
 /* ============ Séries consécutives (semaines) ============ */
@@ -632,6 +635,7 @@ function vToday(){
   const rec=recovery();const ready=Object.keys(MUSCLES).filter(m=>rec[m].st==='ok'&&rec[m].t).map(m=>MUSCLES[m]);
   const tired=Object.keys(MUSCLES).filter(m=>rec[m].st==='red').map(m=>MUSCLES[m]);
   if(S.sets.length)h+=`<div class="sec">Récupération</div><button class="card row" style="padding:16px" onclick="go('body')"><div class="grow"><div class="t">${tired.length?'Encore fatigués : '+tired.slice(0,4).join(', '):'Tout est récupéré'}</div><div class="s">${ready.length?'Prêts : '+ready.slice(0,5).join(', '):''}</div></div><span class="chev">›</span></button>`;
+  const lb=S.settings.lastBackup||0;if(S.sets.length>=10&&Date.now()-lb>7*DAY)h+=`<div class="card bkcard"><div style="display:flex;gap:12px;align-items:center"><div class="bkic">☁︎</div><div style="flex:1"><div style="font-weight:600">Sauvegarde ta progression</div><div class="s" style="color:var(--mu);font-size:13px">${lb?'Dernière sauvegarde '+ago(lb):'Jamais sauvegardé'} · ${S.sets.length} séries à protéger</div></div></div><button class="btn pri" style="margin-top:12px" onclick="exportJSON()">Sauvegarder dans iCloud</button><div class="hint" style="margin:8px 0 0;text-align:center">Choisis « Enregistrer dans Fichiers » → iCloud Drive</div></div>`;
   if(!S.sets.length)h+=`<div class="card" style="margin-top:12px"><div class="t" style="font-weight:600;margin-bottom:6px">Tu viens de Setgraph ?</div><div class="hint" style="margin:0 0 12px">Dans Setgraph : Réglages du compte → Exporter en CSV. Ensuite, importe le fichier ici.</div><button class="btn" onclick="pickFile('csv')">Importer un CSV de Setgraph</button></div>`;
   return h;
 }
@@ -927,7 +931,26 @@ function recView(id,sets,k){
 
 /* ============ Minuterie de repos ============ */
 let RT=JSON.parse(localStorage.getItem('lockin-rest')||'null'),rtTick,actx;
-function startRest(){RT={end:Date.now()+S.settings.rest*1000,total:S.settings.rest*1000,beeped:false};localStorage.setItem('lockin-rest',JSON.stringify(RT));unlockAudio();renderRest()}
+function startRest(){RT={end:Date.now()+S.settings.rest*1000,total:S.settings.rest*1000,beeped:false};localStorage.setItem('lockin-rest',JSON.stringify(RT));unlockAudio();renderRest();
+  if(S.settings.lockTimer)setTimeout(()=>{location.href='shortcuts://run-shortcut?name='+encodeURIComponent(RS_NAME)+'&input=text&text='+S.settings.rest},350)}
+const RS_NAME='Lock In Repos';
+function endBkSheet(sets){
+  sheet('Séance terminée 💪',`<div class="dsum" style="margin-bottom:14px"><div class="ds a1"><b class="num">${sets.length}</b><span>séries</span></div><div class="ds a4"><b class="num">${fmtN(vol(sets))}</b><span>lb soulevées</span></div><div class="ds a2"><b class="num">${new Set(sets.map(x=>x.ex)).size}</b><span>exercices</span></div></div>
+  <div class="card bkcard" style="margin-top:0"><div style="display:flex;gap:12px;align-items:center"><div class="bkic">☁︎</div><div style="flex:1"><div style="font-weight:600">Sauvegarder ta progression ?</div><div class="s" style="color:var(--mu);font-size:13px">Choisis « Enregistrer dans Fichiers » → iCloud Drive. Le fichier remplace l’ancien.</div></div></div></div>
+  <button class="btn pri" onclick="closeSheet();exportJSON()">Sauvegarder dans iCloud</button><button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">Plus tard</button>`);
+}
+function lockTimerHelp(){
+  sheet('Chrono sur l’écran verrouillé',`<div class="hint" style="margin-top:0">Une app web ne peut pas afficher de chrono quand ton cell est barré. Le truc : quand tu enregistres une série, Lock In lance un raccourci qui part une <b>minuterie de l’app Horloge</b>. Elle s’affiche sur l’écran verrouillé et sonne à la fin. À créer une seule fois.</div>
+  <div class="hsteps">
+  <div><b>1</b><span>Ouvre <i>Raccourcis</i> → <i>+</i> → nomme-le exactement <i>${RS_NAME}</i>.</span></div>
+  <div><b>2</b><span>Ajoute l’action <i>Démarrer la minuterie</i>.</span></div>
+  <div><b>3</b><span>Règle-la à ton temps de repos : <i>${Math.round(S.settings.rest/60*10)/10} minutes</i> (${dur(S.settings.rest*1000)}).</span></div>
+  <div><b>4</b><span>Ajoute <i>Ouvrir les URL</i> avec <code>webapp://nicholas1330.github.io/Lockin/</code> pour revenir direct dans Lock In.</span></div>
+  <div><b>5</b><span>Reviens ici et active <i>Chrono sur l’écran verrouillé</i>.</span></div>
+  </div>
+  <div class="hint">Si tu changes ton temps de repos dans Lock In, change-le aussi dans le raccourci (étape 3).</div>
+  <button class="btn" onclick="location.href='shortcuts://run-shortcut?name='+encodeURIComponent(RS_NAME)">Tester le raccourci</button>`,{tall:true});
+}
 function addRest(s){if(!RT)return;RT.end+=s*1000;RT.total+=s*1000;RT.beeped=false;localStorage.setItem('lockin-rest',JSON.stringify(RT));renderRest()}
 function stopRest(){RT=null;localStorage.removeItem('lockin-rest');renderRest()}
 function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}}
@@ -1384,7 +1407,7 @@ function openSettings(){
   <div class="card"><div class="hint" style="margin:0 0 8px">Repos entre les séries</div>${opt('rest',[60,90,120,150,180,240],v=>dur(v*1000))}
   <div class="hint" style="margin:12px 0 8px">Saut de charge (+/−)</div>${opt('step',[2.5,5,10],v=>String(v).replace('.',',')+' lb')}
   <div class="hint" style="margin:12px 0 8px">Poids de la barre</div>${opt('bar',[35,45],v=>v+' lb')}</div>
-  <div class="list"><button class="row" onclick="calcSheet()"><div class="grow t">Calculateur de plaques</div><span class="chev">›</span></button></div>
+  <div class="list"><button class="row" onclick="setS('lockTimer',${!st.lockTimer})"><div class="grow"><div class="t">Chrono sur l’écran verrouillé</div><div class="s">Lance une minuterie Horloge après chaque série</div></div><span class="tog ${st.lockTimer?'on':''}"></span></button><button class="row" onclick="lockTimerHelp()"><div class="grow t">Installer le raccourci du chrono</div><span class="chev">›</span></button><button class="row" onclick="calcSheet()"><div class="grow t">Calculateur de plaques</div><span class="chev">›</span></button></div>
   <div class="sec">Séries consécutives</div>
   <div class="card"><div class="hint" style="margin:0 0 8px">Jours de repos permis par semaine sans briser ta série.</div>${opt('restDays',[1,2,3,4],v=>v+' repos')}<div class="hint" style="margin:10px 0 0">Objectif : ${7-st.restDays} séances par semaine.</div></div>
   <div class="list"><button class="row" onclick="setS('celebrate',${!st.celebrate})"><div class="grow"><div class="t">Célébrations de records</div><div class="s">Confettis quand tu bats un record</div></div><span class="tog ${st.celebrate?'on':''}"></span></button></div>
@@ -1393,14 +1416,15 @@ function openSettings(){
   <div class="list"><div class="row"><div class="grow t">Unités</div><div class="r">Poids en lb · distance en km</div></div>
   <button class="row" onclick="healthSheet()"><div class="grow"><div class="t">Apple Santé</div><div class="s">Ce qui est possible</div></div><span class="chev">›</span></button></div>
   <div class="sec">Mes données</div>
-  <div class="hint">${S.sets.length} séries · ${Object.values(S.exercises).filter(e=>exSets(e.id).length).length} exercices · ${trainedDays().size} jours d’entraînement. Tout reste sur ton téléphone : exporte une sauvegarde de temps en temps.</div>
+  <div class="hint">${S.sets.length} séries · ${Object.values(S.exercises).filter(e=>exSets(e.id).length).length} exercices · ${trainedDays().size} jours d’entraînement. Tout reste sur ton téléphone. ${st.lastBackup?'Dernière sauvegarde : '+ago(st.lastBackup)+'.':'Aucune sauvegarde encore.'} Choisis « Enregistrer dans Fichiers » → iCloud Drive pour la garder à l’abri.</div>
   <div class="list">
-  <button class="row" onclick="exportJSON()"><div class="grow t">Exporter une sauvegarde</div><span class="chev">›</span></button>
+  <button class="row" onclick="exportJSON()"><div class="grow t">Sauvegarder maintenant</div><span class="chev">›</span></button>
+  <button class="row" onclick="setS('endBk',${st.endBk===false})"><div class="grow"><div class="t">Proposer à la fin de chaque séance</div><div class="s">Une touche pour sauvegarder dans iCloud</div></div><span class="tog ${st.endBk!==false?'on':''}"></span></button>
   <button class="row" onclick="pickFile('json')"><div class="grow t">Restaurer une sauvegarde</div><span class="chev">›</span></button>
   <button class="row" onclick="pickFile('csv')"><div class="grow t">Importer un CSV (Setgraph)</div><span class="chev">›</span></button>
   <button class="row" onclick="exportCSV()"><div class="grow t">Exporter en CSV</div><span class="chev">›</span></button>
   <button class="row" onclick="wipe()"><div class="grow t" style="color:var(--down)">Tout effacer</div></button></div>
-  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.8</div>`);
+  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.9</div>`);
   requestAnimationFrame(()=>{const n=document.querySelector('.sheet .sb');if(n)n.scrollTop=y});
 }
 function setS(k,v){S.settings[k]=v;if(k==='accentHex')S.settings.accent='custom';save();if(k==='accent'||k==='theme'||k==='accentHex')applyAccent();openSettings();render()}
@@ -1415,7 +1439,7 @@ function download(name,text,type){
   if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(()=>{});return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>a.remove(),500);
 }
-function exportJSON(){download('lockin-sauvegarde-'+today()+'.json',JSON.stringify(S),'application/json')}
+function exportJSON(){S.settings.lastBackup=Date.now();save();download('lockin-sauvegarde.json',JSON.stringify(S),'application/json')}
 function exportCSV(){
   const rows=[['date','exercice','reps','poids_lb','type']];
   [...S.sets].sort((a,b)=>a.t-b.t).forEach(s=>rows.push([new Date(s.t).toISOString(),S.exercises[s.ex]?.name||'',s.reps,s.w,{w:'echauffement',d:'drop',s:'superset'}[s.tag]||'']));
