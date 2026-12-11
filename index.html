@@ -67,9 +67,9 @@ input{font:inherit;color:inherit;user-select:text;-webkit-user-select:text}
 .empty{text-align:center;color:var(--mu);padding:34px 20px;font-size:15px;line-height:1.5}
 .empty b{display:block;color:var(--tx);font-size:17px;margin-bottom:4px}
 
-.fig{display:block}.fig .fl{fill:none;stroke:var(--ac);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.fig .ff{opacity:.38}.fig .fb{fill:none;stroke:var(--ac);stroke-width:10;stroke-linecap:round}.fig .fh{fill:var(--ac)}
-.fig .fq{fill:var(--mu2)}.fig .fk{fill:var(--mu)}.fig .fs{fill:none;stroke:var(--mu2);stroke-width:4;stroke-linecap:round}.fig .fc{fill:none;stroke:var(--mu2);stroke-width:2}.fig .fg{stroke:var(--line);stroke-width:3;stroke-linecap:round}.fig .fp{fill:var(--card2);stroke:var(--mu2);stroke-width:2}
-.fth{width:44px;height:44px;flex:none;border-radius:12px;background:color-mix(in srgb,var(--ac) 7%,var(--card2));display:grid;place-items:center;overflow:hidden}.fth .fig{width:44px;height:44px}.fth .fig .fl{stroke-width:9}.fth .fig .fb{stroke-width:12}
+.fig{display:block}.fig .fn,.fig .fa,.fig .ff{stroke:var(--card);stroke-width:1.6;paint-order:stroke}.fig .fn{fill:var(--ac)}.fig .fa{fill:color-mix(in srgb,var(--ac) 84%,#000)}.fig .ff{fill:color-mix(in srgb,var(--ac) 36%,var(--card))}
+.fig .fq{fill:var(--mu2)}.fig .fq2{fill:none;stroke:var(--mu);stroke-width:1.5;opacity:.5}.fig .fk{fill:var(--mu)}.fig .fs{fill:none;stroke:var(--mu2);stroke-width:4;stroke-linecap:round}.fig .fc{fill:none;stroke:var(--mu2);stroke-width:2}.fig .fg{stroke:var(--line);stroke-width:3;stroke-linecap:round}.fig .fp{fill:var(--card2);stroke:var(--mu2);stroke-width:2}
+.fth{width:44px;height:44px;flex:none;border-radius:12px;background:color-mix(in srgb,var(--ac) 7%,var(--card2));display:grid;place-items:center;overflow:hidden}.fth .fig{width:46px;height:46px}.fth .fig .fn,.fth .fig .fa,.fth .fig .ff{stroke-width:0}
 .fth.no{color:var(--mu2);font-size:18px;font-weight:600}
 .figgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.figgrid button{background:var(--card2);border-radius:14px;padding:4px;aspect-ratio:1}.figgrid button.on{outline:3px solid var(--ac)}.figgrid .fig{width:100%;height:100%}
 .howfig{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--ac) 10%,var(--card)),var(--card) 70%);border-radius:24px;box-shadow:var(--sh);padding:10px 10px 4px;margin-bottom:12px}.howfig .fig{width:100%;max-width:300px;margin:0 auto;aspect-ratio:1}
@@ -522,7 +522,7 @@ const IC={
 };
 
 /* ============ Dessins d'exercices (bonshommes animés originaux) ============ */
-const FG={T:46,UA:27,FA:25,TH:38,SH:37,FT:11,NK:14,HR:8.5,G:181};
+const FG={T:46,UA:29,FA:26,TH:38.5,SH:37.5,FT:11,NK:16,HR:8.5,G:181};
 const fgD=a=>{a=a*Math.PI/180;return [Math.sin(a),Math.cos(a)]};
 const fgA=(p,q)=>Math.atan2(q[0]-p[0],q[1]-p[1])*180/Math.PI;
 const fgAdd=(p,a,l)=>{const d=fgD(a);return [p[0]+d[0]*l,p[1]+d[1]*l]};
@@ -581,29 +581,62 @@ function fgLerp(a,b,u){
 }
 // équipement / décor : liste de [type, ...]
 function fgEq(q,P){
-  const pt=r=>typeof r==='string'?(r==='hand'?P.h1:r==='sh'?P.sh:r==='hip'?P.hip:r==='foot'?P.a1:r==='hand2'?P.h1:P[r]):r;
-  return q.map(e=>{const [ty,r,o]=e,p=pt(r),x=p?p[0]+(o?o[0]:0):0,y=p?p[1]+(o?o[1]:0):0;
+  const pt=r=>typeof r==='string'?(r==='hand'?P.h1:r==='sh'?P.sh:r==='hip'?P.hip:r==='foot'?P.a1:P[r]):r;
+  return q.map(e=>{const [ty,r,o]=e,p=pt(r),x=p?p[0]+(o?o[0]:0):0,y=p?p[1]+(o?o[1]:0):0,X=f1(x),Y=f1(y);
     switch(ty){
-      case 'plate':return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15" class="fq"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" class="fk"/>`;
-      case 'db':return `<rect x="${(x-7).toFixed(1)}" y="${(y-4.5).toFixed(1)}" width="14" height="9" rx="3" class="fq"/>`;
-      case 'dbv':return `<rect x="${(x-4.5).toFixed(1)}" y="${(y-7).toFixed(1)}" width="9" height="14" rx="3" class="fq"/>`;
-      case 'bar':return `<path d="${fgL([x-26,y],[x+26,y])}" class="fs"/><rect x="${(x-34).toFixed(1)}" y="${(y-8).toFixed(1)}" width="7" height="16" rx="2" class="fq"/><rect x="${(x+27).toFixed(1)}" y="${(y-8).toFixed(1)}" width="7" height="16" rx="2" class="fq"/>`;
-      case 'cable':return `<path d="${fgL(e[3],[x,y])}" class="fc"/><circle cx="${e[3][0]}" cy="${e[3][1]}" r="4" class="fk"/>`;
-      case 'handle':return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" class="fq"/>`;
-      case 'plat':return `<path d="${fgL([x+3-10,y-14],[x+3+10,y+12])}" class="fs" style="stroke-width:6"/>`;
-      case 'wheel':return `<circle cx="${x.toFixed(1)}" cy="${(FG.G-9).toFixed(1)}" r="9" class="fq"/>`;
-      case 'hbar':return `<path d="${fgL([P.h1[0]-12,P.h1[1]],[P.h0[0]+12,P.h0[1]])}" class="fs"/>`+(e[3]?`<path d="${fgL(e[3],[100,P.h0[1]])}" class="fc"/>`:'');
-      case 'pad':return `<rect x="${(x-6).toFixed(1)}" y="${(y-6).toFixed(1)}" width="12" height="12" rx="4" class="fq"/>`;
+      case 'plate':return `<circle cx="${X}" cy="${Y}" r="17" class="fq"/><circle cx="${X}" cy="${Y}" r="12.5" class="fq2"/><circle cx="${X}" cy="${Y}" r="3.6" class="fk"/>`;
+      case 'db':return `<circle cx="${X}" cy="${Y}" r="8" class="fq"/><circle cx="${X}" cy="${Y}" r="2.6" class="fk"/>`;
+      case 'dbv':return `<rect x="${f1(x-5.5)}" y="${f1(y-10)}" width="11" height="6" rx="2" class="fq"/><rect x="${f1(x-5.5)}" y="${f1(y+4)}" width="11" height="6" rx="2" class="fq"/><path d="M${X} ${f1(y-5)}V${f1(y+5)}" class="fs" style="stroke-width:3"/>`;
+      case 'dbf':return `<path d="M${f1(x-9)} ${Y}H${f1(x+9)}" class="fs" style="stroke-width:3"/><rect x="${f1(x-12)}" y="${f1(y-7)}" width="6" height="14" rx="2" class="fq"/><rect x="${f1(x+6)}" y="${f1(y-7)}" width="6" height="14" rx="2" class="fq"/>`;
+      case 'cable':return `<path d="M${f1(e[3][0])} ${f1(e[3][1])}L${X} ${Y}" class="fc"/><circle cx="${e[3][0]}" cy="${e[3][1]}" r="4.5" class="fk"/>`;
+      case 'handle':return `<rect x="${f1(x-3.5)}" y="${f1(y-8)}" width="7" height="16" rx="3" class="fk"/>`;
+      case 'plat':return `<path d="M${f1(x-9)} ${f1(y-16)}L${f1(x+11)} ${f1(y+12)}" class="fs" style="stroke-width:7"/>`;
+      case 'wheel':return `<circle cx="${X}" cy="${f1(FG.G-9)}" r="10" class="fq"/><circle cx="${X}" cy="${f1(FG.G-9)}" r="3" class="fk"/>`;
+      case 'pad':return `<rect x="${f1(x-7)}" y="${f1(y-7)}" width="14" height="14" rx="5" class="fp"/>`;
+      case 'hbar':return `<path d="M${f1(P.h1[0]-14)} ${f1(P.h1[1])}L${f1(P.h0[0]+14)} ${f1(P.h0[1])}" class="fs" style="stroke-width:4"/>`+(e[3]?`<path d="M${e[3][0]} ${e[3][1]}L100 ${f1(P.h0[1])}" class="fc"/>`:'');
+      case 'fbar':return `<path d="M${f1(P.h1[0]-22)} ${f1(P.h1[1])}L${f1(P.h0[0]+22)} ${f1(P.h0[1])}" class="fs" style="stroke-width:3.5"/><rect x="${f1(P.h1[0]-30)}" y="${f1(P.h1[1]-14)}" width="8" height="28" rx="2" class="fq"/><rect x="${f1(P.h0[0]+22)}" y="${f1(P.h0[1]-14)}" width="8" height="28" rx="2" class="fq"/>`;
     }return ''}).join('');
 }
+const f1=v=>v.toFixed(1);
+// membre effilé (capsule) de A (rayon r1) à B (rayon r2)
+function fgCap(A,B,r1,r2,cl){
+  const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||.01,ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+  return `<path class="${cl}" d="M${f1(A[0]+nx*r1)} ${f1(A[1]+ny*r1)}L${f1(B[0]+nx*r2)} ${f1(B[1]+ny*r2)}A${r2} ${r2} 0 0 0 ${f1(B[0]-nx*r2)} ${f1(B[1]-ny*r2)}L${f1(A[0]-nx*r1)} ${f1(A[1]-ny*r1)}A${r1} ${r1} 0 0 0 ${f1(A[0]+nx*r1)} ${f1(A[1]+ny*r1)}Z"/>`;
+}
+// contour lisse fermé (Catmull-Rom)
+function fgSmooth(pts){
+  const n=pts.length;let d=`M${f1(pts[0][0])} ${f1(pts[0][1])}`;
+  for(let i=0;i<n;i++){const p0=pts[(i-1+n)%n],p1=pts[i],p2=pts[(i+1)%n],p3=pts[(i+2)%n];
+    d+=`C${f1(p1[0]+(p2[0]-p0[0])/6)} ${f1(p1[1]+(p2[1]-p0[1])/6)} ${f1(p2[0]-(p3[0]-p1[0])/6)} ${f1(p2[1]-(p3[1]-p1[1])/6)} ${f1(p2[0])} ${f1(p2[1])}`}
+  return d+'Z';
+}
+// profil du torse : [position le long du tronc (0 hanche → 1 épaule), décalage (+ = devant)]
+const FTOR=[[-.08,-8],[.1,-9.5],[.36,-7.2],[.6,-8.6],[.84,-9.4],[1.0,-7],[1.05,-1],[1.01,5],[.86,9.6],[.68,9.4],[.5,6.6],[.3,6.4],[.1,7.6],[-.08,5.5],[-.14,-1.5]];
+function fgTorso(hip,sh,cl){
+  const dx=sh[0]-hip[0],dy=sh[1]-hip[1],nx=-dy/FG.T,ny=dx/FG.T;
+  return `<path class="${cl}" d="${fgSmooth(FTOR.map(([u,v])=>[hip[0]+dx*u+nx*v,hip[1]+dy*u+ny*v]))}"/>`;
+}
+const FR={ua:[6,4.6],fa:[4.6,3.4],th:[8.6,5.6],sh:[5.6,3.9],ft:[3.9,3],hand:4.2};
+function fgLimbs(sh,e,h,cl){return fgCap(sh,e,FR.ua[0],FR.ua[1],cl)+fgCap(e,h,FR.fa[0],FR.fa[1],cl)+`<circle class="${cl}" cx="${f1(h[0])}" cy="${f1(h[1])}" r="${FR.hand}"/>`}
+function fgLeg(hip,k,a,t,cl){return fgCap(hip,k,FR.th[0],FR.th[1],cl)+fgCap(k,a,FR.sh[0],FR.sh[1],cl)+fgCap(a,t,FR.ft[0],FR.ft[1],cl+' fsh')}
 function fgDraw(P,front){
-  if(front)return `<path d="${fgL(P.h1,P.e1,P.s1,P.s0,P.e0,P.h0)}" class="fl"/><path d="${fgL(P.neck,P.pel)}" class="fb"/><path d="${fgL(P.t1,P.a1,P.k1,P.p1,P.p0,P.k0,P.a0,P.t0)}" class="fl"/><circle cx="${P.hd[0].toFixed(1)}" cy="${P.hd[1].toFixed(1)}" r="${FG.HR}" class="fh"/>`;
-  return `<path d="${fgL(P.t2,P.a2,P.k2,P.hip)}" class="fl ff"/><path d="${fgL(P.sh,P.e2,P.h2)}" class="fl ff"/><path d="${fgL(P.hip,P.sh)}" class="fb"/><path d="${fgL(P.hip,P.k1,P.a1,P.t1)}" class="fl"/><path d="${fgL(P.sh,P.e1,P.h1)}" class="fl"/><circle cx="${P.hd[0].toFixed(1)}" cy="${P.hd[1].toFixed(1)}" r="${FG.HR}" class="fh"/>`;
+  if(front){
+    const sy=P.neck[1],hy=P.pel[1],c=P.neck[0],H=(hy-sy);
+    const tor=[[c-15,sy-1],[c-17,sy+6],[c-15.5,sy+H*.32],[c-12,sy+H*.62],[c-11.5,hy-6],[c-13.5,hy+2],[c,hy+5],[c+13.5,hy+2],[c+11.5,hy-6],[c+12,sy+H*.62],[c+15.5,sy+H*.32],[c+17,sy+6],[c+15,sy-1],[c,sy-3]];
+    return fgLeg(P.p1,P.k1,P.a1,P.t1,'fn')+fgLeg(P.p0,P.k0,P.a0,P.t0,'fn')+`<path class="fn" d="${fgSmooth(tor)}"/>`+
+      fgCap([c,sy-2],[P.hd[0],P.hd[1]+4],4.5,4.5,'fn')+`<circle class="fn" cx="${f1(P.hd[0])}" cy="${f1(P.hd[1])}" r="9"/>`+
+      fgLimbs(P.s1,P.e1,P.h1,'fn')+fgLimbs(P.s0,P.e0,P.h0,'fn')+`<circle class="fn" cx="${f1(P.s1[0])}" cy="${f1(P.s1[1]+2)}" r="6.6"/><circle class="fn" cx="${f1(P.s0[0])}" cy="${f1(P.s0[1]+2)}" r="6.6"/>`;
+  }
+  const u=[(P.sh[0]-P.hip[0])/FG.T,(P.sh[1]-P.hip[1])/FG.T],nk=[P.sh[0]+u[0]*5,P.sh[1]+u[1]*5];
+  return fgLeg(P.hip,P.k2,P.a2,P.t2,'ff')+fgLimbs(P.sh,P.e2,P.h2,'ff')+
+    fgCap(nk,P.hd,4.6,4.6,'fn')+fgTorso(P.hip,P.sh,'fn')+fgLeg(P.hip,P.k1,P.a1,P.t1,'fn')+
+    `<circle class="fn" cx="${f1(P.hd[0])}" cy="${f1(P.hd[1])}" r="9"/>`+`<circle class="fa" cx="${f1(P.sh[0]-u[0]*4)}" cy="${f1(P.sh[1]-u[1]*4)}" r="6.4"/>`+fgLimbs(P.sh,P.e1,P.h1,'fa');
 }
 // image statique (u = position dans le mouvement 0..1) ou animée (frames SVG empilés, CSS)
 function figSVG(fam,opt={}){
   const F=FIGS[fam];if(!F)return '';
-  const poses=F.p,front=!!F.front,N=opt.still?1:(F.n||14),eq=F.eq||[],bg=F.bg||'';
+  let poses=F.p;const front=!!F.front,N=opt.still?1:(F.n||14),eq=F.eq||[],bg=F.bg||'';
+  const DF=front?{al:1,ual:1,sr:0,hx:0,tl:1}:{nk:0};poses=poses.map(p=>Object.assign({},DF,p));
   const frames=[];
   if(opt.still!==undefined&&opt.still!==false){frames.push(fgLerp(poses[0],poses[1%poses.length],opt.still===true?.85:opt.still))}
   else for(let i=0;i<poses.length;i++){const a=poses[i],b=poses[(i+1)%poses.length];for(let j=0;j<N;j++)frames.push(fgLerp(a,b,fgEase(j/N)))}
@@ -629,7 +662,7 @@ const FB={
   post:'<path d="M148 56V182" class="fs"/>'
 };
 const FS=(o,p)=>Object.assign({p,d:2.8},o);
-const SQ=[{P:[98,103.5],t:180,F:[104,178],ft:92,Hr:[-7,4],eb:-1},{P:[70,140],t:142,F:[104,178],ft:92,Hr:[-7,4],eb:-1}];
+const SQ=[{P:[98,103.5],t:180,F:[104,178],ft:92,a:-40,f:156},{P:[70,140],t:142,F:[104,178],ft:92,a:-40,f:156}];
 const BEN=(a,b,eq)=>FS({bg:FB.bench,eq},[{P:[116,131],t:-90,F:[150,178],ft:92,kb:1,H:a,eb:1},{P:[116,131],t:-90,F:[150,178],ft:92,kb:1,H:b,eb:1}]);
 const STAND={P:[98,103.5],t:180,F:[102,178],ft:92};
 const CURL=(eq,x)=>FS({eq},[Object.assign({},STAND,{a:2,f:4},x),Object.assign({},STAND,{a:10,f:150},x)]);
@@ -639,10 +672,10 @@ const FIGS={
   fsq:FS({eq:[['plate','sh',[7,-2]]]},SQ.map(p=>Object.assign({},p,{Hr:[10,2],eb:1,t:p.t===180?180:150}))),
   gob:FS({eq:[['dbv','hand']]},[{P:[98,103.5],t:180,F:[104,178],ft:92,Hr:[14,16],eb:1},{P:[72,138],t:152,F:[104,178],ft:92,Hr:[14,16],eb:1}]),
   bwsq:FS({},[{P:[98,103.5],t:180,F:[104,178],ft:92,Hr:[3,51]},{P:[72,138],t:148,F:[104,178],ft:92,Hr:[51,4]}]),
-  lp:FS({floor:false,bg:'<path d="M36 92L72 150H104" class="fs" style="stroke-width:9"/><path d="M90 150V182" class="fs"/>',eq:[['plat','foot']]},[{P:[82,143],t:212,F:[140,98],ft:165,kb:1,Hh:[8,4]},{P:[82,143],t:212,F:[110,104],ft:165,kb:1,Hh:[8,4]}]),
+  lp:FS({floor:false,bg:'<path d="M42 100L77 155H108" class="fs" style="stroke-width:9"/><path d="M92 155V182M60 182H124" class="fs"/>',eq:[['plat','foot']]},[{P:[82,143],t:212,F:[140,98],ft:165,kb:1,Hh:[8,4]},{P:[82,143],t:212,F:[110,104],ft:165,kb:1,Hh:[8,4]}]),
   lunge:FS({},[{P:[100,104],t:180,F:[124,178],ft:92,F2:[78,171],ft2:42,Hr:[3,51]},{P:[96,138],t:180,F:[124,178],ft:92,F2:[64,170],ft2:42,Hr:[3,51]}]),
   bulg:FS({bg:'<rect x="18" y="140" width="44" height="8" rx="4" class="fp"/><path d="M30 148V182M52 148V182" class="fs"/>',eq:[['dbv','hand']]},[{P:[94,106],t:180,F:[118,178],ft:92,F2:[52,132],ft2:-95,Hr:[3,51]},{P:[90,140],t:172,F:[118,178],ft:92,F2:[50,132],ft2:-95,Hr:[3,51]}]),
-  dl:FS({eq:[['plate','hand']]},[{P:[78,124],t:112,F:[104,178],ft:92,H:[114,162]},{P:[98,103.5],t:180,F:[102,178],ft:92,Hr:[3,51]}]),
+  dl:FS({eq:[['plate','hand']]},[{P:[72,131],t:122,F:[104,178],ft:92,H:[110,164]},{P:[98,103.5],t:180,F:[102,178],ft:92,Hr:[3,51]}]),
   rdl:FS({eq:[['plate','hand']]},[{P:[98,103.5],t:180,F:[102,178],ft:92,Hr:[3,51]},{P:[80,108],t:100,F:[104,178],ft:92,Hr:[2,51]}]),
   rdldb:FS({eq:[['dbv','hand']]},[{P:[98,103.5],t:180,F:[102,178],ft:92,Hr:[3,51]},{P:[80,108],t:100,F:[104,178],ft:92,Hr:[2,51]}]),
   thrust:FS({bg:'<rect x="16" y="121" width="46" height="61" rx="6" class="fp"/>',eq:[['plate','hip',[2,-14]]]},[{S:[58,115],P:[92,160],F:[134,178],ft:92,Hh:[2,-6]},{S:[58,115],P:[100,116],F:[134,178],ft:92,Hh:[2,-6]}]),
@@ -654,14 +687,14 @@ const FIGS={
   fly:FS({front:1,floor:false,bg:'<rect x="82" y="34" width="36" height="128" rx="9" class="fp"/>',eq:[['db','h0'],['db','h1']]},[{y:120,a:88,f:92,l:10,s:4},{y:120,a:-62,f:-66,al:.3,l:10,s:4}]),
   cfly:FS({front:1,eq:[['cable','h1',null,[20,34]],['cable','h0',null,[180,34]]]},[{y:103,a:70,f:74},{y:103,a:-20,f:-52,al:.62}]),
   pecdeck:FS({front:1,floor:false,bg:'<rect x="80" y="62" width="40" height="78" rx="8" class="fp"/>',eq:[['pad','e0'],['pad','e1']]},[{y:140,tl:.35,s:0,a:90,f:180},{y:140,tl:.35,s:0,a:-80,ual:.35,f:180}]),
-  cpress:FS({bg:FB.seat+FB.back,eq:[['handle','hand']]},[Object.assign({},SEATP,{P:[72,136],t:183,Hr:[12,8],eb:-1}),Object.assign({},SEATP,{P:[72,136],t:183,Hr:[51,6]})]),
+  cpress:FS({bg:FB.seat+FB.back,eq:[['handle','hand']]},[Object.assign({},SEATP,{P:[72,136],t:183,a:-48,f:96}),Object.assign({},SEATP,{P:[72,136],t:183,a:84,f:88})]),
   pushup:FS({},[{plank:1,F:[16,174],ft:20,S:[126,124],H:[127,176],eb:1},{plank:1,F:[16,174],ft:20,S:[134,150],H:[127,176],eb:1}]),
   decl:FS({bg:'<rect x="2" y="146" width="40" height="36" rx="6" class="fp"/>'},[{plank:1,F:[24,140],ft:20,S:[143,124],H:[144,176],eb:1},{plank:1,F:[24,140],ft:20,S:[145,152],H:[144,176],eb:1}]),
   pike:FS({},[{P:[78,104],S:[118,130],F:[40,174],ft:20,H:[126,176],eb:1},{P:[78,104],S:[120,148],F:[40,174],ft:20,H:[126,176],eb:1}]),
   mc:FS({d:1.1},[{P:[84,138],S:[128,124],H:[129,176],F:[16,172],ft:20,F2:[92,166],ft2:30},{P:[84,138],S:[128,124],H:[129,176],F:[92,166],ft:30,F2:[16,172],ft2:20}]),
   plank:FS({d:3.4},[{plank:1,S:[126,150],F:[8,174],ft:10,a:0,f:90},{plank:1,S:[126,148],F:[8,174],ft:10,a:0,f:90}]),
   splank:FS({d:3.4},[{plank:1,S:[126,150],F:[8,174],ft:10,a:0,f:90,a2:150,f2:150},{plank:1,S:[126,147],F:[8,174],ft:10,a:0,f:90,a2:182,f2:182}]),
-  dips:FS({bg:FB.rack},[{S:[100,50],t:182,H:[104,100],eb:1,l:6,s:-60},{S:[96,76],t:164,H:[104,100],eb:1,l:20,s:-50}]),
+  dips:FS({bg:FB.rack},[{S:[101,46],t:182,H:[104,100],eb:1,l:6,s:-60},{S:[96,76],t:164,H:[104,100],eb:1,l:20,s:-50}]),
   ohp:FS({eq:[['plate','hand']]},[Object.assign({},STAND,{Hr:[9,4],eb:-1}),Object.assign({},STAND,{Hr:[3,-50]})]),
   spress:FS({bg:FB.seat+FB.back,eq:[['db','hand']]},[Object.assign({},SEATP,{P:[72,136],Hr:[7,-6],eb:-1}),Object.assign({},SEATP,{P:[72,136],Hr:[3,-51]})]),
   spressm:FS({bg:FB.seat+FB.back,eq:[['handle','hand']]},[Object.assign({},SEATP,{P:[72,136],Hr:[7,-6],eb:-1}),Object.assign({},SEATP,{P:[72,136],Hr:[3,-51]})]),
@@ -672,7 +705,7 @@ const FIGS={
   row:FS({eq:[['plate','hand']]},[{P:[80,108],t:106,F:[104,178],ft:92,Hr:[2,51]},{P:[80,108],t:106,F:[104,178],ft:92,Hr:[-14,28],eb:1}]),
   rowdb:FS({eq:[['dbv','hand']]},[{P:[80,108],t:106,F:[104,178],ft:92,Hr:[2,51]},{P:[80,108],t:106,F:[104,178],ft:92,Hr:[-14,28],eb:1}]),
   crow:FS({bg:'<rect x="36" y="152" width="80" height="8" rx="4" class="fp"/><path d="M152 132V172" class="fs" style="stroke-width:6"/>',eq:[['cable','hand',null,[166,150]],['handle','hand']]},[{P:[70,146],t:158,F:[146,152],ft:172,kb:1,Hr:[50,8]},{P:[70,146],t:186,F:[146,152],ft:172,kb:1,Hr:[14,30],eb:1}]),
-  mrow:FS({bg:FB.seat+'<rect x="122" y="82" width="9" height="44" rx="4" class="fp"/>',eq:[['handle','hand']]},[Object.assign({},SEATP,{P:[80,136],t:174,Hr:[50,8]}),Object.assign({},SEATP,{P:[80,136],t:178,Hr:[-8,22],eb:1})]),
+  mrow:FS({bg:FB.seat+'<rect x="122" y="82" width="9" height="44" rx="4" class="fp"/>',eq:[['handle','hand']]},[Object.assign({},SEATP,{P:[80,136],t:172,a:82,f:86}),Object.assign({},SEATP,{P:[80,136],t:180,a:-70,f:70})]),
   invrow:FS({bg:'<path d="M118 96H160M152 96V182" class="fs"/>'},[{plank:1,F:[12,176],ft:160,S:[129.4,146.7],H:[138,96],eb:1},{plank:1,F:[12,176],ft:160,S:[111,106.6],H:[138,96],eb:1}]),
   pulldown:FS({front:1,floor:false,bg:'<rect x="70" y="141" width="60" height="8" rx="4" class="fp"/>',eq:[['hbar',null,null,[100,4]]]},[{y:140,tl:.35,s:0,a:160,f:166},{y:140,tl:.35,s:0,a:38,f:174}]),
   pullup:FS({front:1,floor:false,bg:FB.pbar},[{y:124,a:165,f:165,l:4,s:-4},{y:100,a:95,f:200,l:4,s:-4}]),
@@ -689,15 +722,15 @@ const FIGS={
   skull:FS({bg:FB.bench,eq:[['plate','hand']]},[{P:[116,131],t:-90,F:[150,178],ft:92,kb:1,a:196,f:196},{P:[116,131],t:-90,F:[150,178],ft:92,kb:1,a:196,f:262}]),
   legext:FS({bg:FB.seat+FB.back,eq:[['pad','foot',[3,0]]]},[{P:[80,136],t:184,l:90,s:2,Hh:[10,4]},{P:[80,136],t:184,l:90,s:84,Hh:[10,4]}]),
   legcurl:FS({bg:FB.seat+FB.back,eq:[['pad','foot',[4,0]]]},[{P:[80,136],t:184,l:90,s:78,Hh:[10,4]},{P:[80,136],t:184,l:90,s:-22,Hh:[10,4]}]),
-  abd:FS({front:1,floor:false,bg:'<rect x="70" y="141" width="60" height="8" rx="4" class="fp"/>',eq:[['pad','k0'],['pad','k1']]},[{y:140,tl:.4,l:14,s:0,a:14,f:14},{y:140,tl:.4,l:62,s:2,a:14,f:14}]),
-  add:FS({front:1,floor:false,bg:'<rect x="70" y="141" width="60" height="8" rx="4" class="fp"/>',eq:[['pad','k0'],['pad','k1']]},[{y:140,tl:.4,l:62,s:2,a:14,f:14},{y:140,tl:.4,l:14,s:0,a:14,f:14}]),
+  abd:FS({front:1,floor:false,bg:'<rect x="70" y="141" width="60" height="8" rx="4" class="fp"/>',eq:[['pad','k0'],['pad','k1']]},[{y:140,tl:.55,l:10,s:0,a:14,f:14},{y:140,tl:.55,l:72,s:4,a:14,f:14}]),
+  add:FS({front:1,floor:false,bg:'<rect x="70" y="141" width="60" height="8" rx="4" class="fp"/>',eq:[['pad','k0'],['pad','k1']]},[{y:140,tl:.55,l:72,s:4,a:14,f:14},{y:140,tl:.55,l:10,s:0,a:14,f:14}]),
   kick:FS({bg:FB.post,eq:[['cable','foot',null,[150,176]]]},[{P:[94,104],t:166,F2:[98,178],ft2:92,l:4,s:4,H:[146,94]},{P:[94,104],t:162,F2:[98,178],ft2:92,l:-38,s:-46,H:[146,94]}]),
   hyper:FS({bg:'<path d="M24 176L96 118" class="fs" style="stroke-width:9"/><path d="M60 150L60 182" class="fs"/>'},[{P:[87,113],F:[34,166],t:28,ar:25,fr:150},{P:[87,113],F:[34,166],t:132,ar:25,fr:150}]),
   superman:FS({d:3},[{P:[96,174],t:90,l:-90,s:-90,ar:180,fr:180},{P:[96,172],t:106,l:-104,s:-104,ar:186,fr:186}]),
   crunch:FS({},[{P:[100,172],t:-90,F:[136,178],ft:92,ar:20,fr:160},{P:[100,172],t:-118,F:[136,178],ft:92,ar:20,fr:160}]),
-  ccrunch:FS({eq:[['cable','hand',null,[100,10]]]},[{K:[92,178],l:0,s:-90,ft:-90,t:170,ar:170,fr:-15},{K:[92,178],l:0,s:-90,ft:-90,t:104,ar:170,fr:-15}]),
+  ccrunch:FS({eq:[['cable','hand',null,[100,10]]]},[{K:[92,178],l:0,s:-90,ft:-90,t:170,Hr:[10.7,-14.4],eb:1},{K:[92,178],l:0,s:-90,ft:-90,t:104,Hr:[17.4,3.9],eb:1}]),
   deadbug:FS({d:4.4},[{P:[112,172],t:-90,a:180,f:180,a2:180,f2:180,l:180,s:90,l2:180,s2:90},{P:[112,172],t:-90,a:268,f:268,a2:180,f2:180,l:180,s:90,l2:96,s2:96},{P:[112,172],t:-90,a:180,f:180,a2:180,f2:180,l:180,s:90,l2:180,s2:90},{P:[112,172],t:-90,a:180,f:180,a2:268,f2:268,l:96,s:96,l2:180,s2:90}]),
-  twist:FS({front:1,d:2.2},[{y:150,tl:.4,l:30,s:-10,a:-10,f:-70,aL:20,fL:-40,ual:.7,hx:-2},{y:150,tl:.4,l:30,s:-10,a:20,f:-40,aL:-10,fL:-70,ual:.7,hx:2}]),
+  twist:FS({front:1,d:2.2},[{y:132,tl:.4,l:30,s:-10,a:-10,f:-70,aL:20,fL:-40,ual:.7,hx:-2},{y:132,tl:.4,l:30,s:-10,a:20,f:-40,aL:-10,fL:-70,ual:.7,hx:2}]),
   wheel:FS({eq:[['wheel','hand']]},[{K:[60,178],l:0,s:-90,ft:-90,t:130,H:[100,163]},{K:[60,178],l:-55,s:-90,ft:-90,t:100,H:[186,163]}]),
   farmer:FS({eq:[['dbv','hand']],d:1.3},[{P:[100,103],t:180,l:20,s:6,l2:-18,s2:-34,Hr:[2,51]},{P:[100,103],t:180,l:-18,s:-34,l2:20,s2:6,Hr:[2,51]}]),
   walk:FS({d:1.4},[{P:[100,103],t:178,l:20,s:6,l2:-18,s2:-34,a:-20,f:-6,a2:20,f2:34},{P:[100,103],t:178,l:-18,s:-34,l2:20,s2:6,a:20,f:34,a2:-20,f2:-6}]),
@@ -1744,7 +1777,7 @@ function openSettings(){
   <button class="row" onclick="pickFile('csv')"><div class="grow t">Importer un CSV (Setgraph)</div><span class="chev">›</span></button>
   <button class="row" onclick="exportCSV()"><div class="grow t">Exporter en CSV</div><span class="chev">›</span></button>
   <button class="row" onclick="wipe()"><div class="grow t" style="color:var(--down)">Tout effacer</div></button></div>
-  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.10</div>`);
+  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.11</div>`);
   requestAnimationFrame(()=>{const n=document.querySelector('.sheet .sb');if(n)n.scrollTop=y});
 }
 function setS(k,v){S.settings[k]=v;if(k==='accentHex')S.settings.accent='custom';save();if(k==='accent'||k==='theme'||k==='accentHex')applyAccent();openSettings();render()}
