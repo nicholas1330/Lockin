@@ -985,8 +985,7 @@ function healthIngest(text){
   // deux listes : « dates= [une date par ligne] poids= [une valeur par ligne] (gras= …) »
   const lm=text.match(/dates?\s*=([\s\S]*?)poids\s*=([\s\S]*?)(?:gras\s*=([\s\S]*))?$/i);
   if(lm){const ds=lm[1].split('\n').map(x=>x.trim()).filter(Boolean),ws=lm[2].split('\n').map(x=>x.trim()).filter(Boolean);
-    if(ds.length>1||ws.length>1){for(let i=0;i<Math.min(ds.length,ws.length);i++){const t=hsDate(ds[i]),w=hsW(ws[i]);if(!isNaN(t)&&w>50&&w<700){bwPut(t,{w});n++}}
-      if(n){save();render();return {n,last}}}}
+    if(ds.length>1||ws.length>1){HSL={ds,ws,rev:false};if(hsPairs().length){showImport();return {n:-1,last}}}}
   // historique : lignes « 2026-12-10… 170,2 lb » ou « … 15,3 % »
   const MO={janv:1,jan:1,févr:2,fevr:2,fév:2,feb:2,mars:3,mar:3,avr:4,apr:4,mai:5,may:5,juin:6,jun:6,juil:7,jul:7,août:8,aout:8,aug:8,sept:9,sep:9,oct:10,nov:11,déc:12,dec:12};
   const frD=line=>{let m=line.match(/(\d{1,2})(?:er)?\s+([a-zéûô]{3,9})\.?\s+(\d{4})(?:\s*(?:à|,)?\s*(\d{1,2})\s*[:h]\s*(\d{2}))?/i),M;
@@ -1014,7 +1013,23 @@ function healthIngest(text){
   if(n){save();render()}
   return {n,last};
 }
-function healthReport(r){
+let HSL=null;
+function hsPairs(){if(!HSL)return [];const ws=HSL.rev?[...HSL.ws].reverse():HSL.ws,out=[];
+  for(let i=0;i<Math.min(HSL.ds.length,ws.length);i++){const t=hsDate(HSL.ds[i]),w=hsW(ws[i]);if(!isNaN(t)&&w>50&&w<700)out.push({t,w})}
+  return out.sort((a,b)=>a.t-b.t)}
+function showImport(){
+  const P=hsPairs();if(!P.length)return toast('Aucune date lisible');
+  const days=new Set(P.map(p=>dk(p.t))).size,row=p=>`<div class="row"><div class="grow">${new Date(p.t).toLocaleDateString('fr-CA',{day:'numeric',month:'short',year:'numeric'})}</div><div class="r num">${fmtW(p.w)} lb</div></div>`;
+  const last=P.slice(-3).reverse(),first=P.slice(0,2).reverse();
+  sheet('Importer de Santé',`<div class="hint" style="margin-top:0"><b>${days} jours</b> de mesures, du ${new Date(P[0].t).toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'})} au ${new Date(P[P.length-1].t).toLocaleDateString('fr-CA',{day:'numeric',month:'long',year:'numeric'})}. Vérifie que ton poids le plus récent est le bon :</div>
+  <div class="sec" style="margin-top:6px">Plus récents</div><div class="list">${last.map(row).join('')}</div>
+  <div class="sec">Plus anciens</div><div class="list">${first.map(row).join('')}</div>
+  <button class="btn ghost" style="margin:14px 0 10px" onclick="HSL.rev=!HSL.rev;showImport()">↕ Les poids ne vont pas avec les dates ? Inverser</button>
+  <button class="btn pri" onclick="doHsImport()">Importer et remplacer mon historique</button>
+  <div class="hint">Ton ancien historique de poids est remplacé par celui de Santé (ton % de gras est gardé).</div>`,{tall:true});
+}
+function doHsImport(){const P=hsPairs();S.bw=S.bw.filter(x=>x.f||x.m).map(x=>{delete x.w;return x});P.forEach(p=>bwPut(p.t,{w:p.w}));S.bw=S.bw.filter(x=>x.w||x.f);save();HSL=null;closeSheet();bwR=0;stack=[{t:'bw'}];tab='body';render();toast('Santé ✓ '+new Set(P.map(p=>dk(p.t))).size+' jours importés');haptic()}
+function healthReport(r){if(r.n===-1)return;
   if(!r.n)return toast('Rien trouvé de Santé. Lance d’abord le raccourci.');
   const l=r.last;toast(l.w||l.f?`Santé ✓ ${l.w?fmtW(l.w)+' lb':''}${l.f?(l.w?' · ':'')+fmtW(l.f)+' % gras':''}`:`Santé ✓ ${r.n} mesures importées`);
   haptic();
@@ -1024,7 +1039,7 @@ async function pasteHealth(){
   localStorage.removeItem('lockin-hs');
   try{const t=await navigator.clipboard.readText();const r=healthIngest(t);if(r.n)return healthReport(r);
     sheet('Rien de reconnu',`<div class="hint" style="margin-top:0">Voici ce que Lock In a trouvé dans le presse-papiers :</div><div class="card" style="font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap;word-break:break-all;user-select:text;-webkit-user-select:text">${t.trim()?esc(t.slice(0,400)):'(vide)'}</div><div class="hint">${t.trim()?'Le texte devrait ressembler à « lockin poids=170,2 lb gras=15,3 % ». Vérifie l’étape 4 du raccourci (l’action Texte).':'Le raccourci n’a rien copié. Vérifie qu’il finit par « Copier dans le presse-papiers » et lance-le une fois dans l’app Raccourcis pour voir s’il trouve ton poids.'}</div><button class="btn" onclick="healthHelp()">Revoir les étapes</button>`)}
-  catch(e){sheet('Coller depuis Santé',`<div class="hint">Colle ici le texte copié par le raccourci (touche longue → Coller).</div><textarea id="hst" class="field" rows="4"></textarea><button class="btn pri" onclick="healthReport(healthIngest($('#hst').value));closeSheet()">Importer</button>`)}
+  catch(e){sheet('Coller depuis Santé',`<div class="hint">Colle ici le texte copié par le raccourci (touche longue → Coller).</div><textarea id="hst" class="field" rows="4"></textarea><button class="btn pri" onclick="const v=$('#hst').value;closeSheet(true);healthReport(healthIngest(v))">Importer</button>`)}
 }
 function healthHelp(){
   sheet('Relier Apple Santé',`<div class="hint" style="margin-top:0">Une app web ne peut pas lire Santé directement. Le truc : un Raccourci iOS lit tes dernières mesures et les copie, puis Lock In les colle. Ça prend 3 minutes à créer, une seule fois.</div>
@@ -1352,7 +1367,7 @@ function openSettings(){
   <button class="row" onclick="pickFile('csv')"><div class="grow t">Importer un CSV (Setgraph)</div><span class="chev">›</span></button>
   <button class="row" onclick="exportCSV()"><div class="grow t">Exporter en CSV</div><span class="chev">›</span></button>
   <button class="row" onclick="wipe()"><div class="grow t" style="color:var(--down)">Tout effacer</div></button></div>
-  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.7.2</div>`);
+  <div class="hint" style="text-align:center;margin-top:16px">Lock In · version 1.7.3</div>`);
   requestAnimationFrame(()=>{const n=document.querySelector('.sheet .sb');if(n)n.scrollTop=y});
 }
 function setS(k,v){S.settings[k]=v;if(k==='accentHex')S.settings.accent='custom';save();if(k==='accent'||k==='theme'||k==='accentHex')applyAccent();openSettings();render()}
