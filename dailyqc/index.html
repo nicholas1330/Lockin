@@ -55,6 +55,7 @@ input{flex:1;font:500 18px Outfit,sans-serif;min-height:54px;padding:0 16px;bord
 input::placeholder{color:#7f8aa8}
 .fb{min-height:28px;margin-top:10px;font:600 16px 'Pixelify Sans';color:var(--dim)}
 .fb.bad{color:#ff9a90;animation:shake .3s}
+.contest{margin-left:8px;padding:3px 9px;border:2px solid currentColor;border-radius:6px;background:transparent;color:#ffd166;font:600 13px 'Pixelify Sans';cursor:pointer}.contest:disabled{opacity:.6;cursor:default}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .shot{margin-top:6px;text-align:center;opacity:0;transform:translateY(10px);transition:.35s}
 .shot.on{opacity:1;transform:none}
@@ -168,7 +169,7 @@ textarea{width:100%;min-height:120px;font:15px/1.4 ui-monospace,monospace;backgr
     <button class="btn alt" id="bAgain">Pratique</button>
   </div>
   <div class="card">
-    <div class="h"><span>Tes réponses</span><small>en rose : la réponse Tiguidou</small></div>
+    <div class="h"><span>Tes réponses</span><small>en rose : le Kirk a find</small></div>
     <div class="holes" id="holes"></div>
   </div>
   <div class="card">
@@ -233,7 +234,7 @@ const T=[
  {n:'Correct',p:30,c:'var(--t3)',e:'🟩',d:'Solide, avec la gang'},
  {n:'Pas pire pantoute',p:60,c:'var(--t4)',e:'🟦',d:'Moins commun, mais connu'},
  {n:'Creux en titi',p:85,c:'var(--t5)',e:'🟪',d:'Une vraie trouvaille'},
- {n:'Tiguidou',p:100,c:'var(--t6)',e:'❤️',d:'La perle cachée de la question'}];
+ {n:'Le Kirk a find',p:100,c:'var(--t6)',e:'❤️',d:'La perle cachée de la question'}];
 const HEX=['#7c86a3','#dfe7f2','#f2a65a','#5df2a8','#6fb8ff','#c17bff','#ff5a8a'];
 
 /* ---------- PARSE ---------- */
@@ -254,16 +255,16 @@ function norm(s,sw){
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
 function buildIndex(pr){
   const m=new Map(),dup=new Set();
-  for(const e of pr.ans)for(const n of e.names){const k=norm(n,pr.sw);if(!k)continue;if(m.has(k)&&m.get(k)!==e)dup.add(k);else m.set(k,e)}
+  for(const e of pr.ans)for(const n of e.names){const k=norm(n,pr.sw);if(!k)continue;if(!m.has(k))m.set(k,e)}
   if(pr.people){const last=new Map();for(const e of pr.ans){const w=e.name.replace(/\b(jr|sr|fils|pere|père)\.?$/i,'').trim().split(/\s+/);if(w.length>1){const k=norm(w[w.length-1]);if(k.length>=4)last.set(k,last.has(k)&&last.get(k)!==e?null:e)}}
     for(const[k,e]of last)if(e&&!m.has(k))m.set(k,e)}
-  for(const k of dup)m.delete(k);
   return m;
 }
 function match(pr,raw){
-  const k=norm(raw,pr.sw);if(k.length<2)return null;
+  const k=norm(raw,pr.sw);if(!k)return null;
   const idx=pr._i||(pr._i=buildIndex(pr));
   if(idx.has(k))return idx.get(k);
+  if(k.length<2)return null;
   const tol=k.length>=9?2:k.length>=5?1:0;if(!tol)return null;
   let best=null,bd=9,tie=false;
   for(const[key,e]of idx){if(key.length<4)continue;const d=lev(k,key);if(d<bd){bd=d;best=e;tie=false}else if(d===bd&&best!==e)tie=true}
@@ -271,7 +272,7 @@ function match(pr,raw){
 }
 
 /* ---------- DATES ---------- */
-const EPOCH=new Date(2026,11,17);
+const EPOCH=new Date(2026,11,16);
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const dayNo=()=>Math.max(1,Math.round((today()-EPOCH)/864e5)+1);
@@ -298,6 +299,11 @@ const api={
     const res=await fetch(`${base}/scores?documentId=${encodeURIComponent(id)}&key=${FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     if(res.status===409)return{ok:false,dup:true};
     return{ok:res.ok};
+  },
+  async dispute(r){
+    if(!FB){const l=LS.get('disputes',[]);l.push(r);LS.set('disputes',l);return}
+    const body={fields:{name:{stringValue:r.name},day:{stringValue:r.day},q:{stringValue:r.q},ans:{stringValue:r.ans},at:{timestampValue:new Date().toISOString()}}};
+    await fetch(`${base}/disputes?key=${FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   },
   async list(field,val){
     if(!FB){const h=LS.get('hist',{}),me=LS.get('name','Toi');return Object.entries(h).filter(([d])=>field==='day'?d===val:weekOf(new Date(d+'T12:00'))===val).map(([d,v])=>({name:me,day:d,score:v.score??v,tiers:v.tiers||''}))}
@@ -371,7 +377,8 @@ $('f').addEventListener('submit',e=>{
   e.preventDefault();if($('ans').disabled)return;
   const raw=$('ans').value.trim();if(!raw)return;
   const m=match(PROMPTS[S.set[S.i]],raw);
-  if(!m){$('fb').textContent=`« ${raw} » : connais pas. Vérifie l'orthographe ou essaie autre chose.`;$('fb').className='fb';void $('fb').offsetWidth;$('fb').className='fb bad';sfx.bad();return}
+  if(!m){$('fb').innerHTML=`« ${esc(raw)} » : connais pas. Vérifie l'orthographe ou essaie autre chose. <button type="button" class="contest" id="bCon">Je conteste!</button>`;$('fb').className='fb';void $('fb').offsetWidth;$('fb').className='fb bad';sfx.bad();
+    const q=PROMPTS[S.set[S.i]].q;$('bCon').onclick=()=>{api.dispute({name:LS.get('name','?'),day:fmt(today()),q,ans:raw.slice(0,60)}).catch(()=>{});$('bCon').disabled=true;$('bCon').textContent='Noté!';toast('Contestation envoyée. On va vérifier!');$('ans').focus({preventScroll:true})};return}
   finish(m);
 });
 function finish(m){
@@ -411,7 +418,7 @@ async function end(){
   drawRange();
   $('holes').innerHTML=S.res.map((r,i)=>{const pr=PROMPTS[S.set[i]],gem=pr.ans.find(a=>a.t===6),deep=pr.ans.filter(a=>a.t===5).slice(0,2).map(a=>a.name);
     return `<div class="hl"><div class="no">${i+1}</div><div><div class="pq">${esc(pr.q)}</div><div class="pa" style="color:${T[r.t].c}">${r.ans?esc(r.ans):'—'} <span class="note">· ${T[r.t].n}</span></div>
-    <div class="gem">${gem?`Tiguidou : <b>${esc(gem.name)}</b>`:''}${deep.length?` · Creux : ${deep.map(esc).join(', ')}`:''}</div></div><div class="pt" style="color:${T[r.t].c}">${T[r.t].p}</div></div>`}).join('');
+    <div class="gem">${gem?`Kirk a find : <b>${esc(gem.name)}</b>`:''}${deep.length?` · Creux : ${deep.map(esc).join(', ')}`:''}</div></div><div class="pt" style="color:${T[r.t].c}">${T[r.t].p}</div></div>`}).join('');
   const h=LS.get('hist',{}),vals=Object.values(h).map(v=>v.score??v);
   let streak=0;{const d=today();while(fmt(d) in h){streak++;d.setDate(d.getDate()-1)}}
   $('stats').innerHTML=[[vals.length,'jouées'],[vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0,'moyenne'],[vals.length?Math.max(...vals):0,'record'],[streak,'série']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
