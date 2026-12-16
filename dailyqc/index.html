@@ -236,6 +236,19 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
 #play.flying .qpanel{opacity:.22;transform:scale(.97)}
 #play.flying .dock{opacity:.55;transition:opacity .3s}
 .shot{padding:14px 12px}
+
+/* parchemin du voyageur */
+.qpanel{border:0;border-radius:7px 15px 9px 13px/13px 7px 15px 9px;margin-top:34px;padding:20px 24px 14px;color:#2d1a08;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 18% 8%,rgba(255,250,225,.55),transparent 55%),radial-gradient(ellipse at 92% 95%,rgba(115,65,18,.4),transparent 55%),linear-gradient(180deg,#edd9a6,#dcc088 55%,#c8a266);
+ box-shadow:inset 0 0 26px rgba(105,58,14,.6),inset 0 0 0 1px rgba(90,50,10,.55),0 12px 26px rgba(0,0,0,.5)}
+.qpanel::before{content:'';position:absolute;top:-10px;left:-9px;right:-9px;height:20px;border-radius:10px;background:radial-gradient(circle at 9px 50%,#4a2e0f 0 3px,transparent 4px),radial-gradient(circle at calc(100% - 9px) 50%,#4a2e0f 0 3px,transparent 4px),linear-gradient(180deg,#7a4d20 0,#d9b57a 28%,#f6e5b8 50%,#c9a064 74%,#6a421a 100%);box-shadow:0 4px 7px rgba(0,0,0,.45);padding:0;border:0;font:0;letter-spacing:0;color:transparent}
+.qpanel::after{content:'';position:absolute;bottom:-10px;left:-9px;right:-9px;top:auto;width:auto;height:20px;border-radius:10px;background:radial-gradient(circle at 9px 50%,#4a2e0f 0 3px,transparent 4px),radial-gradient(circle at calc(100% - 9px) 50%,#4a2e0f 0 3px,transparent 4px),linear-gradient(180deg,#7a4d20 0,#d9b57a 28%,#f6e5b8 50%,#c9a064 74%,#6a421a 100%);box-shadow:0 5px 8px rgba(0,0,0,.5)}
+.qpanel .q{color:#2a1707;text-shadow:0 1px 0 rgba(255,245,215,.55);margin:2px 0 10px;padding-right:26px}
+.qpanel .q .eb{color:#8c2a1a;margin-bottom:5px}.qpanel .q .eb i{color:#a8391f;font-style:normal}
+.qpanel .hint{color:#6a4620;font-size:10px;letter-spacing:.16em}
+.qpanel .fb{color:#5b3a18}.qpanel .fb.bad{color:#8a1c10}.qpanel .fb .contest{color:#8a1c10}
+.seal{position:absolute;right:12px;top:11px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:400 12px var(--px);color:#ffe9dc;background:radial-gradient(circle at 35% 30%,#ef5a43,#b32a1a 60%,#7a160c);box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,140,110,.25);z-index:2}
+#play.flying .qpanel{opacity:.2}
 @media(min-width:760px){.qpanel{margin-top:40px}.dock{background:rgba(3,8,26,.9);bottom:14px;padding:14px;border:2px solid rgba(255,255,255,.14)}}
 ::selection{background:rgba(255,210,63,.35);color:#fff}input{caret-color:#ffd23f}#hTot,#hNo,.yd,#eScore,.pt,.stats b,#stats b{font-variant-numeric:tabular-nums}.sug button{min-height:40px}.q{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -273,7 +286,7 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
     <div class="mid"><div class="tiles" id="tiles"></div><small>QUESTION <b id="hNo">1</b> SUR 7 <span id="hMode"></span></small></div>
     <div class="pnl sc glass"><small>DERNIER GAIN</small><div><b id="hGain">0</b><i>m</i></div></div>
   </div>
-  <div class="stage qpanel" id="qpanel"><h2 class="q" id="q"></h2>
+  <div class="stage qpanel" id="qpanel"><div class="seal" id="seal">1</div><h2 class="q" id="q"></h2>
     <div class="hint">▲ plus c'est rare, plus tu montes ▲</div>
     <div class="fb" id="fb"></div></div>
   <div class="shot" id="shot"></div>
@@ -560,7 +573,7 @@ function setQ(txt,est){const el=$('q');if(est){el.innerHTML=`<span class="eb"><i
 function startQ(){
   clearTimeout(advanceId);
   const pr=item(S.set[S.i]);
-  $('hNo').textContent=S.i+1;$('hMode').textContent=S.mode==='daily'?'· #'+S.day:'· PRATIQUE';$('play').classList.remove('answered','flying');$('qpanel').dataset.tab='QUESTION '+(S.i+1)+' / 7';if(S.i===0)$('hGain').textContent='0';
+  $('hNo').textContent=S.i+1;$('hMode').textContent=S.mode==='daily'?'· #'+S.day:'· PRATIQUE';$('play').classList.remove('answered','flying');$('qpanel').dataset.tab='QUESTION '+(S.i+1)+' / 7';$('seal').textContent=S.i+1;if(S.i===0)$('hGain').textContent='0';
   $('hTot').textContent=(total()*10).toLocaleString('fr-CA');setQ(pr.q,pr.est?pr:null);drawTiles();$('sug').innerHTML='';
   $('ans').value='';$('ans').disabled=false;$('ans').placeholder=pr.est?(pr.t==='y'?'Une année (ex. 1976)…':'Un nombre…'):'Une seule réponse…';$('ans').inputMode=pr.est?(pr.t==='y'?'numeric':'decimal'):'text';$('bGo').disabled=false;
   $('fb').textContent='';$('fb').className='fb';$('shot').className='shot';$('shot').innerHTML='';
