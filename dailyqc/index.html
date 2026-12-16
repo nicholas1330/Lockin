@@ -285,6 +285,7 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
   <p>Sept questions sur le Québec. T'as 25 secondes et une seule réponse par question. Les réponses que tout le monde donne rapportent peu. Les réponses niches font avancer ta motoneige loin en titi.</p>
   <div class="tt" id="tierTable"></div>
   <ul>
+    <li>Dès la ronde #2, deux des sept questions sont des estimations : un nombre ou une année. Plus t'es proche de la vraie valeur, plus tu fais de km.</li>
     <li>Si ta réponse n'est pas reconnue, corrige l'orthographe ou essaie autre chose avant la fin du temps.</li>
     <li>Une ronde par jour, la même pour tout le monde. Le classement de la semaine additionne tes rondes du lundi au dimanche.</li>
     <li>« Bon OK » : la réponse « niche » à laquelle tout le monde pense.</li>
@@ -374,7 +375,22 @@ function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.flo
 const BYQ=new Map(PROMPTS.map((p,i)=>[p.q,i]));
 const ORDER=(()=>{const seen=new Set(),o=[];for(const q of (window.DQ_SCHEDULE||[])){const i=BYQ.get(q);if(i!=null&&!seen.has(i)){seen.add(i);o.push(i)}}
   for(const h of [0,1,2])for(let i=0;i<PROMPTS.length;i++)if(!seen.has(i)&&PROMPTS[i].hard===h){seen.add(i);o.push(i)}return o})();
-const dailySet=n=>Array.from({length:7},(_,i)=>ORDER[((n-1)*7+i)%ORDER.length]);
+/* estimations : chiffres et années. Dès la ronde #2 : 5 questions + 2 estimations (rangs 3 et 6). Codes négatifs = estimations. */
+const EST=(window.DQ_EST||[]).map(e=>({...e,est:1,pts:[]}));
+const CODE=new Map([...PROMPTS.map((p,i)=>[p.q,i]),...EST.map((e,i)=>[e.q,-(i+1)])]);
+const item=c=>c<0?EST[-c-1]:PROMPTS[c];
+const dailySet=n=>{
+  if(n<=1||!EST.length)return Array.from({length:7},(_,i)=>ORDER[((n-1)*7+i)%ORDER.length]);
+  const o=[],k=n-2;for(let i=0;i<7;i++){
+    if(i===2||i===5){const j=(k*2+(i===5?1:0))%EST.length;o.push(-(j+1))}
+    else{const r=i<2?i:(i<5?i-1:i-2);o.push(ORDER[(7+k*5+r)%ORDER.length])}}
+  return o};
+/* score d'une estimation : écart → palier */
+function estTier(e,g){
+  if(e.t==='y'){const d=Math.abs(g-e.v);return d===0?6:d<=1?5:d<=3?4:d<=7?3:d<=15?2:d<=30?1:0}
+  const d=Math.abs(g-e.v)/Math.abs(e.v);return d<=.005?6:d<=.02?5:d<=.05?4:d<=.15?3:d<=.4?2:d<=1?1:0}
+function parseNum(raw){let x=raw.replace(/[\s\u00a0\u202f']/g,'').replace(',','.').replace(/[^0-9.\-]/g,'');if(!/^-?\d*\.?\d+$/.test(x))return null;return parseFloat(x)}
+const fmtN=(e,v)=>e.t==='y'?String(v):v.toLocaleString('fr-CA')+(e.u?'\u00a0'+e.u:'');
 const practiceSet=()=>shuffle([...PROMPTS.keys()].filter(i=>PROMPTS[i].hard<2),rng(Date.now())).slice(0,7);
 
 /* ---------- LOCAL ---------- */
@@ -441,8 +457,8 @@ $('bPlay').onclick=()=>{
   if(!LS.get('name',''))return askName(()=>$('bPlay').onclick());
   const d=fmt(today()),st=LS.get('day:'+d,null);
   if(st&&st.done){S=st;return end()}
-  if(st&&st.sq){const ix=st.sq.map(q=>BYQ.get(q));if(ix.every(i=>i!=null))st.set=ix}
-  S=st||{mode:'daily',day:dayNo(),date:d,set:dailySet(dayNo()),i:0,res:[]};S.sq=S.set.map(i=>PROMPTS[i].q);
+  if(st&&st.sq){const ix=st.sq.map(q=>CODE.get(q));if(ix.every(i=>i!=null))st.set=ix}
+  S=st||{mode:'daily',day:dayNo(),date:d,set:dailySet(dayNo()),i:0,res:[]};S.sq=S.set.map(i=>item(i).q);
   startQ();
 };
 const practice=()=>{S={mode:'practice',set:practiceSet(),i:0,res:[]};startQ()};
@@ -470,7 +486,7 @@ function suggest(pr,raw){
 }
 function renderSug(){
   const el=$('sug');if(!S||$('ans').disabled){el.innerHTML='';return}
-  const raw=$('ans').value.trim(),{ac,dym}=suggest(PROMPTS[S.set[S.i]],raw);
+  const raw=$('ans').value.trim();if(item(S.set[S.i]).est){el.innerHTML='';return}const{ac,dym}=suggest(item(S.set[S.i]),raw);
   el.innerHTML=(dym?`<span class="lbl">Vouliez-vous dire</span><button type="button" class="dym" data-v="${esc(dym.name)}">${esc(dym.name)} ?</button>`:'')+
     ac.map(e=>`<button type="button" data-v="${esc(e.name)}">${esc(e.name)}</button>`).join('');
 }
@@ -483,16 +499,16 @@ $('ans').addEventListener('keydown',e=>{if(e.key==='Tab'){const b=$('sug').query
 function burst(color,n,gold){const fx=$('fx');for(let i=0;i<n;i++){const p=document.createElement('i'),a=Math.random()*6.283,d=80+Math.random()*(gold?260:170);
   p.style.cssText=`background:${gold&&Math.random()<.6?'#ffd23f':color};--dx:${Math.cos(a)*d|0}px;--dy:${Math.sin(a)*d-40|0}px;--r:${(Math.random()*360)|0}deg;animation-delay:${Math.random()*120|0}ms`;fx.appendChild(p);setTimeout(()=>p.remove(),1300)}}
 function countUp(el,from,to,ms,f){const t0=performance.now();(function s(n){const k=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=f(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(s)})(t0)}
-function setQ(txt){const el=$('q'),m=/^Nomme\s+(.*)$/s.exec(txt);const rest=m?m[1].charAt(0).toUpperCase()+m[1].slice(1):txt;
+function setQ(txt,est){const el=$('q');if(est){el.innerHTML=`<span class="eb"><i>#${S.i+1}</i> · ${est.t==='y'?'Date':'Estimation'}</span>`+esc(txt);el.classList.remove('in');void el.offsetWidth;el.classList.add('in');return}const m=/^Nomme\s+(.*)$/s.exec(txt);const rest=m?m[1].charAt(0).toUpperCase()+m[1].slice(1):txt;
   el.innerHTML=(m?`<span class="eb"><i>#${S.i+1}</i> · Nomme…</span>`:'')+esc(rest);el.classList.remove('in');void el.offsetWidth;el.classList.add('in')}
 
 /* ---------- PLAY ---------- */
 function startQ(){
   clearTimeout(advanceId);
-  const pr=PROMPTS[S.set[S.i]];
+  const pr=item(S.set[S.i]);
   $('hNo').textContent=S.i+1;$('hMode').textContent=S.mode==='daily'?'#'+S.day:'Pratique';
-  $('hTot').textContent=total();setQ(pr.q);drawTiles();$('sug').innerHTML='';
-  $('ans').value='';$('ans').disabled=false;$('bGo').disabled=false;
+  $('hTot').textContent=total();setQ(pr.q,pr.est?pr:null);drawTiles();$('sug').innerHTML='';
+  $('ans').value='';$('ans').disabled=false;$('ans').placeholder=pr.est?(pr.t==='y'?'Une année (ex. 1976)…':'Un nombre…'):'Une seule réponse…';$('ans').inputMode=pr.est?(pr.t==='y'?'numeric':'decimal'):'text';$('bGo').disabled=false;
   $('fb').textContent='';$('fb').className='fb';$('shot').className='shot';$('shot').innerHTML='';
   show('play');scene.setTo(total()/700);
   setTimeout(()=>$('ans').focus({preventScroll:true}),60);
@@ -508,22 +524,25 @@ function tick(){
 $('f').addEventListener('submit',e=>{
   e.preventDefault();if($('ans').disabled)return;
   const raw=$('ans').value.trim();if(!raw)return;
-  const m=match(PROMPTS[S.set[S.i]],raw);
+  const cur=item(S.set[S.i]);
+  if(cur.est){const g=parseNum(raw);if(g==null){$('fb').textContent='Écris juste un nombre.';$('fb').className='fb';void $('fb').offsetWidth;$('fb').className='fb bad';sfx.bad();return}
+    return finish({name:fmtN(cur,g),t:estTier(cur,g),g})}
+  const m=match(cur,raw);
   if(!m){$('fb').innerHTML=`« ${esc(raw)} » : connais pas. Vérifie l'orthographe ou essaie autre chose. <button type="button" class="contest" id="bCon">Je conteste!</button>`;$('fb').className='fb';void $('fb').offsetWidth;$('fb').className='fb bad';sfx.bad();$('ans').classList.remove('err');void $('ans').offsetWidth;$('ans').classList.add('err');renderSug();
-    const q=PROMPTS[S.set[S.i]].q;$('bCon').onclick=()=>{api.dispute({name:LS.get('name','?'),day:fmt(today()),q,ans:raw.slice(0,60)}).catch(()=>{});$('bCon').disabled=true;$('bCon').textContent='Noté!';toast('Contestation envoyée. On va vérifier!');$('ans').focus({preventScroll:true})};return}
+    const q=cur.q;$('bCon').onclick=()=>{api.dispute({name:LS.get('name','?'),day:fmt(today()),q,ans:raw.slice(0,60)}).catch(()=>{});$('bCon').disabled=true;$('bCon').textContent='Noté!';toast('Contestation envoyée. On va vérifier!');$('ans').focus({preventScroll:true})};return}
   finish(m);
 });
 function finish(m){
   clearInterval(timerId);$('ans').disabled=true;$('bGo').disabled=true;$('fb').textContent='';
-  const prevTot=total(),t=m?m.t:0;S.res.push({t,ans:m?m.name:''});S.i++;if(S.i>=7)S.done=true;saveS();drawTiles();$('sug').innerHTML='';{const ti=$('tiles').children[S.i-1];ti&&ti.classList.add('pop')}
+  const prevTot=total(),t=m?m.t:0;S.res.push({t,ans:m?m.name:''});const cur=item(S.set[S.i]);S.i++;if(S.i>=7)S.done=true;saveS();drawTiles();$('sug').innerHTML='';{const ti=$('tiles').children[S.i-1];ti&&ti.classList.add('pop')}
   const tier=T[t];
   if(m)sfx.go();else sfx.ob();scene.drive(t);
   setTimeout(()=>{
     if(m)sfx.tier(t);
     $('shot').innerHTML=`<div class="tn ${t===6?'glow':''}" style="color:${tier.c}">${[...tier.n.toUpperCase()].map((c,i)=>c===' '?' ':`<span style="animation-delay:${i*24}ms">${c}</span>`).join('')}</div>
-      <div class="ans">${m?esc(m.name):'Le temps est écoulé.'}</div>
+      <div class="ans">${m?esc(m.name):'Le temps est écoulé.'}</div>${cur.est?`<div class="gemline">Vrai : <b>${esc(fmtN(cur,cur.v))}</b></div>${cur.f?`<div class="gemline">${esc(cur.f)}</div>`:''}${cur.s?`<div class="gemline" style="opacity:.6;font-size:.8em">Source : ${esc(cur.s)}</div>`:''}`:''}
       <div class="yd">+${tier.p} km</div>
-      ${(()=>{const g=PROMPTS[S.set[S.i-1]].ans.find(a=>a.t===6);return g&&t<6?`<div class="gemline">Le Kirk a find : <b>${esc(g.name)}</b></div>`:''})()}
+      ${(()=>{if(cur.est)return'';const g=cur.ans.find(a=>a.t===6);return g&&t<6?`<div class="gemline">Le Kirk a find : <b>${esc(g.name)}</b></div>`:''})()}
       <button class="btn alt tap" id="bNext">${S.done?'Voir ma ronde':'Prochaine question'}</button>`;
     $('shot').classList.add('on');countUp($('hTot'),prevTot,total(),700,v=>v);countUp($('shot').querySelector('.yd'),0,tier.p,600,v=>'+'+v+' km');
     {const h=$('hTot');h.classList.add('bump');setTimeout(()=>h.classList.remove('bump'),260)}
@@ -551,9 +570,9 @@ async function end(){
   $('eRank').textContent='';
   if(S.mode==='daily'&&api.online){api.list('day',S.date).then(l=>{l.sort((a,b)=>b.score-a.score);const me=LS.get('name','');const i=l.findIndex(x=>x.name===me);if(i>=0)$('eRank').textContent=`T'es ${i+1}${i?'e':'er'} sur ${l.length} aujourd'hui.`}).catch(()=>{})}
   drawRange();
-  $('holes').innerHTML=S.res.map((r,i)=>{const pr=PROMPTS[S.set[i]],gem=pr.ans.find(a=>a.t===6),deep=pr.ans.filter(a=>a.t===5).slice(0,2).map(a=>a.name);
+  $('holes').innerHTML=S.res.map((r,i)=>{const pr=item(S.set[i]),gem=pr.est?null:pr.ans.find(a=>a.t===6),deep=pr.est?[]:pr.ans.filter(a=>a.t===5).slice(0,2).map(a=>a.name);
     return `<div class="hl"><div class="no">${i+1}</div><div><div class="pq">${esc(pr.q)}</div><div class="pa" style="color:${T[r.t].c}">${r.ans?esc(r.ans):'—'} <span class="note">· ${T[r.t].n}</span></div>
-    <div class="gem">${gem?`Kirk a find : <b>${esc(gem.name)}</b>`:''}${deep.length?` · Deep cut : ${deep.map(esc).join(', ')}`:''}</div></div><div class="pt" style="color:${T[r.t].c}">${T[r.t].p}</div></div>`}).join('');
+    <div class="gem">${pr.est?`Vrai : <b>${esc(fmtN(pr,pr.v))}</b>`:''}${gem?`Kirk a find : <b>${esc(gem.name)}</b>`:''}${deep.length?` · Deep cut : ${deep.map(esc).join(', ')}`:''}</div></div><div class="pt" style="color:${T[r.t].c}">${T[r.t].p}</div></div>`}).join('');
   const h=LS.get('hist',{}),vals=Object.values(h).map(v=>v.score??v);
   let streak=0;{const d=today();while(fmt(d) in h){streak++;d.setDate(d.getDate()-1)}}
   $('stats').innerHTML=[[vals.length,'jouées'],[vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0,'moyenne'],[vals.length?Math.max(...vals):0,'record'],[streak,'série']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
@@ -621,65 +640,62 @@ const scene={x:0,from:0,target:0,t0:0,dur:1000,tier:0,jump:0,sp:[],flash:0,
   drive(t){this.from=this.x;this.target=Math.min(1,(S?total():0)/700);this.tier=t;this.dur=700+t*170;this.t0=performance.now();this.jump=[0,0,3,5,8,12,17][t];if(t>=4)this.flash=t===6?1:.5;this.lit(t)},
   lit(t){[...$('mrow').children].forEach((el,i)=>{clearTimeout(el._t);if(i<t)el._t=setTimeout(()=>el.classList.add('on'),i*90);else el.classList.remove('on')});
    [...$('mlab').children].forEach((el,i)=>el.classList.toggle('on',i<t))}};
-const slopeY=(x)=>{const u=(x-SX0)/(SX1-SX0);return SY0+(SY1-SY0)*(u*.7+.3*Math.sin(u*1.57))+Math.sin(u*9)*H*.012};
-let SX0=0,SX1=0,SY0=0,SY1=0,trees=[],far=[],cab=null;
+let SX0=0,SX1=0,GY=0,FY=0,trees=[],far=[];
 function resize(){W=Math.ceil(innerWidth/PX);H=Math.ceil(innerHeight/PX);cv.width=W;cv.height=H;cx.imageSmoothingEnabled=false;
-  SX0=Math.round(W*.1);SX1=Math.round(W*.82);SY0=Math.round(H*.77);SY1=Math.round(H*.93);
-  const r=rng(7);stars=Array.from({length:Math.round(W/4)},()=>[r()*W|0,r()*H*.45|0,r()]);
-  snow=Array.from({length:Math.round(W/5)},()=>({x:r()*W,y:r()*H,s:.12+r()*.3,d:r()*6.28}));
-  far=Array.from({length:W},(_,x)=>Math.round(H*.56+Math.sin(x*.045+1)*H*.03+Math.sin(x*.017)*H*.045+Math.sin(x*.13)*2));
-  trees=[];for(let x=SX0-6;x<W+6;x+=4+Math.floor(r()*5))trees.push({x,h:9+Math.floor(r()*10),s:r()});
-  cab={x:SX1+4,w:15,h:9}}
+  SX0=Math.round(W*.14);SX1=Math.round(W*.84);GY=Math.round(H*.94);FY=Math.round(H*.86);
+  const r=rng(7);stars=Array.from({length:Math.round(W/3)},()=>[r()*W|0,r()*H*.6|0,r()]);
+  snow=Array.from({length:Math.round(W/6)},()=>({x:r()*W,y:r()*H,s:.1+r()*.25,d:r()*6.28}));
+  far=Array.from({length:W},(_,x)=>Math.round(H*.8+Math.sin(x*.05+1)*H*.02+Math.sin(x*.019)*H*.035+Math.sin(x*.14)*1.5));
+  trees=[];for(let x=-2;x<W+4;x+=3+Math.floor(r()*4))trees.push({x,h:8+Math.floor(r()*12),s:r()})}
 addEventListener('resize',resize);resize();
+const flyY=(u)=>FY-Math.sin(Math.min(1,Math.max(0,u))*Math.PI)*H*.07;
 function draw(now){
   const t=now/1000;cx.clearRect(0,0,W,H);
-  // ciel : étoiles + aurore boréale
-  for(const[x,y,s]of stars){cx.fillStyle=`rgba(220,232,255,${(.15+.5*Math.abs(Math.sin(t*(.3+s)+s*9))).toFixed(2)})`;cx.fillRect(x,y,1,1)}
-  for(let x=0;x<W;x+=2){const yb=H*.08+Math.sin(x*.05+t*.35)*H*.035+Math.sin(x*.015-t*.2)*H*.03,len=H*.07+Math.sin(x*.07+t*.6)*H*.025;
-    for(let k=0;k<len;k+=2){const a=(1-k/len)*.2;cx.fillStyle=k<len*.5?`rgba(93,242,168,${a.toFixed(3)})`:`rgba(150,120,255,${(a*.8).toFixed(3)})`;cx.fillRect(x,yb+k|0,2,2)}}
-  // montagnes lointaines
-  for(let x=0;x<W;x++){const hy=far[x];cx.fillStyle='rgba(30,52,120,.55)';cx.fillRect(x,hy,1,H);cx.fillStyle='rgba(160,195,255,.4)';cx.fillRect(x,hy,1,1)}
-  // la montagne : pente neigeuse
-  for(let x=0;x<W;x++){const gy=slopeY(Math.min(Math.max(x,SX0-8),SX1+14))+(x<SX0?(SX0-x)*.2:0)|0;
-    cx.fillStyle='#0a1740';cx.fillRect(x,gy,1,H-gy);
-    cx.fillStyle='#1b3a7c';cx.fillRect(x,gy+3,1,Math.min(14,H-gy));cx.fillStyle='#2b57ad';cx.fillRect(x,gy+1,1,3);
-    cx.fillStyle='#eaf2ff';cx.fillRect(x,gy,1,2)}
-  // sapins plantés sur la pente
-  for(const p of trees){const gy=(slopeY(Math.min(Math.max(p.x,SX0-8),SX1+14))+(p.x<SX0?(SX0-p.x)*.2:0))|0,off=p.s>.5?5:-1;const by=gy-1+(off>0?3:0);
-    for(let k=0;k<p.h;k++){const w=Math.round((k/p.h)*2.6);cx.fillStyle=k%3===0?'#0b1b3f':'#08142f';cx.fillRect(p.x-w,by-p.h+k,w*2+1,1)}
-    cx.fillStyle='rgba(215,230,255,.55)';for(let k=1;k<p.h;k+=3)cx.fillRect(p.x-Math.round((k/p.h)*2.6),by-p.h+k,2,1)}
-  // remonte-pente : pylônes
-  for(let k=0;k<5;k++){const px=Math.round(SX0+(SX1-SX0)*(k+.5)/5),gy=slopeY(px)|0;cx.fillStyle='#0a1330';cx.fillRect(px,gy-12,1,12);cx.fillRect(px-2,gy-12,5,1)}
-  // balises tous les 100 km
-  for(let k=1;k<7;k++){const px=Math.round(SX0+(SX1-SX0)*k/7),gy=slopeY(px)|0,got=(scene.x*7>=k);cx.fillStyle='#e8eefc';cx.fillRect(px,gy-6,1,6);cx.fillStyle=got?'#ffd23f':'#6f86c9';cx.fillRect(px+1,gy-6,3,2)}
-  // chalet d'arrivée
-  {const c=cab,gy=slopeY(SX1+8)|0;cx.fillStyle='#0d1a3c';cx.fillRect(c.x,gy-c.h,c.w,c.h);for(let k=0;k<8;k++)cx.fillRect(c.x-1+Math.floor(k/2),gy-c.h-4+k,c.w+2-Math.floor(k/2)*2,1);
-    cx.fillStyle=Math.sin(t*2)>-.8?'#ffd77a':'#b89a52';cx.fillRect(c.x+3,gy-c.h+3,3,3);cx.fillRect(c.x+9,gy-c.h+3,3,3)}
-  // mouvement du skieur
+  // ciel étoilé + lune
+  for(const[x,y,s]of stars){cx.fillStyle=`rgba(225,235,255,${(.15+.55*Math.abs(Math.sin(t*(.3+s)+s*9))).toFixed(2)})`;cx.fillRect(x,y,1,1)}
+  {const mx=Math.round(W*.6),my=Math.round(H*.2),R=7;cx.fillStyle='rgba(255,243,200,.10)';for(let k=14;k>R;k-=2){cx.beginPath();cx.arc(mx,my,k,0,6.283);cx.fill()}
+   cx.fillStyle='#fff1c4';cx.beginPath();cx.arc(mx,my,R,0,6.283);cx.fill();cx.fillStyle='rgba(210,190,140,.55)';cx.fillRect(mx-3,my-2,2,2);cx.fillRect(mx+1,my+2,3,2)}
+  // aurore
+  for(let x=0;x<W;x+=2){const yb=H*.2+Math.sin(x*.05+t*.35)*H*.03+Math.sin(x*.015-t*.2)*H*.025,len=H*.06+Math.sin(x*.07+t*.6)*H*.02;
+    for(let k=0;k<len;k+=2){const a=(1-k/len)*.13;cx.fillStyle=k<len*.5?`rgba(93,242,168,${a.toFixed(3)})`:`rgba(150,120,255,${(a*.8).toFixed(3)})`;cx.fillRect(x,yb+k|0,2,2)}}
+  // collines + forêt enneigée
+  for(let x=0;x<W;x++){const hy=far[x];cx.fillStyle='#0c1a44';cx.fillRect(x,hy,1,H);cx.fillStyle='rgba(170,200,255,.55)';cx.fillRect(x,hy,1,1)}
+  for(const p of trees){const by=far[Math.min(W-1,Math.max(0,p.x))]+10+(p.s>.5?5:0);
+    for(let k=0;k<p.h;k++){const w=Math.round((k/p.h)*2.8);cx.fillStyle=k%3===0?'#09163a':'#071030';cx.fillRect(p.x-w,by-p.h+k,w*2+1,1)}
+    cx.fillStyle='rgba(220,235,255,.55)';for(let k=1;k<p.h;k+=3)cx.fillRect(p.x-Math.round((k/p.h)*2.8),by-p.h+k,2,1)}
+  cx.fillStyle='#e8f0ff';cx.fillRect(0,GY,W,H-GY);cx.fillStyle='rgba(120,160,235,.4)';cx.fillRect(0,GY+1,W,2);
+  // chantier (départ) : cabane + fumée
+  {const cxx=SX0-8,cyy=GY;cx.fillStyle='#2a1a10';cx.fillRect(cxx-9,cyy-10,18,10);for(let k=0;k<6;k++)cx.fillRect(cxx-10+k,cyy-10-k,20-2*k,1);
+   cx.fillStyle='#e9f2ff';for(let k=0;k<6;k++)cx.fillRect(cxx-10+k,cyy-11-k,20-2*k,1);
+   cx.fillStyle=Math.sin(t*3)>-.6?'#ffcf70':'#d9a24a';cx.fillRect(cxx-5,cyy-7,3,3);cx.fillRect(cxx+2,cyy-7,3,3);
+   for(let k=0;k<5;k++){const sy=cyy-18-k*3-((t*4)%3|0);cx.fillStyle=`rgba(210,220,245,${(.35-k*.06).toFixed(2)})`;cx.fillRect(cxx+5+Math.round(Math.sin(t+k)*2),sy,2,2)}}
+  // village d'arrivée : église + maisons
+  {const ex=SX1+10,ey=GY;cx.fillStyle='#101e4a';cx.fillRect(ex-7,ey-13,14,13);cx.fillRect(ex-2,ey-26,4,13);for(let k=0;k<7;k++)cx.fillRect(ex-1-Math.floor(k/3),ey-33+k,3+2*Math.floor(k/3),1);
+   cx.fillStyle='#ffd23f';cx.fillRect(ex,ey-38,1,6);cx.fillRect(ex-1,ey-36,3,1);       // croix (à ne pas toucher!)
+   cx.fillStyle='#ffcf70';cx.fillRect(ex-5,ey-9,2,3);cx.fillRect(ex+3,ey-9,2,3);
+   for(const dx of[-20,17,26]){cx.fillStyle='#0f1c46';cx.fillRect(ex+dx,ey-8,9,8);for(let k=0;k<4;k++)cx.fillRect(ex+dx-1+k,ey-12+k,11-2*k,1);cx.fillStyle=Math.sin(t*.6+dx)>-.7?'#ffcf70':'#a98a4a';cx.fillRect(ex+dx+3,ey-6,2,3)}}
+  // mouvement du canot
   let k=1;if(scene.t0){k=Math.min(1,(now-scene.t0)/scene.dur);const e=1-Math.pow(1-k,3);scene.x=scene.from+(scene.target-scene.from)*e;if(k>=1){scene.t0=0}}
-  const sx=Math.round(SX0+(SX1-SX0)*scene.x),syGround=slopeY(sx)|0;
-  const air=scene.t0&&scene.jump?Math.sin(k*Math.PI)*scene.jump:0,sy=syGround-Math.round(air);
-  // sillage de neige
-  if(scene.t0&&Math.random()<.9){const n=scene.tier>=4?3:1;for(let i=0;i<n;i++)scene.sp.push({x:sx-1,y:sy,vx:-.25-Math.random()*.5,vy:-.15-Math.random()*(scene.tier>=4?.7:.25),l:1,c:scene.tier===6&&Math.random()<.7?'#ffd23f':scene.tier>=4&&Math.random()<.5?HEX[scene.tier]:'#eaf2ff'})}
-  for(const p of scene.sp){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.022;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.fillRect(p.x|0,p.y|0,1,1)}cx.globalAlpha=1;scene.sp=scene.sp.filter(p=>p.l>0);
-  drawSkier(sx,sy,scene.t0?1:0,t);
+  const u=scene.x,sx=Math.round(SX0+(SX1-SX0)*u),swoop=scene.t0&&scene.jump?Math.sin(k*Math.PI)*scene.jump:0,sy=Math.round(flyY(u)-swoop);
+  // traînée d'étincelles
+  if(Math.random()<.7){const n=scene.tier>=4&&scene.t0?3:1;for(let i=0;i<n;i++)scene.sp.push({x:sx-10,y:sy+2+Math.random()*3,vx:-.2-Math.random()*.4,vy:(Math.random()-.5)*.25,l:1,c:scene.tier===6&&Math.random()<.7?'#ffd23f':Math.random()<.5?'#fff3c4':'#8fbaff'})}
+  for(const p of scene.sp){p.x+=p.vx;p.y+=p.vy;p.l-=.012;cx.globalAlpha=Math.max(0,p.l);cx.fillStyle=p.c;cx.fillRect(p.x|0,p.y|0,1,1)}cx.globalAlpha=1;scene.sp=scene.sp.filter(p=>p.l>0&&p.x>-4);
+  drawCanoe(sx,sy,t);
   if(scene.flash>0){cx.fillStyle=scene.tier===6?`rgba(255,210,63,${scene.flash*.22})`:`rgba(185,140,255,${scene.flash*.14})`;cx.fillRect(0,0,W,H);scene.flash-=.025}
-  // flocons
   for(const f of snow){f.y+=f.s;f.x+=Math.sin(t*.8+f.d)*.1-.04;if(f.y>H){f.y=-2;f.x=Math.random()*W}cx.fillStyle='rgba(255,255,255,.6)';cx.fillRect(f.x|0,f.y|0,1,1)}
   requestAnimationFrame(draw);
 }
-function drawSkier(x,y,mv,t){
-  const col=HEX[Math.max(1,scene.tier)]||'#4a86ff',R=(a,b,w,h,c)=>{cx.fillStyle=c;cx.fillRect(x+a,y+b,w,h)};
-  const lean=mv?1:0;
-  for(let i=-5;i<=5;i++){cx.fillStyle='#eaf2ff';cx.fillRect(x+i,(slopeY(Math.min(Math.max(x+i,SX0-8),SX1+14))|0)-(scene.t0&&scene.jump?Math.round(y0air(y)):0)-1,1,1)}
-  R(-1,-4,3,3,'#1b2c5e');                      // jambes
-  R(-2-lean,-8,5,4,col);R(2-lean,-7,2,1,col);  // manteau + bras
-  R(-1-lean,-10,3,2,'#f2c9a0');                // visage
-  R(-2-lean,-12,5,2,'#ff4e4e');R(-lean,-13,1,1,'#ffffff'); // tuque
-  R(-2-lean,-9,1,1,'#ffd23f');                 // foulard
-  R(4,-7,1,7,'#e8eefc');                       // bâton
+function drawCanoe(x,y,t){
+  const g=scene.tier===6?'#ffd23f':HEX[Math.max(1,scene.tier)]||'#8fbaff',R=(a,b,w,h,c)=>{cx.fillStyle=c;cx.fillRect(x+a,y+b,w,h)};
+  // halo
+  cx.globalAlpha=.16;cx.fillStyle=g;cx.beginPath();cx.arc(x,y,16,0,6.283);cx.fill();cx.globalAlpha=1;
+  // coque en écorce de bouleau : proue et poupe relevées
+  R(-11,0,22,2,'#8a5a2b');R(-10,2,20,1,'#5c3a1a');R(-12,-2,2,3,'#8a5a2b');R(10,-2,2,3,'#8a5a2b');R(-13,-3,1,2,'#c99a62');R(12,-3,1,2,'#c99a62');R(-9,0,18,1,'#c99a62');
+  // voyageurs : tuque rouge, ceinture fléchée
+  const bob=Math.sin(t*6);
+  for(let i=0;i<4;i++){const px=-8+i*5,hd=Math.round(bob*(i%2?-.6:.6));R(px,-6+hd,2,3,'#1c1a3a');R(px,-4+hd,2,2,'#ff4e4e');R(px,-7+hd,2,1,i%2?'#ff4e4e':'#e8eefc');R(px,-8+hd,2,1,'#f2c9a0');
+    const pa=Math.sin(t*6+i*1.1);cx.fillStyle='#d9b27a';cx.fillRect(x+px+2+Math.round(pa*2),y-3+Math.round(pa*3)+hd,1,6)}   // pagaies
 }
-function y0air(y){return 0}
 requestAnimationFrame(draw);
 function drawTiles(){$('tiles').innerHTML=Array.from({length:7},(_,i)=>{const r=S.res[i];return r?`<i style="background:${T[r.t].c};box-shadow:0 0 10px ${T[r.t].c}55"></i>`:`<i class="${i===S.i?'cur':''}"></i>`}).join('')}
 
