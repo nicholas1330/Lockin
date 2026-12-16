@@ -3,7 +3,7 @@
    p:1  -> personnes (le nom de famille seul est accepté s'il est unique)
    sw   -> mots ignorés dans les réponses (ex. « rivière », « parc ») */
 window.DQ_PROMPTS=[
-{q:"Nomme un mets typiquement québécois",a:`1 Poutine;1 Tourtière;1 Pâté chinois;1 Tarte au sucre;2 Pizza-ghetti/Pizzaghetti;3 Pouding chômeur;3 Fèves au lard/Bines;3 Cretons;3 Guédille;3 Pets de sœur/Pet de soeur;3 Grands-pères dans le sirop/Grands-pères;3 Ragoût de pattes de cochon/Ragoût de pattes;3 Cipaille/Cipâte/Six-pâtes;3 Galvaude;3 Tire sur la neige/Tire d'érable;3 Hot-dog steamé/Steamé;3 Michigan;3 Oreilles de crisse;3 Soupe aux pois;3 Smoked meat;3 Sucre à la crème;3 Bagel de Montréal/Bagel;4 Ragoût de boulettes;4 Gibelotte;4 Chiard;4 Pâté au saumon;4 Pouding au pain;4 Tarte à la ferlouche/Ferlouche;4 Tête fromagée;4 Riz chinois;4 Bouilli/Bouilli de légumes;4 Croquettes de poulet;4 Cigares au chou;5 Fricassée;5 Pâté à la râpure/Râpure;5 Chiard au blé d'Inde;5 Galettes de sarrasin/Ployes;5 Pâté croche;6 Pot-en-pot`},
+{q:"Nomme un mets typiquement québécois",a:`1 Poutine;1 Tourtière;1 Pâté chinois;1 Tarte au sucre;2 Pizza-ghetti/Pizzaghetti;3 Pouding chômeur;3 Fèves au lard/Bines;3 Cretons;3 Guédille;3 Pets de sœur/Pet de soeur;3 Grands-pères dans le sirop/Grands-pères;3 Ragoût de pattes de cochon/Ragoût de pattes;3 Cipaille/Cipâte/Six-pâtes;3 Galvaude;3 Tire sur la neige/Tire d'érable;3 Hot-dog steamé/Steamé;3 Michigan;3 Oreilles de crisse;3 Soupe aux pois;3 Smoked meat;3 Sucre à la crème;3 Bagel de Montréal/Bagel;4 Ragoût de boulettes;4 Gibelotte;4 Chiard;4 Pâté au saumon;4 Pouding au pain;4 Tarte à la ferlouche/Ferlouche;4 Tête fromagée; 4 Bouilli/Bouilli de légumes;4 Croquettes de poulet;4 Cigares au chou;5 Fricassée;5 Pâté à la râpure/Râpure; 5 Galettes de sarrasin/Ployes; 6 Pot-en-pot`},
 {q:"Nomme un sacre québécois",sw:'saint st',a:`1 Tabarnak/Tabarnac/Tabarnaque/Tabernacle/Tabarnack/Tabarnouche;1 Câlisse/Câlice/Calisse/Calice/Câliss/Caliss;1 Ostie/Hostie/Esti/Osti/Estie/Câlisse d'ostie;1 Crisse/Christ/Criss/Crisse de;2 Maudit/Mautadit;3 Ciboire;3 Calvaire;3 Sacrament/Sacrement/Sacramant;3 Viarge/Vierge;3 Baptême/Batême/Batinse;3 Torrieu/Torieux/Torieu;3 Tabarouette;3 Câline/Câline de bine;3 Cibole;4 Simonaque;4 Ostifie;4 Crime;4 Tabarslaque;4 Sacrifice;4 Torvis;4 Batèche;4 Mosus;4 Bout d'viarge/Bout de viarge;4 Cibolac;4 Calvince;5 Ciarge/Cierge;5 Câlik/Calique;5 Calvette;5 Ciboère;5 Étole;5 Ostensoir;6 Saint-Chrême/Chrême`},
 {q:"Nomme une des 17 régions administratives du Québec",sw:'region',a:`1 Montréal;1 Laurentides;1 Montérégie;1 Estrie;2 Cantons-de-l'Est;3 Lanaudière;3 Mauricie;3 Saguenay–Lac-Saint-Jean/Saguenay/Lac-Saint-Jean/Saguenay Lac St Jean;3 Gaspésie–Îles-de-la-Madeleine/Gaspésie/Îles-de-la-Madeleine;3 Outaouais;3 Laval;3 Capitale-Nationale;4 Chaudière-Appalaches;4 Centre-du-Québec;4 Bas-Saint-Laurent;4 Côte-Nord;4 Abitibi-Témiscamingue/Abitibi;6 Nord-du-Québec`},
 {q:"Nomme un premier ministre du Québec (jusqu'en 2025)",p:1,a:`1 René Lévesque;1 François Legault;1 Maurice Duplessis;1 Robert Bourassa;3 Jean Charest;3 Jacques Parizeau;3 Lucien Bouchard;3 Pauline Marois;3 Philippe Couillard;3 Jean Lesage;3 Bernard Landry;3 Daniel Johnson/Daniel Johnson fils/Daniel Johnson père;4 Pierre-Marc Johnson;4 Jean-Jacques Bertrand;4 Adélard Godbout;4 Louis-Alexandre Taschereau;4 Paul Sauvé;4 Antonio Barrette;4 Honoré Mercier;4 Lomer Gouin;5 Pierre-Joseph-Olivier Chauveau;5 Gédéon Ouimet;5 Charles-Eugène Boucher de Boucherville/Boucher de Boucherville;5 Henri-Gustave Joly de Lotbinière/Joly de Lotbinière;5 Joseph-Adolphe Chapleau;5 Joseph-Alfred Mousseau;5 John Jones Ross;5 Louis-Olivier Taillon;5 Edmund James Flynn;5 Félix-Gabriel Marchand;6 Simon-Napoléon Parent`},
@@ -11,8 +11,8 @@ window.DQ_PROMPTS=[
 {q:"Nomme une chanson des Cowboys Fringants",a:`1 Les étoiles filantes;1 L'Amérique pleure;1 Toune d'automne;3 Ti-Cul;3 Les maisons toutes pareilles;3 Plus rien;3 Marine marchande;3 Awikatchikaën;3 Heavy Metal;3 Mon chum Rémi;3 Joyeux calvaire;3 8 secondes/Huit secondes;3 Le plombier;3 Shooters;3 Mappemonde;3 La manifestation;3 En berne;3 Droit devant;3 Sur mon épaule;3 Bye Bye Lou;3 Paris-Montréal;3 La tête haute;3 Banlieue;3 Camping Sainte-Germaine/Camping Ste-Germaine;3 Évangéline;3 La Catherine;3 Les routes du bonheur;3 Le gars d'la compagnie/Le gars de la compagnie;3 Le quai de Berthier;3 Que du vent;3 La reine;3 Tant qu'on aura de l'amour;3 Voyou;3 L'hiver approche;3 Octobre;3 Sur un air de déjà vu;3 Les Antipodes;4 Pub Royal;4 Lettre à Lévesque;4 Mon pays suivi du reel des aristocrates/Mon pays;4 Chêne et roseau;4 Les hirondelles;4 La Catoune;4 Ces temps-ci;4 Si la vie vous intéresse;4 La gosse à Comeau;4 Break syndical;4 Bobo;4 Entre deux taxis;4 Épilogue;4 Goldie;4 Grosse femme;4 Hannah;4 Histoire de pêche;4 Impala blues;4 Karaoké;4 L'Agacepésie;4 L'horloge;4 La bonne pomme;4 La culbute;4 La noce;4 La ruelle Laurier/Ruelle Laurier;4 La sainte paix;4 La tête à Papineau;4 Le gourmand;4 Le hurlot;4 Le pouceux;4 Le shack à Hector;4 Le temps perdu;4 Léopold;4 Les bons légumes;4 M'a vivre avec toi;4 Ma belle Sophie;4 Marcel Galarneau;4 Maurice au bistro;4 Monsieur;4 Plattsburg;4 Québécois de souche;4 Robert Bob Bourgouin;4 Rue Chapdelaine;4 Rue des souvenirs;4 Salut mon Ron;4 Spécial #6/Spécial no 6/Special 6;4 Train de vie;4 Un p'tit tour;4 Une autre journée qui se lève;4 Willie Jos Hachey;4 Shish Taouk;4 La la la;4 Les vers de terre;4 Pizza Galaxie;4 Les feuilles mortes;4 So So;4 La cave;4 Oktoberfest;4 La dévisse;4 Mon grand-père;5 Gaspésie;5 À polyvalente/A polyvalente;5 Cass de pouëlle;5 Denise Martinez;5 Dieudonné Rastapopoulos;5 En attendant;5 Gaétane;5 Le retour du roi Katché;5 Mon pays (réel des aristocrates);5 Quand je r'garde;5 Symphonie pour Caza;6 Repentigny;6 Le Père Noël st'un Québécois/Le père Noël c'est un québécois;6 La toune cachée;6 Repentigny-by-the-sea;6 Symphonie pour Caza en la majeur`},
 {q:"Nomme une émission jeunesse québécoise",a:`1 Passe-Partout;1 Watatatow;1 Les Débrouillards;1 Bobino;2 Caillou;3 Sol et Gobelet;3 La Ribouldingue;3 Fanfreluche;3 Le Village de Nathalie;3 Cornemuse;3 Toc toc toc;3 Vazimolo;3 Radio Enfer;3 Ramdam;3 Une grenade avec ça;3 Macaroni tout garni;3 Le Club des 100 watts;3 Télé-Pirate;3 Bibi et Geneviève;3 Les 100 tours de Centour;3 Dans une galaxie près de chez vous;3 Fée Éric;3 Minute Cass;3 Tohu-Bohu;3 Kaboum;3 Iniminimagimo;3 Pop Citrouille;4 Picotine;4 Patofville/Patof;4 Nic et Pic;4 Le Pirate Maboule;4 La Boîte à Surprise;4 Les Satellipopettes? ;4 Vlimeux;4 Le Studio;4 Mixmania;4 Ayoye;5 Grujot et Délicat;5 La Souris verte;5 Les Coqueluches;6 Les Oraliens`},
 {q:"Nomme un film québécois culte",a:`1 Bon Cop Bad Cop;1 C.R.A.Z.Y./CRAZY;1 Les Boys;1 La Grande Séduction;1 Elvis Gratton;3 Starbuck;3 De père en flic;3 Incendies;3 Les Invasions barbares;3 Mon oncle Antoine;3 La Guerre des tuques;3 Séraphin : un homme et son péché/Séraphin;3 Monsieur Lazhar;3 Mommy;3 Louis Cyr;3 Le Matou;3 Les Plouffe;3 Maurice Richard;3 Polytechnique;3 Mambo Italiano;3 Le Party;3 Cruising Bar;3 La Florida;3 Nouvelle-France;3 Funkytown;3 Gerry;3 Menteur;3 Le Sens de l'humour;3 Les Doigts croches;3 Camping sauvage;3 Horloge biologique;3 Québec-Montréal;3 Les 3 p'tits cochons/Les trois p'tits cochons;3 Ding et Dong le film/Ding et Dong;3 Jésus de Montréal;3 Le Déclin de l'empire américain;3 1981;3 1987;3 J'ai tué ma mère;3 Les Ordres;3 Les Bons Débarras;3 Kamouraska;4 Gaz Bar Blues;4 Un zoo la nuit;4 Léolo;4 Maelström;4 Le Confessionnal;4 Rebelle;4 Le Vendeur;4 Café de Flore;4 Les Affamés;4 Pour la suite du monde;4 J.A. Martin photographe;4 Le Démantèlement;4 Hochelaga, terre des âmes;4 La Bolduc;5 Pouvoir intime;5 Les Mâles;6 Deux femmes en or`},
-{q:"Nomme une chaîne de restos née au Québec",a:`1 St-Hubert/Saint-Hubert;1 La Belle Province;1 Valentine;1 Normandin;2 Lafleur;3 Benny & Co./Benny;3 Ashton/Chez Ashton;3 Cora/Chez Cora;3 Thaï Express;3 Pacini;3 Scores;3 Mikes;3 Casa Grecque;3 La Cage/La Cage aux sports;3 Bâton Rouge;3 Eggsquis;3 Allô! mon coco/Allo mon coco;3 Pizza Salvatoré/Salvatoré;3 Première Moisson;3 Tutti Frutti;3 Ben & Florentine;3 Il Fornello;3 Sushi Shop;3 Chocolats Favoris;3 Pizza 900/Pizzeria No 900/No 900;3 La Piazzetta;3 Steak Frites St-Paul;3 Poulet Rouge;3 Copper Branch;3 Mandy's;3 Basha;3 Boustan;3 Amir;3 Sushi Taxi;3 La Diperie;3 Frites Alors;3 La Station des Sports;3 Rôtisserie Fusée/Fusée;4 Cochon Dingue;4 Le Commensal;4 Juliette & Chocolat;4 Dagwoods;4 Burger Pub?;4 Pizza Royale;4 Bacaro;4 Chez Gatsé;4 Le Coq Frit;6 Pizzédélic;6 Dic Ann's/Dic Anns`},
-{q:"Nomme un humoriste québécois",p:1,a:`1 Martin Matte;1 Louis-José Houde;1 Mike Ward;1 Yvon Deschamps;3 Rachid Badouri;3 Patrick Huard;3 Jean-Michel Anctil;3 Lise Dion;3 Martin Petit;3 Laurent Paquin;3 Peter MacLeod;3 François Morency;3 Stéphane Rousseau;3 Claudine Mercier;3 Anthony Kavanagh;3 Michel Barrette;3 Jean-Marc Parent;3 Daniel Lemire;3 Dominic et Martin;3 Les Denis Drolet;3 André-Philippe Gagnon;3 Sugar Sammy;3 Philippe Laprise;3 Pierre-Yves Roy-Desmarais/PY;3 Mehdi Bousaidan/Mehdi;3 Phil Roy;3 Katherine Levac;3 Adib Alkhalidey;3 P-A Méthot/PA Méthot;3 Mariana Mazza;3 Jay Du Temple;3 Rosalie Vaillancourt;3 Christine Morency;3 Korine Côté;3 Guillaume Wagner;3 Alex Perron;3 Simon Gouache;3 Arnaud Soly;3 Billy Tellier;3 Dominic Paquet;3 Virginie Fortin;3 Neev;3 Eddy King;3 Maxim Martin;4 Michel Courtemanche;4 Claude Meunier;4 Serge Thériault;4 Rock et Belles Oreilles/RBO;4 Les Grandes Gueules;4 Gilles Latulippe;4 Clémence DesRochers;4 Marc Favreau/Sol;4 Jean Lapointe;4 Daniel Thibault;4 Marc Labrèche;4 Dominique Michel;4 Jici Lauzon;4 Sylvain Larocque;4 Jean-François Mercier;4 Matthieu Pepper;4 Mathieu Dufour;4 Fred Dubé;4 Cathleen Rouleau;4 Didier Lambert;5 Olivier Guimond;5 Ding et Dong;6 Les Cyniques`},
+{q:"Nomme une chaîne de restos née au Québec",a:`1 St-Hubert/Saint-Hubert;1 La Belle Province;1 Valentine;1 Normandin;2 Lafleur;3 Benny & Co./Benny;3 Ashton/Chez Ashton;3 Cora/Chez Cora;3 Thaï Express;3 Pacini;3 Scores;3 Mikes;3 Casa Grecque;3 La Cage/La Cage aux sports;3 Bâton Rouge;3 Eggsquis;3 Allô! mon coco/Allo mon coco;3 Pizza Salvatoré/Salvatoré;3 Première Moisson;3 Tutti Frutti;3 Ben & Florentine; 3 Sushi Shop;3 Chocolats Favoris;3 Pizza 900/Pizzeria No 900/No 900;3 La Piazzetta;3 Steak Frites St-Paul;3 Poulet Rouge;3 Copper Branch;3 Mandy's;3 Basha;3 Boustan;3 Amir;3 Sushi Taxi;3 La Diperie;3 Frites Alors;3 La Station des Sports;3 Rôtisserie Fusée/Fusée;4 Cochon Dingue;4 Le Commensal;4 Juliette & Chocolat;4 Dagwoods;4 Burger Pub?;4 Pizza Royale;4 Bacaro;4 Chez Gatsé;4 Le Coq Frit;6 Pizzédélic;6 Dic Ann's/Dic Anns`},
+{q:"Nomme un humoriste québécois",p:1,a:`4 Les Denis Drolet/Denis Drolet;1 Martin Matte;1 Louis-José Houde;1 Mike Ward;1 Yvon Deschamps;3 Rachid Badouri;3 Patrick Huard;3 Jean-Michel Anctil;3 Lise Dion;3 Martin Petit;3 Laurent Paquin;3 Peter MacLeod;3 François Morency;3 Stéphane Rousseau;3 Claudine Mercier;3 Anthony Kavanagh;3 Michel Barrette;3 Jean-Marc Parent;3 Daniel Lemire;3 Dominic et Martin; 3 André-Philippe Gagnon;3 Sugar Sammy;3 Philippe Laprise;3 Pierre-Yves Roy-Desmarais/PY;3 Mehdi Bousaidan/Mehdi;3 Phil Roy;3 Katherine Levac;3 Adib Alkhalidey;3 P-A Méthot/PA Méthot;3 Mariana Mazza;3 Jay Du Temple;3 Rosalie Vaillancourt;3 Christine Morency;3 Korine Côté;3 Guillaume Wagner;3 Alex Perron;3 Simon Gouache;3 Arnaud Soly;3 Billy Tellier;3 Dominic Paquet;3 Virginie Fortin;3 Neev;3 Eddy King;3 Maxim Martin;4 Michel Courtemanche;4 Claude Meunier;4 Serge Thériault;4 Rock et Belles Oreilles/RBO;4 Les Grandes Gueules;4 Gilles Latulippe;4 Clémence DesRochers;4 Marc Favreau/Sol;4 Jean Lapointe;4 Daniel Thibault;4 Marc Labrèche;4 Dominique Michel;4 Jici Lauzon;4 Sylvain Larocque;4 Jean-François Mercier;4 Matthieu Pepper;4 Mathieu Dufour;4 Fred Dubé;4 Cathleen Rouleau;4 Didier Lambert;5 Olivier Guimond;5 Ding et Dong;6 Les Cyniques`},
 {q:"Nomme une bière ou une microbrasserie québécoise",a:`1 Boréale;1 Unibroue;1 La Fin du Monde/Fin du monde;2 Molson;3 St-Ambroise/Saint-Ambroise;3 McAuslan;3 Dieu du Ciel!/Dieu du Ciel;3 Belle Gueule;3 Archibald;3 Le Castor;3 Trou du Diable;3 Pit Caribou;3 Blanche de Chambly;3 Maudite;3 Éphémère;3 Microbrasserie Charlevoix;3 Brasseurs RJ;3 Cheval Blanc;3 Laurentide;3 Le Bilboquet/Bilboquet;3 Simple Malt;3 Boquébière;3 Matante;3 Péché Mortel;3 Dominus Vobiscum;4 Dunham;4 Le Naufrageur;4 À la Fût;4 Brasseurs du Monde;4 Hopfenstark;4 Lagabière;4 Sutton Brouërie;4 Le Bockale;4 Isle de Garde;4 Champ Libre;4 Messorem;4 5e Baron/Cinquième Baron;4 Frampton Brasse;4 Oshlag;6 Auval`},
 {q:"Nomme un pont de la région de Montréal ou de Québec",sw:'pont',a:`1 Jacques-Cartier;1 Champlain/Samuel-De Champlain;1 Pont de Québec/Québec;1 Pierre-Laporte;2 Tunnel La Fontaine/Pont-tunnel Louis-Hippolyte-La Fontaine/Louis-Hippolyte-La Fontaine;3 Victoria;3 Mercier/Honoré-Mercier;3 Île-d'Orléans/Ile d'Orléans;3 Pie-IX;3 Viau;3 Papineau-Leblanc;3 Charles-De Gaulle;3 Le Gardeur;3 Médéric-Martin;3 Lachapelle;3 Île-aux-Tourtes;3 de la Concorde;4 Gédéon-Ouimet;4 Athanase-David;4 Arthur-Sauvé;4 Marius-Dufresne;6 Galipeault`},
 {q:"Nomme une station du métro de Montréal",sw:'station metro',a:`1 Berri-UQAM/Berri;1 McGill;1 Mont-Royal;1 Jean-Talon;1 Lionel-Groulx;2 Jean-Drapeau;3 Place-des-Arts;3 Peel;3 Guy-Concordia/Guy;3 Atwater;3 Sherbrooke;3 Laurier;3 Rosemont;3 Beaubien;3 Papineau;3 Frontenac;3 Pie-IX;3 Viau;3 Côte-Vertu;3 Snowdon;3 Côte-des-Neiges;3 Université-de-Montréal;3 Henri-Bourassa;3 Longueuil–Université-de-Sherbrooke/Longueuil;3 Square-Victoria–OACI/Square-Victoria;3 Bonaventure;3 Place-d'Armes;3 Champ-de-Mars;3 Angrignon;3 Honoré-Beaugrand;3 Montmorency;3 Saint-Michel;3 Jarry;3 Crémazie;3 Joliette;3 Préfontaine;3 Cadillac;3 Radisson;3 Langelier;3 Verdun;3 Vendôme;3 Outremont;3 Parc;3 Édouard-Montpetit;3 Saint-Laurent;3 Beaudry;3 Place-Saint-Henri;3 Lucien-L'Allier;3 Cartier;3 Sauvé;4 Monk;4 Jolicoeur;4 De l'Église/Église;4 LaSalle;4 Charlevoix;4 Assomption;4 Du Collège/Collège;4 Namur;4 Plamondon;4 Côte-Sainte-Catherine;4 Villa-Maria;4 De la Concorde/Concorde;4 Acadie;4 De Castelnau/Castelnau;4 Fabre;4 D'Iberville/Iberville;5 De la Savane/Savane;6 Georges-Vanier`},
@@ -24,21 +24,21 @@ window.DQ_PROMPTS=[
 {q:"Nomme un maire ou une mairesse de Montréal",p:1,a:`1 Valérie Plante;1 Denis Coderre;1 Jean Drapeau;1 Soraya Martinez Ferrada;3 Gérald Tremblay;3 Pierre Bourque;3 Jean Doré;3 Camillien Houde;4 Michael Applebaum;4 Laurent Blanchard;4 Sarto Fournier;4 Médéric Martin;4 Honoré Beaugrand;5 Raymond Préfontaine;5 Peter McGill;5 James McShane;5 Wolfred Nelson;5 William Hingston;5 Jean-Louis Beaudry;5 Hormisdas Laporte;5 Adhémar Raynault;5 Charles Duquette;5 Henry Starnes;5 William Workman;5 Charles Wilson;5 Joseph Bourret;5 Jacques Grenier;5 Charles-Séraphin Rodier;5 Henri Bourassa;6 Jacques Viger`},
 {q:"Nomme un parc national au Québec",sw:'parc national du de des la le',a:`1 Mont-Tremblant;1 Oka;1 Jacques-Cartier;1 Mont-Orford;1 Bic;2 Forillon;2 La Mauricie/Mauricie;3 Gaspésie;3 Mont-Mégantic;3 Hautes-Gorges-de-la-Rivière-Malbaie/Hautes-Gorges;3 Grands-Jardins;3 Mont-Saint-Bruno;3 Îles-de-Boucherville;3 Yamaska;3 Fjord-du-Saguenay/Fjord;3 Monts-Valin;3 Pointe-Taillon;3 Île-Bonaventure-et-du-Rocher-Percé/Île-Bonaventure;3 Frontenac;3 Plaisance;3 Anticosti;3 Miguasha;3 Lac-Témiscouata;3 Aiguebelle;4 Opémican;4 Archipel-de-Mingan/Mingan;4 Pingualuit;5 Tursujuq;6 Kuururjuaq`},
 {q:"Nomme une île du Québec",sw:'ile iles de la du des d l aux',a:`1 Île de Montréal/Montréal;1 Île d'Orléans/Orléans;1 Anticosti;1 Îles-de-la-Madeleine/Madeleine;2 Île Jésus/Jésus;3 Île Bizard/Bizard;3 Île Perrot/Perrot;3 Île Sainte-Hélène/Sainte-Hélène;3 Île Notre-Dame/Notre-Dame;3 Île des Sœurs/Sœurs/Soeurs;3 Île aux Coudres/Coudres;3 Île Verte/Verte;3 Île Bonaventure/Bonaventure;3 Grosse Île/Grosse-Île;3 Cap-aux-Meules;3 Havre-Aubert;3 Havre-aux-Maisons;3 Île aux Grues/Grues;4 Île aux Basques/Basques;4 Île d'Entrée/Entrée;4 Grande Entrée/Grande-Entrée;4 Île Bigras/Bigras;4 Île du Grand Calumet/Calumet;4 Île aux Lièvres/Lièvres;4 Île aux Oies/Oies;4 Île Dorval/Dorval;4 Île de la Visitation/Visitation;4 Île Sainte-Thérèse/Sainte-Thérèse;4 Île Charron/Charron;4 Île Saint-Bernard/Saint-Bernard;4 Île aux Allumettes/Allumettes;4 Île Saint-Ignace/Saint-Ignace;4 Île Dupas/Dupas;4 Île Saint-Quentin/Saint-Quentin;6 Île Brion/Brion`},
-{q:"Nomme un gardien de but québécois de la LNH",p:1,a:`1 Patrick Roy;1 Martin Brodeur;1 Marc-André Fleury;1 Jacques Plante;3 Roberto Luongo;3 José Théodore;3 Jocelyn Thibault;3 Félix Potvin;3 Stéphane Fiset;3 Mathieu Garon;3 Jean-Sébastien Giguère/JS Giguère;3 Martin Biron;3 Marc Denis;3 Patrick Lalime;3 Samuel Montembeault/Montembeault;3 Jonathan Bernier;4 Dominic Roussel;4 Réjean Lemelin;4 Stéphane Beauregard;4 Sébastien Caron;4 Maxime Ouellet;4 Dany Sabourin;4 Michel Dion;4 Gilles Gilbert;4 Yan Danis;4 Rogatien Vachon/Rogie Vachon;4 Daniel Bouchard;4 Mario Lessard;4 Denis Herron;4 Michel Larocque;4 Richard Brodeur;4 Mario Gosselin;4 Éric Fichaud;4 Jean-Sébastien Aubin;4 Pascal Leclaire;4 Louis Domingue;4 Zachary Fucale;4 Antoine Bibeau;4 Georges Vézina;4 Phil Myre;4 Denis DeJordy;4 André Racicot;4 Vincent Riendeau;4 Patrick Labrecque;4 Olivier Michaud;4 Jean-Claude Bergeron;4 Michel Plasse;4 Gerry McNeil;4 Jacques Caron;5 Gilles Gratton;6 Gilles Meloche`},
+{q:"Nomme un gardien de but québécois de la LNH",p:1,a:`1 Patrick Roy;1 Martin Brodeur;1 Marc-André Fleury;1 Jacques Plante;3 Roberto Luongo;3 José Théodore;3 Jocelyn Thibault;3 Félix Potvin;3 Stéphane Fiset;3 Mathieu Garon;3 Jean-Sébastien Giguère/JS Giguère;3 Martin Biron;3 Marc Denis;3 Patrick Lalime;3 Samuel Montembeault/Montembeault;3 Jonathan Bernier;4 Dominic Roussel;4 Réjean Lemelin;4 Stéphane Beauregard;4 Sébastien Caron;4 Maxime Ouellet;4 Dany Sabourin;4 Michel Dion;4 Gilles Gilbert;4 Yan Danis;4 Rogatien Vachon/Rogie Vachon;4 Daniel Bouchard;4 Mario Lessard;4 Denis Herron;4 Michel Larocque;4 Richard Brodeur;4 Mario Gosselin;4 Éric Fichaud;4 Jean-Sébastien Aubin;4 Pascal Leclaire;4 Louis Domingue;4 Zachary Fucale;4 Antoine Bibeau;4 Georges Vézina;4 Phil Myre;4 Denis DeJordy;4 André Racicot;4 Vincent Riendeau;4 Patrick Labrecque;4 Olivier Michaud;4 Jean-Claude Bergeron;4 Michel Plasse;4 Gerry McNeil;4 Jacques Caron; 6 Gilles Meloche`},
 {q:"Nomme un joueur qui a porté le chandail des Nordiques",h:1,p:1,a:`1 Peter Stastny/Peter Šťastný;1 Michel Goulet;1 Joe Sakic;1 Marc Tardif;3 Réal Cloutier;3 Dale Hunter;3 Anton Stastny/Anton Šťastný;3 Marian Stastny/Marian Šťastný;3 Mats Sundin;3 Owen Nolan;3 Valeri Kamensky;3 Mike Ricci;3 Peter Forsberg;3 Alain Côté;3 Guy Lafleur;3 Ron Hextall;3 Wendel Clark;3 Steve Duchesne;3 Stéphane Fiset;3 Daniel Bouchard;4 Jacques Richard;4 J.C. Tremblay/Jean-Claude Tremblay;4 Mario Marois;4 Normand Rochefort;4 Clint Malarchuk;4 Mario Gosselin;4 Curtis Leschyshyn;4 Adam Foote;4 Mike Hough;4 Paul Gillis;4 Ron Tugnutt;4 Andrei Kovalenko;4 Scott Young;4 Martin Rucinsky;4 Claude Lapointe;4 Bryan Fogarty;4 Serge Bernier;4 Richard Brodeur;4 Réjean Houle;6 Christian Bordeleau`},
 {q:"Nomme un entraîneur-chef du Canadien",p:1,a:`1 Martin St-Louis/Martin St. Louis;1 Michel Therrien;1 Scotty Bowman;1 Claude Julien;3 Toe Blake;3 Jacques Lemaire;3 Pat Burns;3 Jacques Demers;3 Dominique Ducharme;3 Alain Vigneault;3 Mario Tremblay;3 Guy Carbonneau;3 Bob Gainey;3 Jacques Martin;3 Claude Ruel;4 Bob Berry;4 Jean Perron;4 Randy Cunneyworth;4 Al MacNeil;4 Dick Irvin;4 Bernard Geoffrion/Boom Boom Geoffrion;5 Jack Laviolette;5 Newsy Lalonde;5 Leo Dandurand;5 Pit Lepine;5 Sylvio Mantha;5 Babe Siebert;5 Joseph Cattarinich;5 Cooper Smeaton;6 Cecil Hart`},
 {q:"Nomme un capitaine du Canadien",p:1,a:`1 Nick Suzuki;1 Shea Weber;1 Saku Koivu;1 Jean Béliveau;1 Maurice Richard;3 Max Pacioretty;3 Brian Gionta;3 Vincent Damphousse;3 Pierre Turgeon;3 Mike Keane;3 Kirk Muller;3 Guy Carbonneau;3 Chris Chelios;3 Bob Gainey;3 Serge Savard;3 Yvan Cournoyer;3 Henri Richard;4 Émile Bouchard/Butch Bouchard;4 Toe Blake;4 Sylvio Mantha;5 Newsy Lalonde;5 Jack Laviolette;5 Sprague Cleghorn;5 Bill Coutu;5 Babe Siebert;5 Walt Buswell;5 George Hainsworth;6 Bill Durnan;6 Pit Lepine`},
 {q:"Nomme une ville du Québec qui a une équipe dans la LHJMQ",h:1,a:`1 Québec;1 Chicoutimi/Saguenay;1 Rimouski;1 Gatineau;3 Rouyn-Noranda;3 Val-d'Or;3 Sherbrooke;3 Drummondville;3 Victoriaville;3 Shawinigan;3 Baie-Comeau;4 Laval;4 Saint-Jérôme;4 Trois-Rivières;4 Sorel;4 Verdun;4 Montréal;4 Granby;4 Saint-Jean-sur-Richelieu;4 Longueuil;4 Saint-Hyacinthe;4 Beauport;4 Hull;5 Bathurst;5 Lewiston;5 Cornwall;5 Plattsburgh;5 Charlottetown;5 Halifax;5 Moncton;5 Sydney/Cape Breton;5 Saint John;5 St. John's;6 Blainville-Boisbriand/Blainville/Boisbriand`},
 {q:"Nomme une chanteuse québécoise",p:1,a:`1 Céline Dion;1 Ginette Reno;1 Marie-Mai;1 Isabelle Boulay;3 Diane Dufresne;3 Lynda Lemay;3 Laurence Jalbert;3 Marjo;3 Mitsou;3 Martine St-Clair;3 Luce Dufault;3 Annie Villeneuve;3 Ima;3 Cœur de pirate/Coeur de pirate;3 Ariane Moffatt;3 Charlotte Cardin;3 Les Sœurs Boulay;3 Klô Pelgag;3 Safia Nolin;3 France D'Amour;3 Marie-Chantal Toupin;3 Renée Martel;3 Roxane Bruneau;3 Alicia Moffet;3 Marie Denise Pelletier;3 Ingrid St-Pierre;3 Brigitte Boisjoli;3 Sarahmée;3 Fabienne Thibeault;3 Diane Tell;3 Nanette Workman;3 Kim Richardson;3 Mélanie Pépin? ;4 Pauline Julien;4 Monique Leyrac;4 Ginette Ravel;4 Andrée Watters;4 Patsy Gallant;4 Bïa;4 Jessica Vall;4 Martha Wainwright;4 Allison Russell;5 Michèle Richard;5 Shirley Théroux;5 Muriel Millard;6 La Bolduc/Mary Travers`},
 {q:"Nomme un chanteur québécois",p:1,a:`1 Garou;1 Éric Lapointe;1 Kevin Parent;1 Daniel Bélanger;3 Jean Leloup;3 Robert Charlebois;3 Gilles Vigneault;3 Félix Leclerc;3 Claude Dubois;3 Michel Rivard;3 Paul Piché;3 Richard Desjardins;3 Pierre Lapointe;3 Patrice Michaud;3 Vincent Vallières;3 Bruno Pelletier;3 Marc Dupré;3 Gregory Charles;3 Jean-Pierre Ferland;3 Corneille;3 Ludovick Bourgeois;3 Mario Pelchat;3 Dan Bigras;3 Gerry Boulet;3 Michel Pagliaro;3 Plume Latraverse;3 Fred Pellerin;3 Hubert Lenoir;3 Dumas;3 Philippe Brach;3 Les Louanges;3 Roch Voisine?;3 Daniel Boucher;3 Sylvain Cossette;3 Marc Hervieux;3 Rémi Chassé?;4 Claude Léveillée;4 Michel Louvain;4 Bobby Bazini;4 Tire le coyote;4 Louis-Jean Cormier;4 Jérôme Couture;4 Kevin Bazinet;4 Steve Veilleux;4 Paul Daraîche;4 Willie Lamothe;4 Bobby Hachey?;4 Ced Auger/Cédric Auger/Elmaniak;5 Pierre Lalonde;5 Tex Lecor;5 Raymond Lévesque;6 Oscar Thiffault`},
-{q:"Nomme un groupe de musique québécois",a:`1 Les Cowboys Fringants/Cowboys Fringants;1 Les Colocs/Colocs;1 Beau Dommage;1 Harmonium;1 Simple Plan;3 Offenbach;3 Mes Aïeux;3 Kaïn;3 Les Trois Accords/Trois Accords;3 Arcade Fire;3 Karkwa;3 Malajube;3 Les Respectables;3 Okoumé;3 Noir Silence;3 Groovy Aardvark;3 Les B.B./BB;3 Corbeau;3 Octobre;3 Les Vulgaires Machins;3 Grimskunk;3 Bran Van 3000;3 Half Moon Run;3 Alaclair Ensemble;3 Loud Lary Ajust;3 Dead Obies;3 Rednext Level;3 Bleu Jeans Bleu;3 2Frères/Deux Frères;3 La Bottine Souriante;3 Les Charbonniers de l'enfer;3 Galaxie;3 Swing;3 Les Classels;3 Les Baronets;3 Voivod;3 Paul et Paul? ;3 Les Denis Drolet;3 Les Hôtesses d'Hilaire? ;4 César et les Romains;4 Les Hou-Lops;4 Kataklysm;4 Cryptopsy;4 Gros Mené;4 Les Breastfeeders;4 We Are Wolves;4 Plants and Animals;4 The Dears;4 Chromeo;4 Men Without Hats;4 Corey Hart? ;4 Belgazou;4 Les Goules;4 Vilain Pingouin;4 Me Mom and Morgentaler;4 Possession Simple? ;5 Les Sinners;5 Les Bel Canto;5 Aut'Chose;6 Les Jérolas`},
+{q:"Nomme un groupe de musique québécois",a:`1 Les Cowboys Fringants/Cowboys Fringants;1 Les Colocs/Colocs;1 Beau Dommage;1 Harmonium;1 Simple Plan;3 Offenbach;3 Mes Aïeux;3 Kaïn;3 Les Trois Accords/Trois Accords;3 Arcade Fire;3 Karkwa;3 Malajube;3 Les Respectables;3 Okoumé;3 Noir Silence;3 Groovy Aardvark;3 Les B.B./BB;3 Corbeau;3 Octobre;3 Les Vulgaires Machins;3 Grimskunk;3 Bran Van 3000;3 Half Moon Run;3 Alaclair Ensemble;3 Loud Lary Ajust;3 Dead Obies;3 Rednext Level;3 Bleu Jeans Bleu;3 2Frères/Deux Frères;3 La Bottine Souriante;3 Les Charbonniers de l'enfer;3 Galaxie;3 Swing;3 Les Classels;3 Les Baronets;3 Voivod;3 Paul et Paul? ; 3 Les Hôtesses d'Hilaire? ;4 César et les Romains;4 Les Hou-Lops;4 Kataklysm;4 Cryptopsy;4 Gros Mené;4 Les Breastfeeders;4 We Are Wolves;4 Plants and Animals;4 The Dears;4 Chromeo;4 Men Without Hats;4 Corey Hart? ;4 Belgazou;4 Les Goules;4 Vilain Pingouin;4 Me Mom and Morgentaler;4 Possession Simple? ;5 Les Sinners;5 Les Bel Canto;5 Aut'Chose;6 Les Jérolas`},
 {q:"Nomme une chanson de Céline Dion",a:`1 My Heart Will Go On;1 Pour que tu m'aimes encore;1 The Power of Love;1 Because You Loved Me;3 It's All Coming Back to Me Now;3 D'amour ou d'amitié;3 Ce n'était qu'un rêve;3 Tellement j'ai d'amour pour toi;3 Une colombe;3 Incognito;3 S'il suffisait d'aimer;3 Sous le vent;3 I'm Alive;3 That's the Way It Is;3 Think Twice;3 All by Myself;3 Love Can Move Mountains;3 Where Does My Heart Beat Now;3 Beauty and the Beast/La Belle et la Bête;3 I Drove All Night;3 A New Day Has Come;3 Je sais pas;3 On ne change pas;3 L'amour existe encore;3 Seul;3 Hymne à l'amour;3 Taking Chances;3 I Surrender;3 Immortality;3 Falling into You;3 To Love You More;3 Tell Him;3 The Prayer;3 Encore un soir;3 Parler à mon père;3 Zora sourit;3 Un garçon pas comme les autres/Ziggy;3 Je danse dans ma tête;3 Le ballet;3 On traverse un miroir;3 Tout l'or des hommes;3 Et je t'aime encore;3 Les chemins de ma maison;3 Ne partez pas sans moi;3 D'abord c'est quoi l'amour;3 Ashes;3 Love Again;3 I'm Your Angel;3 River Deep Mountain High;3 Have You Ever Been in Love;3 Loved Me Back to Life;3 Imperfections;3 The Show Must Go On;3 Treat Her Like a Lady;3 Only One Road;3 Misled;3 Call the Man;3 Water from the Moon;3 Nothing Broken but My Heart;3 Dreamin' of You;4 Love Doesn't Ask Why;4 Regarde-moi;4 Mon ami m'a quittée;4 Courage;4 Lying Down;4 Destin;4 Terre;4 Je crois toi?;4 Les derniers seront les premiers;4 J'irai où tu iras;4 Vole;4 Mon rêve de toujours;4 Billy;4 Les oiseaux du bonheur;4 Comme un cœur froid/Comme un coeur froid;4 Avant de nous dire adieu;4 Lolita;4 Fais ce que tu voudras;4 Partout je te vois;4 Le vol d'un ange;4 Je lui dirai;4 Water and a Flame;4 Lovin' Proof;4 Goodbye's (The Saddest Word)/Goodbyes;4 If Walls Could Talk;4 Next Plane Out;5 Mélanie;6 La voix du bon Dieu;6 D'amour ou d'amitié (version 1982)?;6 Ce n'était qu'un rêve (1981)?`},
 {q:"Nomme une chanson de Beau Dommage ou d'Harmonium",a:`1 La Complainte du phoque en Alaska;1 Pour un instant;1 Le Blues d'la métropole/Le Blues de la métropole;3 Le Picbois;3 Montréal;3 Ginette;3 Tous les palmiers;3 23 décembre;3 Un incident à Bois-des-Filion;3 À toutes les fois;3 Harmonium;3 Un musicien parmi tant d'autres;3 Dixie;3 Comme un fou;3 Depuis l'automne;3 Histoires sans paroles;3 Le passager de l'heure de pointe;3 Rive-Sud;3 Seize ans en soixante-seize/16 ans en 76;3 Tellement on s'aimait;3 Le vent du fleuve;3 Si doucement;3 100 000 raisons;3 Attends-moi;3 Comme un sage;3 Pour une blanche cérémonie;3 Le Rapide Blanc;4 Le premier ciel;4 L'Exil;4 Un refrain grandiose;4 Vert;4 Sixième saison;4 Lumières de vie;4 Le corridor;4 Chinatown;4 Heureusement qu'il y a la nuit;4 Rue Ste-Catherine/Rue Sainte-Catherine;4 Assis dans' cuisine/Assis dans la cuisine;4 Berceuse pour moi toute seule;4 C'est samedi soir;4 Ça fait longtemps;4 Cinéma;4 Contre lui;4 Du milieu du pont Jacques-Cartier;4 Échappé belle;4 Gisèle en automne;4 Grande cheminée;4 Harmonie du soir à Châteauguay;4 Hockey;4 J'ai oublié le jour;4 L'histoire de Jean;4 La mort de l'ours;4 Le cœur endormi;4 Le cœur sur la corde raide;4 Le retour du flâneur;4 Le vent d'la ville;4 Le voyageur;4 Lettre d'amour;4 Marie-Chantale;4 Motel mon repos;4 Quand Rose va chez son fils;4 Rouler la nuit;4 Sur la véranda;4 Tout simplement jaloux;4 Tout va bien;4 Un ange gardien;4 Un autre jour arrive en ville;4 Blues d'hiver;4 Chanson noire;4 De la chambre au salon;4 En pleine face;4 La légende du Mont-Rouge;4 Les premières lumières;4 Vieilles courroies;6 Le Géant Beaupré`},
 {q:"Nomme une chanson de Félix Leclerc ou de Gilles Vigneault",a:`1 Gens du pays;1 Mon pays;1 Moi mes souliers;1 Le P'tit Bonheur/Le Petit Bonheur;3 Bozo;3 Le Tour de l'île;3 L'Alouette en colère;3 Le Train du Nord;3 Notre sentier;3 Attends-moi ti-gars;3 Jack Monoloy;3 La Danse à Saint-Dilon;3 Tit-Paul la Pitche;3 Les Gens de mon pays;3 J'ai pour toi un lac;3 La Manikoutai;3 Il me reste un pays;3 Si les bateaux;3 Tam ti delam;3 Jos Monferrand;3 Les 100 000 façons de tuer un homme/Cent mille façons de tuer un homme;3 L'Hymne au printemps;3 La Gigue;3 Le Roi heureux;3 La Complainte du pêcheur;3 Fer et titane;3 Quand vous mourrez de nos amours;3 Le Grand Cerf-volant;3 Les Voyageurs;3 Le Nord du Nord;3 La Tite Toune;3 Ah que l'hiver;3 Avec les vieux mots;3 La Drave;3 Le Québécois;4 Le Doux Chagrin;4 Pendant que;4 Les Perdrix;4 Mac Pherson;4 Le Hors-la-loi;4 Litanies du petit homme;4 Le Bal;4 Contumace;4 Présence;4 L'Encan;4 Chanson des colons;4 Mes longs voyages;4 Sur le bouleau;4 Prière bohémienne;4 Comme Abraham;4 Petit Pierre;4 Valse à Joseph;4 La Vie l'amour la mort;4 L'Ancêtre;4 Grand-papa Pan-Pan;4 Elle n'est plus;4 Les Soirs d'hiver;4 Jos Hébert;4 Je vous entends chanter;4 J'ai planté un chêne;6 Les Corbeaux;6 Le Train du Nord (version 1950)?`},
 {q:"Nomme une chanson des Colocs",a:`1 Julie;1 Tassez-vous de d'là/Tassez-vous de là;1 Belzébuth;3 Juste une p'tite nuite/Juste une petite nuite;3 La rue principale;3 Passe-moé la puck;3 Dehors novembre;3 Bonyeu;3 Pis si tu pars;3 Tellement longtemps;3 Dédé;3 Maudit qu'le monde est beau/Maudit que le monde est beau;3 La traversée;3 Pis si o moin;3 Prends tes bagages;4 Séropositif boogie;4 Paysage;4 Le répondeur;4 Mauvais caractère;4 On va crever en attendant l'été;4 Heho/Héhô;4 La p'tite bébitte/La petite bébitte;4 Il me parle de bonheur;6 Atrocetomique`},
 {q:"Nomme une série télé québécoise",a:`1 District 31;1 Unité 9;1 La Petite Vie;1 Les Bougon;1 Lance et compte;3 Les Pays d'en haut;3 Fugueuse;3 Lâcher prise;3 Mensonges;3 O';3 Yamaska;3 30 vies;3 Les Beaux Malaises;3 Série noire;3 Les Simone;3 L'Échappée;3 Indéfendable;3 STAT;3 Alertes;3 Cerebrum;3 La Faille;3 Plan B;3 Escouade 99;3 La Galère;3 Annie et ses hommes;3 Virginie;3 Providence;3 Minuit, le soir/Minuit le soir;3 Les Hauts et les Bas de Sophie Paquin;3 C.A.;3 Tout sur moi;3 Les Parent;3 Trop;3 Six degrés;3 Avant le crash;3 Le Bonheur;3 Les Honorables;3 Mémoires vives;3 Les Belles Histoires des pays d'en haut;3 Les Filles de Caleb;3 Omertà;3 Les Invincibles;3 Rumeurs;3 Le Négociateur;3 Ruptures;3 Les Boys;3 Les Hommes de rose? ;3 Lol :-);3 Watatatow;3 Radio Enfer;3 Chambres en ville;3 Le Temps d'une paix;3 Des dames de cœur;3 Rue des Pignons;3 Symphorien;3 Moi et l'autre;3 Le Clan Beaulieu;3 Fortier;3 Diva;3 Scoop;3 Urgence;3 Les Machos;3 Jamais deux sans toi;3 Un gars, une fille;3 Caméra café;3 Dans une galaxie près de chez vous;3 Le Cœur a ses raisons;3 Les Invisibles;3 Grande Ourse;3 Les Rescapés;3 Toute la vérité;3 Mirador;3 19-2;3 Les Lavigueur, la vraie histoire/Les Lavigueur;3 Les Pêcheurs;3 Tout le monde en parle? ;4 Le Sorcier? ;4 Les Grands Esprits? ;4 Entre chien et loup;4 Le Retour;4 Marilyn;4 Graffiti;4 La Montagne du Défi;4 Les Héritiers Duval;4 Monsieur le ministre;4 Terre humaine;4 Le Paradis terrestre? ;4 Les Forges de Saint-Maurice;4 Les Enquêtes Jarnigoine;5 Les Brillant;5 Cormoran;5 Le Parc des Braves;6 La Famille Plouffe/Les Plouffe`},
 {q:"Nomme un animateur ou une animatrice de télé québécoise",p:1,a:`1 Guy A. Lepage/Guy A Lepage;1 Julie Snyder;1 Véronique Cloutier;1 Patrice L'Écuyer;3 Marc Labrèche;3 Jean-Luc Mongrain;3 Claude Charron;3 Pierre Bruneau;3 Sophie Thibault;3 Charles Lafortune;3 Marina Orsini;3 Herby Moreau;3 Gregory Charles;3 Éric Salvail;3 Martin Matte;3 Jay Du Temple;3 Louis-José Houde;3 Stéphan Bureau;3 Michel Jasmin;3 Jean-Pierre Coallier;3 Réal Giguère;3 Pierre Lalonde;3 Chantal Lacroix;3 Gino Chouinard;3 Marie-Claude Barrette;3 Isabelle Racicot;3 Anne-Marie Losique;3 Normand Brathwaite;3 Jean-Philippe Wauthier;3 Pénélope McQuade;3 Ricardo Larrivée/Ricardo;3 Josée Boudreault;3 Mitsou Gélinas/Mitsou;3 Sonia Benezra;3 Paul Arcand;3 Jean-Charles Lajoie;3 Ron Fournier;3 Pierre Houde;3 Patrick Lagacé;3 Jean-René Dufort/Infoman;3 Christian Bégin;3 Benoît Gagnon;3 Pierre-Yves Lord;3 Patrick Masbourian;3 Jean-François Baril;3 Marie-Soleil Michon;3 Vincent Graton? ;4 Richard Garneau;4 Claude Mailhot;4 Jacques Doucet;4 Jean Lapierre;4 Gilles Proulx;4 Jacques Boulanger;4 Michel Drucker? ;4 Suzanne Lévesque;4 Lise Payette;4 Jeannette Bertrand;4 Pierre Nadeau;4 Bernard Derome;4 Simon Durivage;4 Jacques Languirand;4 Pierre Marcotte;5 Roger Baulu;5 Fernand Gignac;6 Guy Mongrain`},
-{q:"Nomme un jeu télévisé québécois",a:`1 La Poule aux œufs d'or/La Poule aux oeufs d'or;1 Le Banquier;1 Tous pour un;1 La Roue chanceuse;3 Génies en herbe;3 Le Tricheur;3 Les Détecteurs de mensonges;3 Fais-moi un dessin;3 Piment fort;3 Les Enfants de la télé;3 Le Cercle;3 Atomes crochus;3 L'Union fait la force;3 Ça va brasser;3 Tout le monde tout nu?;3 Le Prochain Pas?;3 Qui perd gagne;3 Le Match des étoiles;3 La Fureur;3 Silence, on joue;3 Pyramide;3 Les Squelettes dans le placard?;3 Le Grand Duel;3 Le Gros Bon Sens?;3 Smash;3 La Guerre des clans;3 Le Mot de la fin?;4 Le Travailleur?;4 Que le meilleur gagne?;4 Tous contre un?;4 Les Mordus?;4 Le Paradis des chiffres?;4 Fort Boyard;4 Pour l'amour du country?;4 Les Chefs!/Les Chefs;4 Occupation double;4 Star Académie;6 Mixmania;5 Michel Jasmin?`},
+{q:"Nomme un jeu télévisé québécois",a:`1 La Poule aux œufs d'or/La Poule aux oeufs d'or;1 Le Banquier;1 Tous pour un;1 La Roue chanceuse;3 Génies en herbe;3 Le Tricheur;3 Les Détecteurs de mensonges;3 Fais-moi un dessin;3 Piment fort;3 Les Enfants de la télé;3 Le Cercle;3 Atomes crochus;3 L'Union fait la force;3 Ça va brasser;3 Tout le monde tout nu?;3 Le Prochain Pas?;3 Qui perd gagne;3 Le Match des étoiles;3 La Fureur;3 Silence, on joue;3 Pyramide;3 Les Squelettes dans le placard?;3 Le Grand Duel;3 Le Gros Bon Sens?;3 Smash;3 La Guerre des clans;3 Le Mot de la fin?;4 Le Travailleur?;4 Que le meilleur gagne?;4 Tous contre un?;4 Les Mordus?;4 Le Paradis des chiffres?; 4 Pour l'amour du country?;4 Les Chefs!/Les Chefs;4 Occupation double;4 Star Académie;6 Mixmania;5 Michel Jasmin?`},
 {q:"Nomme une ville du Québec de plus de 50 000 habitants",a:`1 Montréal;1 Québec;1 Laval;1 Gatineau;1 Longueuil;3 Sherbrooke;3 Lévis;3 Saguenay;3 Trois-Rivières;3 Terrebonne;3 Saint-Jean-sur-Richelieu;3 Brossard;3 Repentigny;3 Drummondville;3 Saint-Jérôme;3 Granby;4 Blainville;4 Mirabel;4 Saint-Hyacinthe;4 Mascouche;4 Châteauguay;6 Shawinigan`},
 {q:"Nomme une ville ou un village du Saguenay–Lac-Saint-Jean",h:2,a:`1 Chicoutimi;1 Jonquière;1 Alma;1 Roberval;3 La Baie;3 Saguenay;3 Dolbeau-Mistassini/Dolbeau/Mistassini;3 Saint-Félicien;3 Normandin;3 Desbiens;3 Métabetchouan–Lac-à-la-Croix/Métabetchouan;3 Hébertville;3 Saint-Prime;3 Chambord;3 Mashteuiatsh;3 Péribonka;3 Saint-Gédéon;3 L'Anse-Saint-Jean;3 Sainte-Rose-du-Nord;3 Saint-Fulgence;3 Laterrière;3 Saint-Honoré;3 Shipshaw;3 Kénogami;3 Arvida;4 L'Ascension-de-Notre-Seigneur/L'Ascension;4 Petit-Saguenay;4 Girardville;4 Albanel;4 Saint-Bruno;4 Larouche;4 Sainte-Monique;4 Labrecque;4 Lamarche;4 Saint-Ambroise;4 Bégin;4 Ferland-et-Boilleau;4 Saint-David-de-Falardeau/Falardeau;4 Saint-Nazaire;4 Sainte-Hedwidge;4 Lac-Bouchette;4 Saint-André-du-Lac-Saint-Jean;4 Sainte-Jeanne-d'Arc;4 Saint-Stanislas;4 Notre-Dame-de-Lorette;4 Saint-Augustin;4 Saint-Charles-de-Bourget;5 Saint-Ludger-de-Milot;5 Rivière-Éternité;5 Lac-Kénogami;6 Saint-Thomas-Didyme`},
 {q:"Nomme une ville ou un village de l'Abitibi-Témiscamingue",h:2,a:`1 Rouyn-Noranda/Rouyn/Noranda;1 Val-d'Or;1 Amos;1 La Sarre;3 Ville-Marie;3 Malartic;3 Senneterre;3 Témiscaming;3 Macamic;3 Cadillac;3 Barraute;3 Notre-Dame-du-Nord;4 Rivière-Héva;4 Duparquet;4 Palmarolle;4 Authier;4 Launay;4 Taschereau;4 Preissac;4 Évain;4 Kipawa;4 Lorrainville;4 Béarn;4 Fugèreville;4 Latulipe;4 Belleterre;4 Laverlochère;4 Pikogan;4 Lac-Simon;4 Dupuy;4 La Motte;4 Landrienne;4 Sullivan;4 Louvicourt;4 Rapide-Danseur;4 Clerval;4 Normétal;5 Arntfield;5 Mont-Brun;6 Destor`},
@@ -107,7 +107,7 @@ window.DQ_PROMPTS=[
 {q:"Nomme un personnage de « La Petite Vie »",h:1,a:`1 Pôpa/Réal Paré/Réal;1 Môman/Jacqueline Paré/Jacqueline;1 Rod;3 Thérèse;3 Lison;3 Caro;3 Rénald;4 Pogo?;4 Moman Paré?;4 Pogo;4 Linda;4 Bobonne/Agathe;4 Momo;4 Stimé;4 Jean-Lou;4 Bobby;4 Mélodie;4 Rodrigue;4 Rénald Paré/Pinson;5 Aimé Paré/Ti-Mé;5 Réjean Pinard;5 Paul Gauthier;5 Animé;5 Linda Gaudette;5 Thérèse Paré;6 Réjean;6 Creton?`},
 {q:"Nomme un personnage de Passe-Partout",h:1,a:`1 Passe-Partout;1 Pruneau;1 Cannelle;3 Passe-Montagne;3 Passe-Carreau;3 Fardoche;3 Grand-Mère;4 André;4 Julie;4 Passe-Midi;4 Passe-Tourelle;4 Tancrède;4 Lucille;4 Ti-Toine;4 Tourmaline;4 Bubu;4 Lourloupette;4 Chari-Vari;4 Tourbillon;4 Oran;4 Outan;4 Alakazou;4 Madame Coucou;4 Rigodon;4 Ti-Brin;4 Zig Zag;4 Bijou;5 Doualé;5 Tamarin;5 Jade;5 Mirio;5 Minella;5 Coralie;5 Loriot;5 Virgule;5 Kiwi;5 Perlin;6 Perline;6 Grand-Papa Bi?`},
 {q:"Nomme un membre des Cowboys Fringants",h:1,p:1,a:`1 Karl Tremblay;3 Jean-François Pauzé;3 Marie-Annick Lépine;4 Jérôme Dupras;6 Dominique Lebeau/Domlebo`},
-{q:"Nomme un joueur québécois de la LNH (actuel ou ancien)",p:1,a:`1 Mario Lemieux;1 Patrick Roy;1 Guy Lafleur;1 Maurice Richard;1 Ray Bourque/Raymond Bourque;3 Mike Bossy;3 Marcel Dionne;3 Gilbert Perreault;3 Denis Savard;3 Luc Robitaille;3 Vincent Lecavalier;3 Martin St-Louis/Martin St. Louis;3 Patrice Bergeron;3 Kris Letang/Kristopher Letang;3 Jonathan Huberdeau;3 Pierre-Luc Dubois;3 Anthony Mantha;3 Alexis Lafrenière;3 Jonathan Marchessault;3 Yanni Gourde;3 Phillip Danault;3 Jean-Gabriel Pageau;3 Samuel Girard;3 Marc-Édouard Vlasic;3 Simon Gagné;3 Daniel Brière;3 Alex Burrows/Alexandre Burrows;3 Maxime Talbot;3 Pascal Dupuis;3 Mike Ribeiro;3 Pierre Turgeon;3 Michel Goulet;3 Mario Tremblay;3 Guy Carbonneau;3 Stéphane Richer;3 Claude Lemieux;3 Joé Juneau;3 Vincent Damphousse;3 Alexandre Daigle;3 Pierre-Marc Bouchard;3 Martin Brodeur;3 Marc-André Fleury;3 Roberto Luongo;3 Jean-Sébastien Giguère;3 José Théodore;3 Félix Potvin;3 Éric Desjardins;3 Patrice Brisebois;3 David Perron;3 Antoine Vermette;3 Jonathan Drouin;3 Samuel Montembeault;3 Jean Béliveau;3 Henri Richard;3 Bernard Geoffrion/Boom Boom Geoffrion;3 Jacques Plante;3 Yvan Cournoyer;3 Serge Savard;3 Jacques Lemaire;3 Guy Lapointe;3 Marc Tardif;3 Réjean Houle;3 Rick Martel? ;3 Raymond Bourque? ;3 Denis Potvin? ;3 Mathieu Joseph;3 Nicolas Roy;3 Frédérick Gaudreau;3 Mathieu Perreault;3 Zachary Bolduc;3 Joshua Roy;3 Charles Hudon;3 Louis Leblanc;3 Steve Bégin;3 Francis Bouillon;3 Ian Laperrière;3 Martin Lapointe;3 Mathieu Dandenault;3 Stéphane Quintal;3 Benoît Brunet;3 Gilbert Dionne;3 Sylvain Turgeon;3 Michel Bergeron? ;3 Alain Côté;3 Normand Rochefort? ;3 Mario Marois;3 Luc Dufour? ;3 Pierre Larouche;3 Réjean Lemelin;3 Daniel Bouchard;3 Gilles Meloche;3 Rogatien Vachon;3 J.C. Tremblay/Jean-Claude Tremblay;3 Jean Ratelle;3 Rod Gilbert;3 Gilles Villemure;3 Bernard Parent;3 Simon Nolet;3 André Dupont;3 Guy Chouinard;3 Michel Bergeron? ;4 Danick Martel;4 Raphaël Lavoie? ;4 Jakob Pelletier;4 Olivier Rodrigue? ;4 Jérémy Davies? ;4 Thomas Chabot? ;4 Mathieu Olivier;4 Samuel Blais;4 Antoine Roussel;4 Jean-Sébastien Dea? ;4 Dominic Moore? ;4 Philippe Myers? ;4 Raphaël Diaz? ;4 Alexandre Carrier;4 Xavier Ouellet;4 Jérôme Iginla? ;4 Jean-Philippe Côté? ;4 Max Pacioretty? ;4 Alexandre Texier? ;4 Vincent Desharnais;4 Justin Barron? ;4 Logan Mailloux? ;4 Gabriel Vilardi? ;4 Jonathan Bernier;4 Louis Domingue;4 Zachary Fucale;4 Antoine Bibeau;4 Pascal Leclaire;4 Mathieu Garon;4 Jocelyn Thibault;4 Stéphane Fiset;4 Patrick Lalime;4 Marc Denis;4 Martin Biron;5 Gilles Gratton;5 Newsy Lalonde;6 Joe Malone`},
+{q:"Nomme un joueur québécois de la LNH (actuel ou ancien)",p:1,a:`1 Mario Lemieux;1 Patrick Roy;1 Guy Lafleur;1 Maurice Richard;1 Ray Bourque/Raymond Bourque;3 Mike Bossy;3 Marcel Dionne;3 Gilbert Perreault;3 Denis Savard;3 Luc Robitaille;3 Vincent Lecavalier;3 Martin St-Louis/Martin St. Louis;3 Patrice Bergeron;3 Kris Letang/Kristopher Letang;3 Jonathan Huberdeau;3 Pierre-Luc Dubois;3 Anthony Mantha;3 Alexis Lafrenière;3 Jonathan Marchessault;3 Yanni Gourde;3 Phillip Danault;3 Jean-Gabriel Pageau;3 Samuel Girard;3 Marc-Édouard Vlasic;3 Simon Gagné;3 Daniel Brière;3 Alex Burrows/Alexandre Burrows;3 Maxime Talbot;3 Pascal Dupuis;3 Mike Ribeiro;3 Pierre Turgeon;3 Michel Goulet;3 Mario Tremblay;3 Guy Carbonneau;3 Stéphane Richer;3 Claude Lemieux;3 Joé Juneau;3 Vincent Damphousse;3 Alexandre Daigle;3 Pierre-Marc Bouchard;3 Martin Brodeur;3 Marc-André Fleury;3 Roberto Luongo;3 Jean-Sébastien Giguère;3 José Théodore;3 Félix Potvin;3 Éric Desjardins;3 Patrice Brisebois;3 David Perron;3 Antoine Vermette;3 Jonathan Drouin;3 Samuel Montembeault;3 Jean Béliveau;3 Henri Richard;3 Bernard Geoffrion/Boom Boom Geoffrion;3 Jacques Plante;3 Yvan Cournoyer;3 Serge Savard;3 Jacques Lemaire;3 Guy Lapointe;3 Marc Tardif;3 Réjean Houle;3 Rick Martel? ;3 Raymond Bourque? ;3 Denis Potvin? ;3 Mathieu Joseph;3 Nicolas Roy;3 Frédérick Gaudreau;3 Mathieu Perreault;3 Zachary Bolduc;3 Joshua Roy;3 Charles Hudon;3 Louis Leblanc;3 Steve Bégin;3 Francis Bouillon;3 Ian Laperrière;3 Martin Lapointe;3 Mathieu Dandenault;3 Stéphane Quintal;3 Benoît Brunet;3 Gilbert Dionne;3 Sylvain Turgeon;3 Michel Bergeron? ;3 Alain Côté;3 Normand Rochefort? ;3 Mario Marois;3 Luc Dufour? ;3 Pierre Larouche;3 Réjean Lemelin;3 Daniel Bouchard;3 Gilles Meloche;3 Rogatien Vachon;3 J.C. Tremblay/Jean-Claude Tremblay;3 Jean Ratelle;3 Rod Gilbert;3 Gilles Villemure;3 Bernard Parent;3 Simon Nolet;3 André Dupont;3 Guy Chouinard;3 Michel Bergeron? ;4 Danick Martel;4 Raphaël Lavoie? ;4 Jakob Pelletier;4 Olivier Rodrigue? ;4 Jérémy Davies? ;4 Thomas Chabot? ;4 Mathieu Olivier;4 Samuel Blais;4 Antoine Roussel;4 Jean-Sébastien Dea? ;4 Dominic Moore? ;4 Philippe Myers? ;4 Raphaël Diaz? ;4 Alexandre Carrier;4 Xavier Ouellet;4 Jérôme Iginla? ;4 Jean-Philippe Côté? ;4 Max Pacioretty? ;4 Alexandre Texier? ;4 Vincent Desharnais;4 Justin Barron? ;4 Logan Mailloux? ;4 Gabriel Vilardi? ;4 Jonathan Bernier;4 Louis Domingue;4 Zachary Fucale;4 Antoine Bibeau;4 Pascal Leclaire;4 Mathieu Garon;4 Jocelyn Thibault;4 Stéphane Fiset;4 Patrick Lalime;4 Marc Denis;4 Martin Biron; 5 Newsy Lalonde;6 Joe Malone`},
 {q:"Nomme un trophée de la LNH",sw:'trophee coupe',a:`1 Coupe Stanley/Stanley;1 Hart;1 Vézina;1 Maurice-Richard/Rocket-Richard;3 Norris;3 Calder;3 Conn-Smythe;3 Art-Ross;3 Lady Byng;3 Selke/Frank-J.-Selke;3 Jack-Adams;3 Ted-Lindsay/Lester-B.-Pearson;3 King-Clancy;3 Masterton/Bill-Masterton;3 Jennings/William-M.-Jennings;3 Mark-Messier;3 Trophée des présidents/Presidents;4 Prince-de-Galles/Prince of Wales;4 Clarence-Campbell;4 Jim-Gregory;4 Willie-O'Ree;4 E.J.-McGuire? ;6 Lester-Patrick`},
 {q:"Nomme un parc de Montréal",sw:'parc square',a:`1 Mont-Royal/Parc du Mont-Royal;1 La Fontaine/Lafontaine;1 Jarry;1 Jean-Drapeau;3 Maisonneuve;3 Angrignon;3 Laurier/Sir-Wilfrid-Laurier;3 Frédéric-Back;3 Jeanne-Mance;3 Outremont;3 Des Rapides;3 Bois-de-Liesse;3 Cap-Saint-Jacques;3 Île-de-la-Visitation;3 Pointe-aux-Prairies;3 Bois-de-l'Île-Bizard;3 Kent;3 Ahuntsic;3 Molson;3 Père-Marquette;3 Saint-Louis/Carré Saint-Louis;3 Dorchester/Square Dorchester;3 Phillips;3 Victoria;3 Baldwin;3 Saint-Viateur;3 Promenade-Bellerive;3 Marcelin-Wilson;3 Thomas-Chapais;3 Morgan;3 Félix-Leclerc;3 Beaubien;3 Médéric-Martin;3 Summit;3 Westmount?;3 Marie-Victorin?;3 Parc-Extension?;3 Des Hirondelles;3 Benny;3 NDG?;3 Confédération;3 Trenholme;3 Girouard;3 Kent?;3 Jean-Brillant;3 Lalancette;3 Pélican;3 Parc de la Merci;3 Raimbault;3 Bois-de-Saraguay;3 Ruisseau-De Montigny;3 Anse-à-l'Orme;3 Champ des possibles;3 Gabriel-Lalemant;3 Lafond;4 Square Cabot/Cabot;4 Square Viger/Viger;4 Square Chaboillez?;6 Parc des Faubourgs/Faubourgs;4 Parc du Pélican?;4 Parc Marquette?;4 Parc Sainte-Marie?;4 Parc Wilfrid-Bastien?;4 Parc Sainte-Bernadette?;4 Parc Hayward?;5 Square Saint-Patrick?;6 Square Philips?`},
 {q:"Nomme un centre commercial du Québec",sw:'centre commercial les la le de du des d l',a:`1 Carrefour Laval;1 Fairview/Fairview Pointe-Claire;1 Place Laurier/Laurier Québec;1 Quartier DIX30/DIX30/Dix30;1 Promenades Saint-Bruno;3 Galeries d'Anjou;3 Centre Rockland/Rockland;3 Place Versailles;3 Carrefour Angrignon;3 Mail Champlain;3 Place Rosemère;3 Galeries de la Capitale;3 Place Ste-Foy/Place Sainte-Foy;3 Centre Eaton;3 Complexe Desjardins;3 Place Montréal Trust/Montréal Trust;3 Cours Mont-Royal;3 Promenades Cathédrale;3 Place Vertu;3 Marché Central;3 Carrefour de l'Estrie;3 Carrefour du Nord;3 Galeries Terrebonne;3 Galeries Rive Nord;3 Promenades Gatineau;3 Place du Royaume;3 Carrefour Frontenac;3 Promenades Drummondville;3 Galeries de Granby;3 Centre Les Rivières/Les Rivières;3 Carrefour Richelieu;3 Place Longueuil;3 Galeries Chagnon;3 Place Fleur de Lys;3 Carrefour Rimouski;3 Place Alexis-Nihon/Alexis-Nihon;3 Centropolis;3 Royalmount;3 Mail Cavendish/Cavendish;3 Galeries Saint-Hyacinthe?;3 Halles de la Gare?;3 Place Ville-Marie;3 Centre Duvernay;3 Galeries de Hull?;3 Place de la Cité?;3 Les Galeries Joliette/Galeries Joliette;3 Carrefour Saint-Georges;3 Place Bourassa?;3 Galeries Laval?;3 Méga Centre?;3 Les Promenades de la Cathédrale?;3 Mail Montenach?;3 Place Portobello;3 Promenades Beauport;3 Les Galeries Saint-Jérôme?;3 Faubourg Boisbriand;3 Centre Laval;3 Galeries des Sources;3 Les Galeries de la Canardière?;3 Galeries Charlesbourg;4 Place Bonaventure;4 Le 1000 de la Gauchetière?;4 Complexe Les Ailes;6 Plaza Côte-des-Neiges;4 Place Lévis?;4 Galeries Rive-Sud?;4 Mail Carnaval?;4 Les Promenades du Saguenay?;4 Place Fleury?;4 Plaza Pointe-Claire?;5 Place Desormeaux?;5 Les Terrasses Bonsecours?;6 Place Pierre-Boucher?`},
@@ -130,7 +130,7 @@ window.DQ_PROMPTS=[
 {q:"Nomme une émission de radio ou une station de radio de Montréal",h:1,a:`1 CKOI;1 Rythme/Rythme FM;2 98,5/98.5;2 Énergie/NRJ;2 Rouge FM/Rouge;3 Ici Première/Radio-Canada;3 CHOM;3 Virgin/Virgin Radio;3 CJAD;3 BPM Sports;3 QUB/QUB radio;4 Ici Musique/Espace musique;4 CIBL;4 CISM;4 Radio Classique;4 TSN 690/TSN;4 Midi Info;5 CKUT;5 CBC Radio One;5 Radio Centre-Ville;5 CKAC;6 Radio Shalom;6 CFMB;6 Radio Ville-Marie`},
 {q:"Nomme une ville ou un village de l'Estrie",h:1,sw:'ville de',a:`1 Sherbrooke;1 Magog;2 Granby;2 North Hatley;2 Coaticook;3 Lac-Mégantic/Megantic;3 Bromont;3 Sutton;3 Knowlton/Lac-Brome;3 Orford;3 Lennoxville;3 Asbestos/Val-des-Sources;3 Windsor;3 Richmond;4 Ayer's Cliff;4 Stanstead;4 Eastman;4 East Angus;4 Compton;4 Cookshire;4 Rock Forest;4 Waterville;4 Ascot;5 Stukely-Sud/Stukely;5 Danville;5 Weedon;5 Frelighsburg;5 Saint-Benoît-du-Lac;5 Notre-Dame-des-Bois;6 Chartierville;6 Woburn;6 Piopolis;6 Saint-Malo;6 Ham-Nord`},
 {q:"Nomme une ville ou un village de la Beauce",h:2,sw:'ville de',a:`1 Saint-Georges;1 Sainte-Marie;2 Beauceville;2 Saint-Joseph-de-Beauce/Saint-Joseph;3 Vallée-Jonction;3 Saint-Côme-Linière;3 Saint-Prosper;3 Saint-Martin;3 Saint-Gédéon-de-Beauce;3 Saint-Éphrem;3 Saint-Elzéar;3 Tring-Jonction;4 Scott;4 Saint-Victor;4 Saint-Isidore;4 Saint-Bernard;4 Frampton;4 Saint-Benoît-Labre;4 Saint-Théophile;4 Saint-Frédéric;5 Saint-Zacharie;5 Saint-Odilon;5 Sainte-Clotilde;5 Saint-Honoré-de-Shenley;5 Saint-Évariste;5 Notre-Dame-des-Pins;6 Saint-Jules;6 Saint-Séverin;6 Lac-Poulin;6 Saint-Simon-les-Mines;6 Sainte-Aurélie`},
-{q:"Nomme un humoriste ou un groupe d'humour québécois des années 80-90",p:1,a:`1 Rock et Belles Oreilles/RBO;1 Yvon Deschamps;2 Les Bleu Poudre/Bleu Poudre;2 Daniel Lemire;2 André-Philippe Gagnon;2 Michel Barrette;3 Ding et Dong;3 Claude Meunier;3 Serge Thériault;3 Jean-Marc Parent;3 Lise Dion;3 Michel Courtemanche;3 Pierre Verville;3 Les Grandes Gueules/Grandes Gueules;4 Patrick Huard;4 Martin Matte;4 Stéphane Rousseau;4 Les Denis Drolet/Denis Drolet;4 Clémence DesRochers;4 Jean Lapointe;4 Les Cyniques/Cyniques;5 Jici Lauzon;5 Ghislain Taschereau;5 Guy A. Lepage/Guy A Lepage;5 André Ducharme;5 Bruno Landry;5 Marc Labrèche;5 Pierre Légaré;6 Gilles Latulippe;6 Olivier Guimond;6 Paul Houde;6 Normand Brathwaite`},
+{q:"Nomme un humoriste ou un groupe d'humour québécois des années 80-90",p:1,a:`4 Les Denis Drolet/Denis Drolet;1 Rock et Belles Oreilles/RBO;1 Yvon Deschamps;2 Les Bleu Poudre/Bleu Poudre;2 Daniel Lemire;2 André-Philippe Gagnon;2 Michel Barrette;3 Ding et Dong;3 Claude Meunier;3 Serge Thériault;3 Jean-Marc Parent;3 Lise Dion;3 Michel Courtemanche;3 Pierre Verville;3 Les Grandes Gueules/Grandes Gueules;4 Patrick Huard;4 Martin Matte;4 Stéphane Rousseau; 4 Clémence DesRochers;4 Jean Lapointe;4 Les Cyniques/Cyniques;5 Jici Lauzon;5 Ghislain Taschereau;5 Guy A. Lepage/Guy A Lepage;5 André Ducharme;5 Bruno Landry;5 Marc Labrèche;5 Pierre Légaré;6 Gilles Latulippe;6 Olivier Guimond;6 Paul Houde;6 Normand Brathwaite`},
 {q:"Nomme une ligne ou un type de transport en commun à Montréal",a:`1 Métro;1 Autobus/Bus;2 REM;2 Exo/Train de banlieue;2 BIXI/Bixi;3 STM;3 Navette 747/747;3 Ligne verte;3 Ligne orange;3 Ligne jaune;3 Ligne bleue;4 Communauto;4 Taxi;4 Transport adapté;4 Ligne Deux-Montagnes;4 Ligne Mascouche;4 Ligne Saint-Jérôme;4 Ligne Vaudreuil-Hudson;4 Ligne Candiac;4 Navette fluviale;5 Taxi collectif;5 Navette Or;5 Ligne Mont-Saint-Hilaire;5 Réseau de nuit/Bus de nuit;5 SRB Pie-IX/Pie-IX;6 Tramway;6 Funiculaire;6 Calèche`},
 {q:"Nomme une émission de télé québécoise des années 2000",a:`1 Les Bougon/Bougon;1 Occupation Double/OD;2 Star Académie/Star Academie;2 Les Boys;2 Tout le monde en parle/TLMEP;2 Un gars une fille/Un gars, une fille;3 Minuit le soir;3 Annie et ses hommes;3 Les Invincibles/Invincibles;3 Les Hauts et les bas de Sophie Paquin/Sophie Paquin;3 Rumeurs;3 Caméra Café;3 Loft Story;3 Virginie;4 C.A./CA;4 Les Lavigueur/Lavigueur;4 Fortier;4 Watatatow;4 Le Négociateur;4 Grande Ourse;4 Les Poupées russes;4 Km/h;5 Les Étoiles filantes;5 La Job;5 Dans une galaxie près de chez vous;5 Ramdam;5 Le cœur a ses raisons/Coeur a ses raisons;6 Le Petit Monde de Laura Cadieux;6 Pure laine;6 René Lévesque;6 3X Rien/3 X Rien`},
 {q:"Nomme une émission de télé québécoise des années 2010",a:`1 District 31;1 Unité 9;2 Les Pays d'en haut/Pays d'en haut;2 19-2;2 Lâcher prise;2 Mensonges;3 Série noire;3 Les Beaux Malaises/Beaux Malaises;3 Like-moi;3 Trop/Trop.;3 Fugueuse;3 30 vies;3 Les Simone;3 La Voix;4 Ruptures;4 L'Échappée;4 Les Parent/Parent;4 Les Invisibles;4 Feux;4 L'Heure bleue;4 Faits divers;4 Boomerang;5 Écrire pour la télé;5 Tout sur moi;5 Les Bobos;5 Patrice Lemieux 24/7;5 Vrak la vie;5 Med;5 Plan B;6 Toute la vérité;6 Le Chalet;6 Les Argonautes`},
@@ -219,3 +219,391 @@ window.DQ_PROMPTS=[
 
 /* Calendrier figé : ordre des questions jour par jour. NE JAMAIS retirer ni réordonner : on ajoute seulement des questions à la fin du fichier (elles passent après). */
 window.DQ_SCHEDULE=["Nomme un casino du Québec","Nomme un gardien de but québécois de la LNH","Nomme une chaîne d'épiceries au Québec","Nomme une expression québécoise","Nomme une chanteuse québécoise","Nomme un joueur dont le numéro est retiré par le Canadien","Nomme un alcool fait au Québec (pas une bière)","Nomme un club de golf au Québec","Nomme une chanson de Félix Leclerc ou de Gilles Vigneault","Nomme un instrument qu'on entend dans un party de cuisine québécois","Nomme une université québécoise (ou une de ses écoles)","Nomme une ville du Québec de plus de 50 000 habitants","Nomme un jeu de récré ou de cour d'école","Nomme une station de radio québécoise","Nomme un parc de Montréal","Nomme un rappeur ou un groupe de rap québécois","Nomme quelque chose qu'on voit sur les routes du Québec","Nomme un vainqueur d'une Coupe Stanley avec le Canadien de Montréal","Nomme un arbre qui pousse au Québec","Nomme un parc national au Québec","Nomme un musée de Montréal","Nomme une ligne ou un type de transport en commun à Montréal","Nomme une bannière de dépanneur au Québec","Nomme une bibitte (insecte ou petite bête) qu'on croise au Québec","Nomme un sport ou une activité d'hiver qu'on fait au Québec","Nomme un parti politique québécois (actuel ou disparu)","Nomme une chaîne de pharmacies au Québec","Nomme un animal de compagnie que des Québécois ont à la maison","Nomme une personnalité connue du Québec (peu importe le domaine)","Nomme une station de la ligne verte du métro","Nomme un pays où on parle français","Nomme une « saison » au Québec (les vraies et les blagues)","Nomme un joueur du Canadien des années 2020","Nomme un fromage québécois","Nomme une entreprise de télécoms ou de câble au Québec","Nomme une île du Québec","Nomme une ville américaine où les Québécois magasinent ou vont en road trip","Nomme quelque chose qu'on achète au dépanneur","Nomme une des 17 régions administratives du Québec","Nomme une chanson de Daniel Bélanger","Nomme quelque chose qu'on mange à la cabane à sucre","Nomme une ville de l'île de Montréal qui n'est PAS Montréal","Nomme un mets typiquement québécois","Nomme une activité d'été au Québec","Nomme une province ou un territoire du Canada (autre que le Québec)","Nomme un plat ou une gâterie du temps des Fêtes au Québec","Nomme un jour férié ou une fête au Québec","Nomme un jeu de société que les Québécois jouent","Nomme une montagne ou un mont au Québec","Nomme une marque de voitures populaire au Québec","Nomme un film québécois culte","Nomme une sorte de poutine","Nomme une ville de la Rive-Sud de Montréal","Nomme un roman ou un livre québécois classique","Nomme un produit de Loto-Québec","Nomme une quincaillerie ou un centre de rénovation au Québec","Nomme un centre commercial du Québec","Nomme un acteur ou une actrice du Québec","Nomme une émission de télé québécoise des années 2010","Nomme quelque chose qu'on associe à la Fête nationale (24 juin)","Nomme une chanson de Céline Dion","Nomme une tradition ou un truc qu'on associe à Noël au Québec","Nomme une capitale provinciale du Canada","Nomme un fruit ou un petit fruit cueilli au Québec","Nomme une matière à l'école au Québec","Nomme quelque chose qu'on commande dans un casse-croûte","Nomme un véhicule ou un équipement qu'on voit l'hiver au Québec","Nomme un lieu ou monument du Vieux-Québec","Nomme une station-service ou une bannière d'essence au Québec","Nomme un truc qu'on trouve au chalet","Nomme quelque chose qu'on met dans ou sur une poutine","Nomme un capitaine du Canadien","Nomme une station de la ligne orange du métro","Nomme un sacre québécois","Nomme un quartier de Montréal","Nomme une chaîne de télé québécoise (actuelle ou disparue)","Nomme un animal qu'on voit à la ferme au Québec","Nomme un symbole officiel du Québec","Nomme une marque d'aliment ou de boisson du Québec","Nomme une chanson des Colocs","Nomme une bière de grande brasserie vendue au Québec","Nomme quelque chose qu'on trouve dans une cour arrière au Québec","Nomme un gardien de but du Canadien de Montréal (n'importe quelle époque)","Nomme un pont de la région de Montréal ou de Québec","Nomme un vêtement ou un accessoire qu'on porte l'hiver au Québec","Nomme une marque de jouets de notre enfance au Québec (une marque d'ici compte)","Nomme une chanson de Jean Leloup","Nomme un oiseau qu'on voit au Québec","Nomme une émission jeunesse québécoise","Nomme une chaîne de restos née au Québec","Nomme une station du métro de Montréal","Nomme une ville de la Rive-Nord de Montréal (pas Laval)","Nomme un premier ministre du Canada né au Québec","Nomme un mot québécois pour parler d'argent","Nomme un pays où les Québécois vont en vacances l'hiver","Nomme un endroit où aller en vacances au Québec","Nomme une ligne du métro de Montréal","Nomme quelque chose qu'on voit dans le ciel du Québec","Nomme un trophée de la LNH","Nomme une chaîne de magasins fondée au Québec","Nomme une compagnie fondée au Québec","Nomme une façon de se réchauffer l'hiver","Nomme une boulangerie ou une marque de pain du Québec","Nomme un événement ou un festival qui a lieu à Montréal","Nomme une boisson chaude qu'on boit l'hiver au Québec","Nomme un type de maison ou de logement au Québec","Nomme un jeu de cartes qu'on joue au Québec","Nomme un numéro d'autoroute du Québec","Nomme une marque de chips vendue au Québec","Nomme une langue qu'on entend à Montréal","Nomme une ville canadienne (hors Québec)","Nomme un manège de La Ronde","Nomme un événement marquant de l'histoire du Québec","Nomme une chanson de Beau Dommage ou d'Harmonium","Nomme un mammifère sauvage du Québec","Nomme une chanson des Cowboys Fringants","Nomme un animal du zoo de Granby","Nomme une sorte de chips selon sa saveur","Nomme un premier ministre du Québec (jusqu'en 2025)","Nomme une rivière du Québec","Nomme une série télé québécoise","Nomme un mot québécois pour parler de la neige ou de l'hiver","Nomme une station de ski au Québec","Nomme une chaîne de restauration rapide qu'on trouve au Québec","Nomme une liqueur (boisson gazeuse) qu'on boit au Québec","Nomme un pays d'Amérique latine ou des Caraïbes où les Québécois vont en vacances","Nomme une chanson de Ced Auger","Nomme une rue célèbre de Montréal","Nomme une église, basilique ou cathédrale de Montréal","Nomme un festival québécois","Nomme un légume qu'on cultive au Québec","Nomme un lac du Québec","Nomme un restaurant de poulet au Québec","Nomme une banque ou une institution financière au Québec (actuelle ou disparue)","Nomme un groupe de musique québécois","Nomme un chanteur québécois","Nomme un cinéaste ou une cinéaste du Québec","Nomme un produit de l'érable","Nomme une friandise ou un bonbon qu'on achète au dépanneur au Québec","Nomme une race de chien qu'on croise dans les parcs de Montréal","Nomme une invention ou une création québécoise","Nomme un animateur ou une animatrice de télé québécoise","Nomme un maire ou une mairesse de Montréal","Nomme un journal ou un magazine québécois","Nomme un amphithéâtre ou un stade du Québec","Nomme un jeu télévisé québécois","Nomme un aéroport du Québec (par sa ville ou son nom)","Nomme une émission de télé québécoise des années 2000","Nomme une bière ou une microbrasserie québécoise","Nomme un petit gâteau Vachon","Nomme une attraction ou un lieu touristique de Montréal","Nomme un anglicisme qu'on dit tout le temps au Québec","Nomme un pays d'où viennent beaucoup de nouveaux arrivants au Québec","Nomme un écrivain ou une écrivaine du Québec","Nomme quelque chose qu'on mange au déjeuner au Québec","Nomme une race de chat qu'on adopte au Québec","Nomme un personnage historique du Québec","Nomme un dessert typiquement québécois","Nomme un humoriste québécois","Nomme un terminus d'une ligne du métro de Montréal","Nomme une pièce de char comme on dit au Québec","Nomme une chaîne de cafés ou une brûlerie au Québec","Nomme un joueur québécois de la LNH (actuel ou ancien)","Nomme une chanson des Trois Accords","Nomme un arrondissement de Montréal","Nomme une chanson d'Éric Lapointe","Nomme un chef cuisinier ou une personnalité culinaire du Québec","Nomme un entraîneur-chef du Canadien","Nomme un poisson qu'on pêche au Québec","Nomme quelque chose qu'on associe au 1er juillet (jour du déménagement)","Nomme un magasin ou une chaîne québécoise disparue","Nomme un attrait de la région de Québec","Nomme un État américain où les Québécois vont en vacances ou en voyage","Nomme une équipe de la LNH","Nomme un fruit qu'on cueille ou qu'on achète au kiosque au Québec","Nomme un humoriste ou un groupe d'humour québécois des années 80-90","Nomme un membre des Cowboys Fringants","Nomme un hôpital de Montréal","Nomme un quartier de la ville de Québec","Nomme une émission de cuisine ou de bouffe à la télé québécoise","Nomme une émission de radio ou une station de radio de Montréal","Nomme une ville ou un village des Cantons-de-l'Est","Nomme un joueur qui a porté le chandail des Nordiques","Nomme une ville ou un village de la Montérégie","Nomme une ville ou un village de l'Estrie","Nomme un chef du Parti québécois (même par intérim)","Nomme un État américain qui touche le Québec","Nomme une chute d'eau au Québec","Nomme un personnage de « La Petite Vie »","Nomme une équipe de la LHJMQ (actuelle ou passée)","Nomme un lieu au Québec au nom d'origine autochtone","Nomme un cégep ou un collège du Québec","Nomme une ville ou un village autour de Québec (hors ville de Québec)","Nomme une région touristique du Québec","Nomme une ville ou un village de l'Outaouais","Nomme une ville ou un village de la Gaspésie","Nomme une ville ou un village des Laurentides","Nomme une ville ou un village de la Mauricie","Nomme une bataille ou un affrontement qui a eu lieu au Québec","Nomme une marque de vêtements ou mode née au Québec","Nomme un spa ou centre de bains nordiques au Québec","Nomme une ville du Québec qui a une équipe dans la LHJMQ","Nomme un personnage de Passe-Partout","Nomme une nation autochtone du Québec","Nomme une ville ou un village de Lanaudière","Nomme une ville ou un village de Chaudière-Appalaches","Nomme une ville ou un village de l'Abitibi-Témiscamingue","Nomme une ville ou un village du Centre-du-Québec","Nomme une ville ou un village de la Côte-Nord","Nomme une ville ou un village du Saguenay–Lac-Saint-Jean","Nomme une ville ou un village de la Beauce","Nomme une ville ou un village du Bas-Saint-Laurent"];
+
+/* Questions d'estimation et de dates (le plus proche gagne). Ordre figé : ajouter seulement à la fin. */
+window.DQ_EST=[
+{
+"q": "Combien de stations compte le métro de Montréal?",
+"t": "n",
+"v": 68,
+"u": "stations",
+"f": "Quatre lignes et environ 69 km de tunnels, inaugurés le 14 octobre 1966.",
+"s": "Wikipédia, Métro de Montréal"
+},
+{
+"q": "En quelle année le métro de Montréal a-t-il ouvert?",
+"t": "y",
+"v": 1966,
+"u": "",
+"f": "Le 14 octobre 1966.",
+"s": "Wikipédia"
+},
+{
+"q": "Quelle est la hauteur de la tour du Stade olympique, en mètres?",
+"t": "n",
+"v": 165,
+"u": "m",
+"f": "Une tour inclinée de 165 m. On l'appelle le Big O… ou le Big Owe.",
+"s": "Wikipédia, Stade olympique de Montréal"
+},
+{
+"q": "En quelle année le pont de Québec s'est-il effondré la première fois?",
+"t": "y",
+"v": 1907,
+"u": "",
+"f": "Pendant sa construction. 75 ouvriers sont morts.",
+"s": "Wikipédia"
+},
+{
+"q": "Quelle est l'altitude du mont Royal, en mètres?",
+"t": "n",
+"v": 233,
+"u": "m",
+"f": "La croix au sommet mesure 31,4 m et a été érigée en 1924.",
+"s": "Wikipédia, Mont Royal"
+},
+{
+"q": "En quelle année la croix du mont Royal a-t-elle été érigée?",
+"t": "y",
+"v": 1924,
+"u": "",
+"f": "Par la Société Saint-Jean-Baptiste. Elle mesure 31,4 m.",
+"s": "Wikipédia"
+},
+{
+"q": "Quelle est la hauteur de la chute Montmorency, en mètres?",
+"t": "n",
+"v": 83,
+"u": "m",
+"f": "Elle est 30 m plus haute que les chutes du Niagara.",
+"s": "Wikipédia, Chute Montmorency"
+},
+{
+"q": "En quelle année le Canadien a-t-il gagné sa dernière Coupe Stanley?",
+"t": "y",
+"v": 1993,
+"u": "",
+"f": "Contre les Kings de Los Angeles, en 1993.",
+"s": "Wikipédia"
+},
+{
+"q": "Quelle est la longueur du rocher Percé, en mètres?",
+"t": "n",
+"v": 433,
+"u": "m",
+"f": "Il mesure aussi 88 m de haut et plus de 400 millions d'années. On peut le rejoindre à pied à marée basse.",
+"s": "Wikipédia, Rocher Percé"
+},
+{
+"q": "En quelle année le Canadien de Montréal a-t-il été fondé?",
+"t": "y",
+"v": 1909,
+"u": "",
+"f": "Le 4 décembre 1909.",
+"s": "Wikipédia"
+},
+{
+"q": "Quelle est la hauteur du rocher Percé, en mètres?",
+"t": "n",
+"v": 88,
+"u": "m",
+"f": "Une des deux arches s'est effondrée en 1845.",
+"s": "Wikipédia, Rocher Percé"
+},
+{
+"q": "En quelle année la crise du verglas a-t-elle frappé le Québec?",
+"t": "y",
+"v": 1998,
+"u": "",
+"f": "Du 4 au 10 janvier 1998. Environ 1 000 pylônes d'acier se sont effondrés.",
+"s": "Wikipédia"
+},
+{
+"q": "Combien de millions de visiteurs l'Expo 67 a-t-elle attirés?",
+"t": "n",
+"v": 55,
+"u": "millions",
+"f": "54 991 806 entrées en 185 jours, avec un record de 569 500 visiteurs le troisième jour.",
+"s": "Wikipédia, Expo 67"
+},
+{
+"q": "En quelle année ont eu lieu les Jeux olympiques de Montréal?",
+"t": "y",
+"v": 1976,
+"u": "",
+"f": "Le Stade olympique a été inauguré le 17 juillet 1976.",
+"s": "Wikipédia"
+},
+{
+"q": "Quelle est la superficie du Québec, en milliers de km²?",
+"t": "n",
+"v": 1542,
+"u": "milliers de km²",
+"f": "1 542 057 km², soit près de trois fois la France.",
+"s": "Wikipédia, Québec"
+},
+{
+"q": "En quelle année la Voie maritime du Saint-Laurent a-t-elle ouvert?",
+"t": "y",
+"v": 1959,
+"u": "",
+"f": "Inaugurée le 26 juin 1959 par la reine Élisabeth II et le président Eisenhower.",
+"s": "Wikipédia"
+},
+{
+"q": "Combien de millions de personnes vivaient au Québec au recensement de 2021?",
+"t": "n",
+"v": 8.5,
+"u": "millions",
+"f": "8 501 840 personnes.",
+"s": "Wikipédia, Québec (recensement 2021)"
+},
+{
+"q": "En quelle année le métro est-il arrivé à Laval?",
+"t": "y",
+"v": 2007,
+"u": "",
+"f": "Le 28 avril 2007, avec la ligne orange.",
+"s": "Wikipédia"
+},
+{
+"q": "Quelle est la longueur du Saint-Laurent, en km?",
+"t": "n",
+"v": 3058,
+"u": "km",
+"f": "3 058 km des sources jusqu'à l'embouchure. C'est le deuxième plus gros débit d'Amérique du Nord.",
+"s": "Wikipédia, Fleuve Saint-Laurent"
+},
+{
+"q": "En quelle année le Château Frontenac a-t-il ouvert ses portes?",
+"t": "y",
+"v": 1893,
+"u": "",
+"f": "Le 18 décembre 1893, dessiné par l'architecte américain Bruce Price.",
+"s": "Wikipédia"
+},
+{
+"q": "Quelle est la longueur du métro de Montréal, en km?",
+"t": "n",
+"v": 69.2,
+"u": "km",
+"f": "Quatre lignes : verte, orange, jaune et bleue.",
+"s": "Wikipédia, Métro de Montréal"
+},
+{
+"q": "En quelle année le Cirque du Soleil a-t-il été fondé?",
+"t": "y",
+"v": 1984,
+"u": "",
+"f": "À Baie-Saint-Paul, par Guy Laliberté et Gilles Ste-Croix, d'anciens artistes de rue.",
+"s": "Wikipédia"
+},
+{
+"q": "À quelle profondeur est le quai de la station Charlevoix, en mètres?",
+"t": "n",
+"v": 29.6,
+"u": "m",
+"f": "C'est la station la plus profonde du métro de Montréal.",
+"s": "Wikipédia, Métro de Montréal"
+},
+{
+"q": "En quelle année les Expos de Montréal ont-ils joué leur premier match?",
+"t": "y",
+"v": 1969,
+"u": "",
+"f": "Le 8 avril 1969, une victoire de 11 à 10 à New York contre les Mets.",
+"s": "Wikipédia"
+},
+{
+"q": "Quelle est l'altitude du mont d'Iberville, le plus haut sommet du Québec, en mètres?",
+"t": "n",
+"v": 1652,
+"u": "m",
+"f": "Il est à la frontière du Labrador et s'appelle aussi mont Caubvick.",
+"s": "Wikipédia, Québec"
+},
+{
+"q": "En quelle année les Expos de Montréal ont-ils quitté Montréal?",
+"t": "y",
+"v": 2004,
+"u": "",
+"f": "Ils sont devenus les Nationals de Washington.",
+"s": "Wikipédia"
+},
+{
+"q": "Combien de travailleurs sont morts dans l'effondrement du pont de Québec en 1907?",
+"t": "n",
+"v": 75,
+"u": "morts",
+"f": "Une deuxième chute en 1916 a fait 13 morts de plus, pour un total de 88.",
+"s": "Wikipédia, Pont de Québec"
+},
+{
+"q": "En quelle année le drapeau fleurdelisé a-t-il été adopté?",
+"t": "y",
+"v": 1948,
+"u": "",
+"f": "Le 21 janvier 1948. Ce jour-là, c'est le drapeau du Carillon qui a flotté au Parlement; le fleurdelisé est arrivé le 2 février.",
+"s": "Wikipédia"
+},
+{
+"q": "Combien de Coupes Stanley le Canadien de Montréal a-t-il gagnées?",
+"t": "n",
+"v": 24,
+"u": "coupes",
+"f": "Un record dans la LNH. Il en a gagné cinq de suite de 1956 à 1960.",
+"s": "Wikipédia, Canadiens de Montréal"
+},
+{
+"q": "En quelle année les Nordiques de Québec ont-ils déménagé au Colorado?",
+"t": "y",
+"v": 1995,
+"u": "",
+"f": "En mai 1995, devenant l'Avalanche du Colorado.",
+"s": "Wikipédia"
+},
+{
+"q": "Quelle est la hauteur du Château Frontenac, en mètres?",
+"t": "n",
+"v": 80,
+"u": "m",
+"f": "18 étages, 610 chambres. Il est ouvert depuis 1893.",
+"s": "Wikipédia, Château Frontenac"
+},
+{
+"q": "En quelle année les Nordiques sont-ils entrés dans la LNH?",
+"t": "y",
+"v": 1979,
+"u": "",
+"f": "Après la fusion entre l'AMH et la LNH.",
+"s": "Wikipédia"
+},
+{
+"q": "Quelle est la longueur du pont de Québec, en mètres?",
+"t": "n",
+"v": 987,
+"u": "m",
+"f": "Sa travée centrale de 549 m est la plus longue au monde pour un pont cantilever.",
+"s": "Wikipédia, Pont de Québec"
+},
+{
+"q": "En quelle année la Charte de la langue française (loi 101) a-t-elle été adoptée?",
+"t": "y",
+"v": 1977,
+"u": "",
+"f": "Le 26 août 1977, sous le ministre Camille Laurin.",
+"s": "Wikipédia"
+},
+{
+"q": "Combien de personnes ont été arrêtées en vertu de la Loi sur les mesures de guerre pendant la crise d'Octobre?",
+"t": "n",
+"v": 497,
+"u": "personnes",
+"f": "La loi a été invoquée le 16 octobre 1970.",
+"s": "Wikipédia, Crise d'octobre"
+},
+{
+"q": "En quelle année a eu lieu la crise d'Octobre?",
+"t": "y",
+"v": 1970,
+"u": "",
+"f": "James Cross a été enlevé le 5 octobre, Pierre Laporte le 10.",
+"s": "Wikipédia"
+},
+{
+"q": "Par combien de votes le NON l'a-t-il emporté au référendum de 1995?",
+"t": "n",
+"v": 54288,
+"u": "votes",
+"f": "50,58 % contre 49,42 %, avec une participation de 93,52 %.",
+"s": "Wikipédia, Référendum de 1995 au Québec"
+},
+{
+"q": "En quelle année le pont Jacques-Cartier a-t-il ouvert?",
+"t": "y",
+"v": 1930,
+"u": "",
+"f": "Il s'appelait d'abord pont du Havre, de 1930 à 1934.",
+"s": "Wikipédia"
+},
+{
+"q": "Combien de spectateurs y avait-il au tout premier match des Expos à domicile, au parc Jarry en 1969?",
+"t": "n",
+"v": 29184,
+"u": "spectateurs",
+"f": "Victoire de 8 à 7 contre les Cardinals de Saint-Louis.",
+"s": "Wikipédia, Expos de Montréal"
+},
+{
+"q": "En quelle année le premier tronçon du REM a-t-il ouvert?",
+"t": "y",
+"v": 2023,
+"u": "",
+"f": "Le 31 juillet 2023.",
+"s": "Wikipédia"
+},
+{
+"q": "Combien de spectateurs y avait-il au dernier match des Expos au Stade olympique, en 2004?",
+"t": "n",
+"v": 31395,
+"u": "spectateurs",
+"f": "Une défaite de 9 à 1 contre les Marlins, le 29 septembre 2004.",
+"s": "Wikipédia, Expos de Montréal"
+},
+{
+"q": "En quelle année Québec a-t-elle été fondée par Samuel de Champlain?",
+"t": "y",
+"v": 1608,
+"u": "",
+"f": "Le 3 juillet 1608.",
+"s": "Wikipédia"
+},
+{
+"q": "Quel pourcentage des électeurs québécois ont voté au référendum de 1995?",
+"t": "n",
+"v": 93.5,
+"u": "%",
+"f": "Une des plus hautes participations de l'histoire du Québec : 93,52 %.",
+"s": "Wikipédia, Référendum de 1995 au Québec"
+},
+{
+"q": "En quelle année Montréal a-t-elle été fondée?",
+"t": "y",
+"v": 1642,
+"u": "",
+"f": "Par Paul de Chomedey de Maisonneuve, sous le nom de Ville-Marie.",
+"s": "Wikipédia"
+},
+{
+"q": "En quelle année le parc du Mont-Royal a-t-il été inauguré?",
+"t": "y",
+"v": 1876,
+"u": "",
+"f": "Le 24 mai 1876.",
+"s": "Wikipédia"
+},
+{
+"q": "En quelle année la ligne bleue du métro a-t-elle ouvert?",
+"t": "y",
+"v": 1986,
+"u": "",
+"f": "Elle a été prolongée jusqu'en 1988.",
+"s": "Wikipédia"
+},
+{
+"q": "En quelle année le premier match des Expos au Stade olympique a-t-il eu lieu?",
+"t": "y",
+"v": 1977,
+"u": "",
+"f": "Ils avaient joué au parc Jarry de 1969 à 1976.",
+"s": "Wikipédia"
+},
+{
+"q": "En quelle année les Nordiques de Québec ont-ils été fondés?",
+"t": "y",
+"v": 1972,
+"u": "",
+"f": "Dans l'AMH, avant de se joindre à la LNH en 1979.",
+"s": "Wikipédia"
+}
+];
