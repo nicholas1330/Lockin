@@ -194,7 +194,39 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 .holes .hl{animation:rise .5s both cubic-bezier(.2,.9,.25,1)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@media(max-width:759px){.shot.on~.meter{display:none}}
+
+/* ===== passe « montée » : HUD, panneau de question, dock ===== */
+#home{padding-bottom:36vh}
+#bPlay.go{width:min(100%,420px);min-height:66px;font-size:20px;letter-spacing:.16em;text-transform:uppercase}
+.camp{margin:2px 0 0;color:var(--dim);font-size:15px}
+#play{padding-bottom:130px}
+.hud2{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-top:4px}
+.pnl{padding:9px 12px 8px;background:rgba(5,12,36,.66);min-width:0}
+.pnl small,.mid small{display:block;font:400 10px var(--px);letter-spacing:.2em;color:var(--dim);white-space:nowrap}
+.pnl b{font:700 26px/1.1 Outfit;color:#8fe3ff;font-variant-numeric:tabular-nums}
+.pnl i{font:600 14px Outfit;color:var(--dim);margin-left:4px;font-style:normal}
+.pnl.sc{text-align:right}.pnl.sc b{color:#ffd23f}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:min(30vw,150px)}
+.mid .tiles{width:100%;margin:0}.mid small{font-size:9px;letter-spacing:.1em}.mid small b{color:var(--ink);font:400 10px var(--px)}
+.qpanel{margin-top:30px;padding:24px 20px 14px;background:rgba(4,10,32,.74)}
+.qpanel .hint{font:400 11px var(--px);letter-spacing:.14em;color:#9cc7ff;text-transform:uppercase;margin-top:2px}
+.qpanel .q{margin:0 0 14px}
+#play.answered .qpanel{display:none}
+.meter{display:none}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:620px;margin:0 auto;padding:22px 14px calc(14px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;background:linear-gradient(0deg,rgba(3,8,26,.95) 55%,rgba(3,8,26,0))}
+#play.on .dock{display:flex}
+.fwrap{position:relative;flex:1;min-width:0}
+.fwrap form{display:flex;gap:8px}
+.dock .timer{margin:7px 0 0;height:5px}
+.dock .sug{position:absolute;left:0;right:0;bottom:100%;margin-bottom:10px;min-height:0}
+.ring{position:relative;width:58px;height:58px;flex:none;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:rgba(5,12,36,.8);stroke-width:3}.ring .rb{stroke:rgba(255,255,255,.14)}
+.ring .rf{fill:none;stroke:#8fe3ff;stroke-dasharray:119.4;stroke-dashoffset:0;stroke-linecap:butt}
+.ring.low .rf{stroke:var(--red)}.ring.low b{color:#ff9a90}
+.ring b{font:700 20px Outfit;color:var(--ink);font-variant-numeric:tabular-nums}
+#bGo{min-width:96px;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+@media(min-width:760px){.qpanel{margin-top:40px}.dock{background:rgba(3,8,26,.9);bottom:14px;padding:14px;border:2px solid rgba(255,255,255,.14)}}
 ::selection{background:rgba(255,210,63,.35);color:#fff}input{caret-color:#ffd23f}#hTot,#hNo,.yd,#eScore,.pt,.stats b,#stats b{font-variant-numeric:tabular-nums}.sug button{min-height:40px}.q{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -215,28 +247,38 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
 <section id="home" class="on">
   <h1 class="big">daily<span>QC</span></h1>
   <p class="sub" id="roundName">La ronde du jour</p>
-  <p class="rules">7 questions · 25 secondes chacune · plus c'est niche, plus tu vas loin</p>
+  <p class="rules">7 questions · 25 secondes chacune · plus c'est rare, plus tu montes</p>
   <div class="row">
-    <button class="btn" id="bPlay">Let's go</button>
+    <button class="btn go" id="bPlay">▲ Embarquer ▲</button>
     <button class="btn alt" id="bPractice">Pratique</button>
   </div>
+  <p class="camp">La chasse-galerie part du camp ce soir. Prends ta pagaie!</p>
   <div class="tiers" id="tierChips"></div>
   <div class="who" id="who"></div>
 </section>
 
 <section id="play">
-  <div class="hud"><span>Question <b id="hNo">1</b>/7</span><span id="hMode"></span><span><b id="hTot">0</b> m</span></div>
-  <div class="tiles" id="tiles"></div>
-  <div class="timer" id="timer"><i id="bar"></i></div>
-  <div class="glass stage"><h2 class="q" id="q"></h2>
-  <form id="f" autocomplete="off">
-    <input id="ans" placeholder="Une seule réponse…" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="go" aria-label="Ta réponse">
-    <button class="btn" id="bGo">Go</button>
-  </form>
-  <div class="sug" id="sug" aria-live="polite"></div>
-  <div class="fb" id="fb"></div></div>
+  <div class="hud2">
+    <div class="pnl glass"><small>ALTITUDE</small><div><b id="hTot">0</b><i>m</i></div></div>
+    <div class="mid"><div class="tiles" id="tiles"></div><small>QUESTION <b id="hNo">1</b> SUR 7 <span id="hMode"></span></small></div>
+    <div class="pnl sc glass"><small>DERNIER GAIN</small><div><b id="hGain">0</b><i>m</i></div></div>
+  </div>
+  <div class="glass stage qpanel"><h2 class="q" id="q"></h2>
+    <div class="hint">▲ plus c'est rare, plus tu montes ▲</div>
+    <div class="fb" id="fb"></div></div>
   <div class="shot" id="shot"></div>
   <div class="meter glass"><div class="mcap"><span>Plus c'est niche, plus tu montes</span><span>m</span></div><div class="mrow" id="mrow"></div><div class="mlab" id="mlab"></div></div>
+  <div class="dock">
+    <div class="ring" id="ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="rb"/><circle cx="22" cy="22" r="19" class="rf" id="ringC"/></svg><b id="ringN">25</b></div>
+    <div class="fwrap">
+      <div class="sug" id="sug" aria-live="polite"></div>
+      <form id="f" autocomplete="off">
+        <input id="ans" placeholder="Une seule réponse…" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="go" aria-label="Ta réponse">
+        <button class="btn" id="bGo">Monter</button>
+      </form>
+      <div class="timer" id="timer"><i id="bar"></i></div>
+    </div>
+  </div>
 </section>
 
 <section id="end">
@@ -448,7 +490,7 @@ $('tierTable').innerHTML=T.map(t=>`<b style="color:${t.c}">${t.n}</b><span>${t.d
 function home(){
   const st=LS.get('day:'+fmt(today()),null);
   $('roundName').textContent=`La ronde du jour #${dayNo()}`;
-  $('bPlay').textContent=st&&st.done?'Voir ma ronde':st&&st.i>0?'Continuer':"Let's go";
+  $('bPlay').textContent=st&&st.done?'Voir ma ronde':st&&st.i>0?'Continuer':'▲ Embarquer ▲';
   const nm=LS.get('name','');
   $('who').innerHTML=nm?`Tu joues en tant que <b>${esc(nm)}</b> <button id="bRename">changer</button>`:'';
   if(nm)$('bRename').onclick=()=>askName(home);
@@ -508,7 +550,7 @@ function setQ(txt,est){const el=$('q');if(est){el.innerHTML=`<span class="eb"><i
 function startQ(){
   clearTimeout(advanceId);
   const pr=item(S.set[S.i]);
-  $('hNo').textContent=S.i+1;$('hMode').textContent=S.mode==='daily'?'#'+S.day:'Pratique';
+  $('hNo').textContent=S.i+1;$('hMode').textContent=S.mode==='daily'?'· #'+S.day:'· PRATIQUE';$('play').classList.remove('answered');if(S.i===0)$('hGain').textContent='0';
   $('hTot').textContent=(total()*10).toLocaleString('fr-CA');setQ(pr.q,pr.est?pr:null);drawTiles();$('sug').innerHTML='';
   $('ans').value='';$('ans').disabled=false;$('ans').placeholder=pr.est?(pr.t==='y'?'Une année (ex. 1976)…':'Un nombre…'):'Une seule réponse…';$('ans').inputMode=pr.est?(pr.t==='y'?'numeric':'decimal'):'text';$('bGo').disabled=false;
   $('fb').textContent='';$('fb').className='fb';$('shot').className='shot';$('shot').innerHTML='';
@@ -520,6 +562,7 @@ function startQ(){
 function tick(){
   const left=Math.max(0,deadline-performance.now());
   $('bar').style.transform=`scaleX(${left/25000})`;$('timer').classList.toggle('low',left<6000);
+  $('ringN').textContent=Math.ceil(left/1000);$('ringC').style.strokeDashoffset=String(119.4*(1-left/25000));$('ring').classList.toggle('low',left<6000);
   const s=Math.ceil(left/1000);if(s<=5&&s<lastTick){lastTick=s;if(s>0)sfx.tick()}
   if(left<=0)finish(null);
 }
@@ -546,7 +589,7 @@ function finish(m){
       <div class="yd">+${tier.p*10} m</div>
       ${(()=>{if(cur.est)return'';const g=cur.ans.find(a=>a.t===6);return g&&t<6?`<div class="gemline">Le Kirk a find : <b>${esc(g.name)}</b></div>`:''})()}
       <button class="btn alt tap" id="bNext">${S.done?'Voir ma ronde':'Prochaine question'}</button>`;
-    $('shot').classList.add('on');countUp($('hTot'),prevTot*10,total()*10,900,v=>v.toLocaleString('fr-CA'));countUp($('shot').querySelector('.yd'),0,tier.p*10,600,v=>'+'+v.toLocaleString('fr-CA')+' m');
+    $('shot').classList.add('on');$('play').classList.add('answered');$('hGain').textContent=(tier.p*10).toLocaleString('fr-CA');countUp($('hTot'),prevTot*10,total()*10,900,v=>v.toLocaleString('fr-CA'));countUp($('shot').querySelector('.yd'),0,tier.p*10,600,v=>'+'+v.toLocaleString('fr-CA')+' m');
     {const h=$('hTot');h.classList.add('bump');setTimeout(()=>h.classList.remove('bump'),260)}
     if(t>=3)burst(tier.c,t===6?70:t*7,t===6);const st=document.querySelector('.stage');st.classList.remove('hit','miss');void st.offsetWidth;if(t===0)st.classList.add('miss');else if(t>=4)st.classList.add('hit');
     $('bNext').onclick=next;$('bNext').focus({preventScroll:true});
@@ -635,7 +678,7 @@ $('bSound').onclick=()=>{muted=!muted;LS.set('muted',muted);setSnd();tone(660,.0
 $('mrow').innerHTML=T.slice(1).map(t=>`<i style="--c:${t.c}"></i>`).join('');
 $('mlab').innerHTML=T.slice(1).map(t=>`<span style="--c:${t.c}">${t.p*10}</span>`).join('');
 const cv=$('sky'),cx=cv.getContext('2d');
-let W=0,H=0,DPR=1,U=1,K=1,CY=0,stars=[],stars2=[],snow=[],clouds=[],hillsA=[],hillsB=[],pineRow=[];
+let W=0,H=0,DPR=1,U=1,K=1,CY=0,CYv=0,stars=[],stars2=[],snow=[],clouds=[],hillsA=[],hillsB=[],pineRow=[];
 const MAXM=7000;
 const scene={x:0,from:0,target:0,t0:0,dur:1000,tier:0,sp:[],flash:0,inten:0,lastX:0,lastT:0,
   setTo(v){this.x=this.from=this.target=v;this.t0=0;this.tier=0;this.inten=0;this.lastX=v;this.lit(0)},
@@ -652,7 +695,7 @@ function skyAt(cam,i){const a=sm(0,3500,cam),b=sm(3500,6500,cam),p=SKY[0][i],q=S
 function mkCloud(seed){const c=document.createElement('canvas');c.width=200;c.height=80;const g=c.getContext('2d'),r=rng(seed);
   for(let i=0;i<9;i++){const x=34+r()*132,y=40+(r()-.5)*16,rad=16+r()*22,gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,'rgba(215,228,255,.6)');gr.addColorStop(1,'rgba(215,228,255,0)');g.fillStyle=gr;g.fillRect(x-rad,y-rad,rad*2,rad*2)}return c}
 const CLS=[mkCloud(3),mkCloud(11),mkCloud(29)];
-function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;U=Math.min(1.5,Math.max(.8,W/430));K=H/700;CY=H*.86;
+function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;U=Math.min(1.5,Math.max(.8,W/430));K=H/700;CY=H*.66;
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cx.setTransform(DPR,0,0,DPR,0,0);
   SX0=W*.14;SX1=W*.84;
   const r=rng(7);
@@ -661,7 +704,7 @@ function resize(){DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight
   snow=Array.from({length:Math.round(W/12)},()=>({x:r()*W,y:r()*H,s:.25+r()*.6,d:r()*6.28,r:.7+r()*1.4}));
   clouds=Array.from({length:46},()=>({x:r()*W,alt:450+r()*2900,s:.7+r()*1.3,c:r()*3|0,v:.1+r()*.25,a:.16+r()*.2}));
   const hl=(base,a1,a2,a3,ph)=>Array.from({length:Math.ceil(W/8)+2},(_,i)=>{const x=i*8;return H*base+Math.sin(x*a1+ph)*H*.022+Math.sin(x*a2+ph*2)*H*.03+Math.sin(x*a3)*H*.006});
-  GY=H*.935;hillsA=hl(.775,.006,.0021,.03,1);hillsB=hl(.835,.005,.0027,.021,3);
+  GY=H*.86;hillsA=hl(.775,.006,.0021,.03,1);hillsB=hl(.835,.005,.0027,.021,3);
   pineRow=[];for(let x=-10;x<W+20;x+=(11+r()*16)*U)pineRow.push({x,h:(34+r()*46)*U,s:r(),b:r()})}
 addEventListener('resize',resize);resize();
 const hillAt=(arr,x)=>{const f=Math.max(0,Math.min(arr.length-1.001,x/8)),i=f|0;return arr[i]+(arr[i+1]-arr[i])*(f-i)};
@@ -711,6 +754,7 @@ function draw(now){
   if(scene.t0){const k=Math.min(1,(now-scene.t0)/scene.dur);scene.x=scene.from+(scene.target-scene.from)*(1-Math.pow(1-k,4));if(k>=1)scene.t0=0}
   const spd=Math.abs(scene.x-scene.lastX)*MAXM/Math.max(dt,.001);scene.lastX=scene.x;
   scene.inten=lerp(scene.inten,Math.min(1,spd/2200),.35);const I=scene.inten<.04?0:scene.inten;
+  CYv=CYv?lerp(CYv,$('home').classList.contains('on')?H*.8:H*.66,.08):H*.8;CY=CYv;
   const cam=scene.x*MAXM,hi=scene.tier===6;
   cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
   cx.save();if(I>.3)cx.translate((Math.random()-.5)*I*3,(Math.random()-.5)*I*3);
@@ -718,45 +762,45 @@ function draw(now){
   {const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,skyAt(cam,0));g.addColorStop(.45,skyAt(cam,1));g.addColorStop(.75,skyAt(cam,2));g.addColorStop(1,skyAt(cam,3));cx.fillStyle=g;cx.fillRect(-10,-10,W+20,H+20)}
   // étoiles
   {const a0=.28+.72*sm(0,3500,cam),a2=sm(2200,5200,cam);
-   for(const s of stars){const y=(s.y+cam*K*.05*(.4+s.s))%(H*.92),a=(.25+.6*Math.abs(Math.sin(t*(.4+s.s)+s.s*9)))*a0;cx.fillStyle=`rgba(230,238,255,${a.toFixed(2)})`;cx.beginPath();cx.arc(s.x,y,s.r,0,6.283);cx.fill()}
-   if(a2>.02)for(const s of stars2){const y=(s.y+cam*K*.09*(.4+s.s))%(H*.95),a=(.2+.6*Math.abs(Math.sin(t*(.5+s.s)+s.s*7)))*a2;cx.fillStyle=`rgba(235,240,255,${a.toFixed(2)})`;cx.beginPath();cx.arc(s.x,y,s.r,0,6.283);cx.fill()}}
+   for(const s of stars){const y=(s.y+cam*K*.05*(.4+s.s))%(H*.92),sx=((s.x-cam*K*.05*(.4+s.s))%W+W)%W,a=(.25+.6*Math.abs(Math.sin(t*(.4+s.s)+s.s*9)))*a0;cx.fillStyle=`rgba(230,238,255,${a.toFixed(2)})`;cx.beginPath();cx.arc(sx,y,s.r,0,6.283);cx.fill()}
+   if(a2>.02)for(const s of stars2){const y=(s.y+cam*K*.09*(.4+s.s))%(H*.95),sx=((s.x-cam*K*.09*(.4+s.s))%W+W)%W,a=(.2+.6*Math.abs(Math.sin(t*(.5+s.s)+s.s*7)))*a2;cx.fillStyle=`rgba(235,240,255,${a.toFixed(2)})`;cx.beginPath();cx.arc(sx,y,s.r,0,6.283);cx.fill()}}
   // nébuleuse, planète (haut dans l'espace)
-  {const ny=sy(5900,cam,.8);if(ny>-300&&ny<H+300)glow(W*.72,ny,260*U,'rgba(150,90,255,A)',.16*sm(4200,6000,cam));
-   const py=sy(6400,cam,.8);if(py>-120&&py<H+120){const px=W*.2,R=30*U;cx.save();cx.globalAlpha=sm(4800,6200,cam);
+  {const ny=sy(5900,cam,.8);if(ny>-300&&ny<H+300)glow(W*.72+(5900-cam)*K*.8,ny,260*U,'rgba(150,90,255,A)',.16*sm(4200,6000,cam));
+   const py=sy(6400,cam,.8);if(py>-120&&py<H+120){const px=W*.3+(6400-cam)*K*.8,R=30*U;cx.save();cx.globalAlpha=sm(4800,6200,cam);
      const g=cx.createLinearGradient(px-R,py-R,px+R,py+R);g.addColorStop(0,'#e8b98a');g.addColorStop(1,'#6b4a7a');cx.fillStyle=g;cx.beginPath();cx.arc(px,py,R,0,6.283);cx.fill();
      cx.strokeStyle='rgba(240,215,170,.8)';cx.lineWidth=3*U;cx.beginPath();cx.ellipse(px,py,R*1.8,R*.4,-.35,0,6.283);cx.stroke();cx.restore()}}
   // lune (grossit en montant)
-  {const my=sy(2216,cam,.12),R=(14+sm(0,4500,cam)*13)*U,mx=W*.88;if(my>-80&&my<H+80){glow(mx,my,R*5,'rgba(255,240,200,A)',.2);cx.fillStyle='#fff3cf';cx.beginPath();cx.arc(mx,my,R,0,6.283);cx.fill();
+  {const my=sy(2216,cam,.12),R=(14+sm(0,4500,cam)*13)*U,mx=W*.88+(2216-cam)*K*.12;if(my>-80&&my<H+80&&mx>-120&&mx<W+120){glow(mx,my,R*5,'rgba(255,240,200,A)',.2);cx.fillStyle='#fff3cf';cx.beginPath();cx.arc(mx,my,R,0,6.283);cx.fill();
    cx.fillStyle='rgba(205,185,140,.4)';for(const[a,b,r]of[[-.3,-.2,.22],[.25,.3,.3],[-.1,.45,.15]]){cx.beginPath();cx.arc(mx+a*R,my+b*R,r*R,0,6.283);cx.fill()}}}
   // aurores
   {const fade=1-sm(4800,6000,cam);if(fade>.02){cx.globalCompositeOperation='lighter';
    [[2300,0],[3000,1],[3700,0]].forEach(([alt,b],j)=>{const base=sy(alt,cam),amp=H*.03;if(base<-H*.3||base>H*1.2)return;
     const g=cx.createLinearGradient(0,base-amp*2,0,base+H*.22);g.addColorStop(0,'rgba(80,255,180,0)');g.addColorStop(.3,b?`rgba(120,140,255,${.16*fade})`:`rgba(70,240,170,${.2*fade})`);g.addColorStop(1,'rgba(150,110,255,0)');
-    cx.beginPath();cx.moveTo(0,base+H*.22);for(let x=0;x<=W;x+=10)cx.lineTo(x,base+Math.sin(x*.006+t*.3+j*2)*amp+Math.sin(x*.017-t*.2)*amp*.5);cx.lineTo(W,base+H*.22);cx.closePath();cx.fillStyle=g;cx.fill()});
+    cx.beginPath();cx.moveTo(0,base+H*.22);for(let x=0;x<=W;x+=10)cx.lineTo(x,base+Math.sin(x*.006+t*.3+j*2+cam*K*.004)*amp+Math.sin(x*.017-t*.2)*amp*.5);cx.lineTo(W,base+H*.22);cx.closePath();cx.fillStyle=g;cx.fill()});
    cx.globalCompositeOperation='source-over'}}
   // nuages
-  for(const c of clouds){const y=sy(c.alt,cam);if(y<-90||y>H+90)continue;const w=200*c.s*U*.65;let x=((c.x+t*c.v*30)%(W+w))-w*.5;cx.globalAlpha=c.a*(1-sm(3000,4200,c.alt));if(cx.globalAlpha<.01)continue;cx.drawImage(CLS[c.c],x-w/2,y-w*.2,w,w*.4)}
+  for(const c of clouds){const y=sy(c.alt,cam);if(y<-90||y>H+90)continue;const w=200*c.s*U*.65;const ww=W+w*2;let x=((((c.x+t*c.v*30+(c.alt-cam)*K*.9)%ww)+ww)%ww)-w;cx.globalAlpha=c.a*(1-sm(3000,4200,c.alt));if(cx.globalAlpha<.01)continue;cx.drawImage(CLS[c.c],x-w/2,y-w*.2,w,w*.4)}
   cx.globalAlpha=1;
   // outardes
   cx.strokeStyle='rgba(190,205,240,.85)';cx.lineWidth=1.6*U;cx.lineCap='round';
-  [[820,30,1],[1380,22,-1]].forEach(([alt,v,dir])=>{const y=sy(alt,cam);if(y<-60||y>H+60)return;const fl=Math.sin(t*6);let bx=((t*v*dir)%(W+240)+(W+240))%(W+240)-120;if(dir<0)bx=W-bx;
+  [[820,30,1],[1380,22,-1]].forEach(([alt,v,dir])=>{const y=sy(alt,cam);if(y<-60||y>H+60)return;const fl=Math.sin(t*6);let bx=(((t*v*dir+(alt-cam)*K*.9)%(W+240))+(W+240))%(W+240)-120;
     for(let i=0;i<7;i++){const j=i?Math.ceil(i/2):0,sd=i%2?1:-1;goose(bx-j*16*U*dir,y+j*9*U*(i?sd:0)+(i?9*U*j*0:0),5*U,fl*.6*(i%2?1:.8))}});
   // décor au sol (descend quand on monte)
-  {const sh=cam*K;if(sh<H*1.15){cx.save();cx.translate(0,sh);groundScene(t);cx.restore()}}
-  // échelle d'altitude
-  {cx.fillStyle='rgba(220,232,255,.25)';cx.fillRect(7,0,1.5,H);cx.font="600 11px Outfit,sans-serif";cx.textBaseline='middle';
+  {const sh=cam*K;if(sh<H*1.15){cx.save();cx.translate(-sh,sh);groundScene(t);cx.restore()}}
+  // échelle d'altitude (à droite)
+  {const RX=W-8;cx.fillStyle='rgba(220,232,255,.25)';cx.fillRect(RX-1,0,1.5,H);cx.font="600 11px Outfit,sans-serif";cx.textBaseline='middle';cx.textAlign='right';
    const m0=Math.max(0,Math.floor((cam-(H-CY)/K)/100)*100),m1=Math.ceil((cam+CY/K)/100)*100;
-   for(let m=m0;m<=m1&&m<=MAXM;m+=100){const y=sy(m,cam),big=m%500===0;cx.fillStyle=big?'rgba(225,236,255,.7)':'rgba(225,236,255,.35)';cx.fillRect(7,y-.5,big?12:6,1.2);if(big&&m%1000===0||big&&Math.abs(y-CY)>40){cx.fillStyle='rgba(225,236,255,.62)';cx.fillText(m.toLocaleString('fr-CA')+' m',23,y)}}
-   cx.fillStyle='#ffd23f';cx.beginPath();cx.moveTo(8,CY);cx.lineTo(20,CY-5);cx.lineTo(20,CY+5);cx.closePath();cx.fill()}
+   for(let m=m0;m<=m1&&m<=MAXM;m+=100){const y=sy(m,cam),big=m%500===0;cx.fillStyle=big?'rgba(225,236,255,.7)':'rgba(225,236,255,.35)';cx.fillRect(RX-(big?12:6),y-.5,big?12:6,1.2);if(big){cx.fillStyle='rgba(225,236,255,.6)';cx.fillText(m.toLocaleString('fr-CA')+' m',RX-17,y)}}
+   cx.textAlign='left';cx.fillStyle='#ffd23f';cx.beginPath();cx.moveTo(RX-1,CY);cx.lineTo(RX-13,CY-5);cx.lineTo(RX-13,CY+5);cx.closePath();cx.fill()}
   // traînée d'étincelles + lignes de vitesse
-  const bob=Math.sin(t*2)*3*U,cxp=W>=760?W*.2:W*.5,cyp=CY+bob;
-  if(I>0||Math.random()<.35){const n=I>0?Math.ceil(1+I*5):1;for(let i=0;i<n;i++)scene.sp.push({x:cxp+(Math.random()-.5)*50*U,y:cyp+20*U+Math.random()*8*U,vx:(Math.random()-.5)*.6,vy:.8+Math.random()*3*(.3+I*2),l:1,r:.8+Math.random()*1.8,c:hi&&Math.random()<.7?'255,210,63':Math.random()<.5?'255,243,196':'143,186,255'})}
+  const calm=1-Math.min(1,I*2.5),rock=Math.sin(t*1.7)*.055+Math.sin(t*2.9+1)*.022,bob=(Math.sin(t*1.9)*4.5+Math.sin(t*3.3)*1.5)*U*calm,cxp=(W>=760?W*.2:W*.5)+Math.sin(t*.9)*4*U*calm+I*26*U,cyp=CY+bob-I*26*U,ang=rock*calm-I*.6;
+  if(I>0||Math.random()<.35){const n=I>0?Math.ceil(1+I*5):1;for(let i=0;i<n;i++)scene.sp.push({x:cxp-14*U+(Math.random()-.5)*36*U,y:cyp+16*U+Math.random()*8*U,vx:-(.4+Math.random()*2.4*(.3+I*2)),vy:.4+Math.random()*2.4*(.3+I*2),l:1,r:.8+Math.random()*1.8,c:hi&&Math.random()<.7?'255,210,63':Math.random()<.5?'255,243,196':'143,186,255'})}
   cx.globalCompositeOperation='lighter';
   for(const p of scene.sp){p.x+=p.vx;p.y+=p.vy;p.l-=.02;cx.fillStyle=`rgba(${p.c},${Math.max(0,p.l*.8).toFixed(2)})`;cx.beginPath();cx.arc(p.x,p.y,p.r*U,0,6.283);cx.fill()}
-  cx.globalCompositeOperation='source-over';scene.sp=scene.sp.filter(p=>p.l>0&&p.y<H+10);
+  cx.globalCompositeOperation='source-over';scene.sp=scene.sp.filter(p=>p.l>0&&p.y<H+10&&p.x>-10);
   if(I>0){const n=Math.round(14+I*80);cx.lineCap='round';for(let i=0;i<n;i++){const x=Math.random()*W,y=Math.random()*H,len=(30+Math.random()*170)*I*U,a=(.1+Math.random()*.35)*Math.min(1,I*1.6);
-     cx.strokeStyle=hi?`rgba(255,215,90,${a})`:scene.tier>=4?`rgba(200,170,255,${a})`:`rgba(220,235,255,${a})`;cx.lineWidth=.8+Math.random()*1.6;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x,y+len);cx.stroke()}}
-  drawCanoe(cxp,cyp,t);
+     cx.strokeStyle=hi?`rgba(255,215,90,${a})`:scene.tier>=4?`rgba(200,170,255,${a})`:`rgba(220,235,255,${a})`;cx.lineWidth=.8+Math.random()*1.6;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-len*.7071,y+len*.7071);cx.stroke()}}
+  drawCanoe(cxp,cyp,t,ang);
   if(scene.flash>0){cx.fillStyle=hi?`rgba(255,210,63,${scene.flash*.2})`:`rgba(185,140,255,${scene.flash*.13})`;cx.fillRect(0,0,W,H);scene.flash-=.025}
   cx.fillStyle='#fff';if(cam<2800)for(const f of snow){f.y+=f.s;f.x+=Math.sin(t*.8+f.d)*.3-.1;if(f.y>H){f.y=-4;f.x=Math.random()*W}cx.globalAlpha=(.35+f.r*.12)*(1-sm(1800,2800,cam));cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}cx.globalAlpha=1;
   cx.restore();
@@ -764,7 +808,7 @@ function draw(now){
 }
 const spr=document.createElement('canvas');spr.width=58;spr.height=36;const sc=spr.getContext('2d');
 const PAL={o:'#2e1a0c',b:'#ecc38a',d:'#c18a4e',k:'#85532a',r:'#e8392f',R:'#a3231c',w:'#f6f8ff',s:'#f2cba4',n:'#262a5a',p:'#e0bb82'};
-function drawCanoe(x,y,t){
+function drawCanoe(x,y,t,ang){
   const g=scene.tier===6?'#ffd23f':HEX[Math.max(1,scene.tier)]||'#8fbaff';
   const S=Math.max(3,Math.round(3.3*U));
   cx.save();glow(x,y,56*U,scene.tier===6?'rgba(255,210,63,A)':'rgba(140,180,255,A)',.26);cx.restore();
@@ -788,8 +832,8 @@ function drawCanoe(x,y,t){
   // marques d'écorce
   for(let a=9;a<=46;a+=5)P(a,15,'k',2);
   P(10,16,g,36,1);                                  // liseré de la couleur du palier
-  cx.save();cx.imageSmoothingEnabled=false;
-  cx.drawImage(spr,Math.round(x-29*S),Math.round(y-14*S),58*S,36*S);cx.restore()}
+  cx.save();cx.imageSmoothingEnabled=false;cx.translate(Math.round(x),Math.round(y));cx.rotate(ang||0);
+  cx.drawImage(spr,-29*S,-14*S,58*S,36*S);cx.restore()}
 requestAnimationFrame(draw);
 function drawTiles(){$('tiles').innerHTML=Array.from({length:7},(_,i)=>{const r=S.res[i];return r?`<i style="background:${T[r.t].c};box-shadow:0 0 10px ${T[r.t].c}55"></i>`:`<i class="${i===S.i?'cur':''}"></i>`}).join('')}
 
