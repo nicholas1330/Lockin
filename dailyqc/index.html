@@ -59,7 +59,7 @@ input::placeholder{color:#7f8aa8}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .shot{margin-top:6px;text-align:center;opacity:0;transform:translateY(10px);transition:.35s}
 .shot.on{opacity:1;transform:none}
-.shot .tn{font:700 clamp(34px,9vw,52px)/1 'Pixelify Sans';text-shadow:0 3px 0 rgba(0,0,0,.45)}
+.shot .tn{font:700 clamp(26px,7.5vw,46px)/1.05 'Pixelify Sans';overflow-wrap:anywhere;text-shadow:0 3px 0 rgba(0,0,0,.45)}
 .shot .ans{font-size:18px;margin-top:6px}
 .shot .yd{font:600 18px 'Pixelify Sans';color:var(--dim);margin-top:2px}
 .shot .tap{margin-top:14px}
@@ -203,7 +203,7 @@ textarea{width:100%;min-height:120px;font:15px/1.4 ui-monospace,monospace;backgr
   <ul>
     <li>Si ta réponse n'est pas reconnue, corrige l'orthographe ou essaie autre chose avant la fin du temps.</li>
     <li>Une ronde par jour, la même pour tout le monde. Le classement de la semaine additionne tes rondes du lundi au dimanche.</li>
-    <li>« Trop smatte » : la réponse « niche » à laquelle tout le monde pense.</li>
+    <li>« Bon OK » : la réponse « niche » à laquelle tout le monde pense.</li>
   </ul>
   <div class="row"><button class="btn" id="bClose">Compris</button></div>
 </dialog>
@@ -228,12 +228,12 @@ window.DQ_FIREBASE={apiKey:"AIzaSyAWs2ZF4sVOAO_ERtYWRveM-mWx3cjbT10",projectId:"
 <script>
 {
 const T=[
- {n:'Dans le décor',p:0,c:'var(--t0)',e:'⬛',d:'Pas de réponse ou temps écoulé'},
- {n:'Classique',p:10,c:'var(--t1)',e:'⬜',d:'La réponse que tout le monde dit'},
- {n:'Trop smatte',p:15,c:'var(--t2)',e:'🟧',d:'Le « niche » auquel tout le monde pense'},
- {n:'Correct',p:30,c:'var(--t3)',e:'🟩',d:'Solide, avec la gang'},
- {n:'Pas pire pantoute',p:60,c:'var(--t4)',e:'🟦',d:'Moins commun, mais connu'},
- {n:'Creux en titi',p:85,c:'var(--t5)',e:'🟪',d:'Une vraie trouvaille'},
+ {n:'Retour chez toi',p:0,c:'var(--t0)',e:'⬛',d:'Pas de réponse ou temps écoulé'},
+ {n:'Câlisse, tu fais dur',p:10,c:'var(--t1)',e:'⬜',d:'La réponse que tout le monde dit'},
+ {n:'Bon OK',p:15,c:'var(--t2)',e:'🟧',d:'Le « niche » auquel tout le monde pense'},
+ {n:'Y’a de quoi dans ce cerveau-là',p:30,c:'var(--t3)',e:'🟩',d:'Solide, avec la gang'},
+ {n:'T’es creux de savoir ça',p:60,c:'var(--t4)',e:'🟦',d:'Moins commun, mais connu'},
+ {n:'Deep cut',p:85,c:'var(--t5)',e:'🟪',d:'Une vraie trouvaille'},
  {n:'Le Kirk a find',p:100,c:'var(--t6)',e:'❤️',d:'La perle cachée de la question'}];
 const HEX=['#7c86a3','#dfe7f2','#f2a65a','#5df2a8','#6fb8ff','#c17bff','#ff5a8a'];
 
@@ -418,7 +418,7 @@ async function end(){
   drawRange();
   $('holes').innerHTML=S.res.map((r,i)=>{const pr=PROMPTS[S.set[i]],gem=pr.ans.find(a=>a.t===6),deep=pr.ans.filter(a=>a.t===5).slice(0,2).map(a=>a.name);
     return `<div class="hl"><div class="no">${i+1}</div><div><div class="pq">${esc(pr.q)}</div><div class="pa" style="color:${T[r.t].c}">${r.ans?esc(r.ans):'—'} <span class="note">· ${T[r.t].n}</span></div>
-    <div class="gem">${gem?`Kirk a find : <b>${esc(gem.name)}</b>`:''}${deep.length?` · Creux : ${deep.map(esc).join(', ')}`:''}</div></div><div class="pt" style="color:${T[r.t].c}">${T[r.t].p}</div></div>`}).join('');
+    <div class="gem">${gem?`Kirk a find : <b>${esc(gem.name)}</b>`:''}${deep.length?` · Deep cut : ${deep.map(esc).join(', ')}`:''}</div></div><div class="pt" style="color:${T[r.t].c}">${T[r.t].p}</div></div>`}).join('');
   const h=LS.get('hist',{}),vals=Object.values(h).map(v=>v.score??v);
   let streak=0;{const d=today();while(fmt(d) in h){streak++;d.setDate(d.getDate()-1)}}
   $('stats').innerHTML=[[vals.length,'jouées'],[vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0,'moyenne'],[vals.length?Math.max(...vals):0,'record'],[streak,'série']].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
