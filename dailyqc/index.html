@@ -549,7 +549,7 @@ function finish(m){
     {const h=$('hTot');h.classList.add('bump');setTimeout(()=>h.classList.remove('bump'),260)}
     if(t>=3)burst(tier.c,t===6?70:t*7,t===6);const st=document.querySelector('.stage');st.classList.remove('hit','miss');void st.offsetWidth;if(t===0)st.classList.add('miss');else if(t>=4)st.classList.add('hit');
     $('bNext').onclick=next;$('bNext').focus({preventScroll:true});
-    advanceId=setTimeout(next,3400);
+    
   },m?1100:400);
 }
 function next(){clearTimeout(advanceId);if(S.done)end();else startQ()}
