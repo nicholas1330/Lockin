@@ -303,7 +303,7 @@ function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.
 function buildIndex(pr){
   const m=new Map(),dup=new Set();
   for(const e of pr.ans)for(const n of e.names){const k=norm(n,pr.sw);if(!k)continue;if(!m.has(k))m.set(k,e)}
-  if(pr.people){const last=new Map();for(const e of pr.ans){const w=e.name.replace(/\b(jr|sr|fils|pere|père)\.?$/i,'').trim().split(/\s+/);if(w.length>1){const k=norm(w[w.length-1]);if(k.length>=4)last.set(k,last.has(k)&&last.get(k)!==e?null:e)}}
+  if(pr.people){const last=new Map();for(const e of pr.ans){const w=e.name.replace(/\b(jr|sr|fils|pere|père)\.?$/i,'').trim().split(/\s+/);if(w.length>1){const k=norm(w[w.length-1]);if(k.length>=3){if(!last.has(k))last.set(k,e)}}}
     for(const[k,e]of last)if(e&&!m.has(k))m.set(k,e)}
   return m;
 }
