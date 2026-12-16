@@ -337,11 +337,18 @@ function norm(s,sw){
   return w.join('');
 }
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+const KWSTOP=new Set('dans,pour,avec,sans,sous,chez,entre,mont,saint,sainte,parc,lieu,vieux,grand,grande,petit,petite,nouveau,nouvelle,centre,station,ville,club,lake,lac,riviere,rue,place,golf,pont,fete,jour,cafe,bar,resto,restaurant,maison,groupe,festival,musee,eglise,ligne,terminus,pays,etat,home,city,the,and'.split(','));
 function buildIndex(pr){
   const m=new Map(),dup=new Set();
   for(const e of pr.ans)for(const n of e.names){const k=norm(n,pr.sw);if(!k)continue;if(!m.has(k))m.set(k,e)}
   if(pr.people){const last=new Map();for(const e of pr.ans){const w=e.name.replace(/\b(jr|sr|fils|pere|père)\.?$/i,'').trim().split(/\s+/);if(w.length>1){const k=norm(w[w.length-1]);if(k.length>=3){if(!last.has(k))last.set(k,e)}}}
     for(const[k,e]of last)if(e&&!m.has(k))m.set(k,e)}
+  // mots-clés : un mot significatif qui n'appartient qu'à UNE réponse composée l'identifie (« pomme » → Cueillette de pommes)
+  const kw=new Map();
+  for(const e of pr.ans)for(const n of e.names){const own=new Set();for(const w of n.split(/[\s'’\-–/(),.]+/)){const wk=norm(w,pr.sw);if(wk.length>=4&&!KWSTOP.has(wk)&&wk!==norm(n,pr.sw)){own.add(wk);const sg=wk.replace(/(s|x)$/,'');if(sg.length>=4)own.add(sg)}}
+    for(const wk of own){if(!kw.has(wk))kw.set(wk,new Set());kw.get(wk).add(e)}}
+  for(const[wk,set]of kw)if(set.size===1&&!m.has(wk))m.set(wk,[...set][0]);
+  pr._kw=kw;
   return m;
 }
 function match(pr,raw){
@@ -450,7 +457,7 @@ function suggest(pr,raw){
   const exact=idx.has(k);
   // complétion : seulement les réponses courantes (tiers 1 à 3), jamais les rares
   for(const e of pr.ans){if(e.t>3||seen.has(e))continue;
-    if(e.names.some(n=>{const nk=norm(n,pr.sw);if(nk.startsWith(k))return true;const lw=norm(n.split(/[\s-]+/).pop(),pr.sw);return k.length>=3&&lw.length>=3&&lw.startsWith(k)})){seen.add(e);ac.push(e)}}
+    if(e.names.some(n=>{const nk=norm(n,pr.sw);if(nk.startsWith(k))return true;return k.length>=3&&n.split(/[\s'’\-–]+/).some(w=>{const wk=norm(w,pr.sw);return wk.length>=3&&wk.startsWith(k.replace(/s$/,''))})})){seen.add(e);ac.push(e)}}
   ac.sort((a,b)=>a.t-b.t);
   let dym=null;
   if(!exact&&!match(pr,raw)&&k.length>=3){let bd=9,best=null,tie=false;
