@@ -194,6 +194,7 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 .holes .hl{animation:rise .5s both cubic-bezier(.2,.9,.25,1)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+::selection{background:rgba(255,210,63,.35);color:#fff}input{caret-color:#ffd23f}#hTot,#hNo,.yd,#eScore,.pt,.stats b,#stats b{font-variant-numeric:tabular-nums}.sug button{min-height:40px}.q{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -653,7 +654,7 @@ function draw(now){
   const t=now/1000;cx.clearRect(0,0,W,H);
   // ciel étoilé + lune
   for(const[x,y,s]of stars){cx.fillStyle=`rgba(225,235,255,${(.15+.55*Math.abs(Math.sin(t*(.3+s)+s*9))).toFixed(2)})`;cx.fillRect(x,y,1,1)}
-  {const mx=Math.round(W*.6),my=Math.round(H*.2),R=7;cx.fillStyle='rgba(255,243,200,.10)';for(let k=14;k>R;k-=2){cx.beginPath();cx.arc(mx,my,k,0,6.283);cx.fill()}
+  {const mx=Math.round(W*.9),my=Math.round(H*.4),R=7;cx.fillStyle='rgba(255,243,200,.10)';for(let k=14;k>R;k-=2){cx.beginPath();cx.arc(mx,my,k,0,6.283);cx.fill()}
    cx.fillStyle='#fff1c4';cx.beginPath();cx.arc(mx,my,R,0,6.283);cx.fill();cx.fillStyle='rgba(210,190,140,.55)';cx.fillRect(mx-3,my-2,2,2);cx.fillRect(mx+1,my+2,3,2)}
   // aurore
   for(let x=0;x<W;x+=2){const yb=H*.2+Math.sin(x*.05+t*.35)*H*.03+Math.sin(x*.015-t*.2)*H*.025,len=H*.06+Math.sin(x*.07+t*.6)*H*.02;
