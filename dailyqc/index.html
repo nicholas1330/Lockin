@@ -286,7 +286,7 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
   <p>Sept questions sur le Québec. T'as 25 secondes et une seule réponse par question. Les réponses que tout le monde donne rapportent peu. Les réponses niches font avancer ta motoneige loin en titi.</p>
   <div class="tt" id="tierTable"></div>
   <ul>
-    <li>Dès la ronde #2, deux des sept questions sont des estimations : un nombre ou une année. Plus t'es proche de la vraie valeur, plus tu fais de km.</li>
+    <li>Dès la ronde #2, deux des sept questions sont des estimations : un nombre ou une année. Plus t'es proche de la vraie valeur, plus tu fais de km, et même loin tu gagnes au moins 10 km.</li>
     <li>Si ta réponse n'est pas reconnue, corrige l'orthographe ou essaie autre chose avant la fin du temps.</li>
     <li>Une ronde par jour, la même pour tout le monde. Le classement de la semaine additionne tes rondes du lundi au dimanche.</li>
     <li>« Bon OK » : la réponse « niche » à laquelle tout le monde pense.</li>
@@ -388,8 +388,8 @@ const dailySet=n=>{
   return o};
 /* score d'une estimation : écart → palier */
 function estTier(e,g){
-  if(e.t==='y'){const d=Math.abs(g-e.v);return d===0?6:d<=1?5:d<=3?4:d<=7?3:d<=15?2:d<=30?1:0}
-  const d=Math.abs(g-e.v)/Math.abs(e.v);return d<=.005?6:d<=.02?5:d<=.05?4:d<=.15?3:d<=.4?2:d<=1?1:0}
+  if(e.t==='y'){const d=Math.abs(g-e.v);return d===0?6:d<=1?5:d<=3?4:d<=7?3:d<=15?2:1}
+  const d=Math.abs(g-e.v)/Math.abs(e.v);return d<=.005?6:d<=.02?5:d<=.05?4:d<=.15?3:d<=.4?2:1}
 function parseNum(raw){let x=raw.replace(/[\s\u00a0\u202f']/g,'').replace(',','.').replace(/[^0-9.\-]/g,'');if(!/^-?\d*\.?\d+$/.test(x))return null;return parseFloat(x)}
 const fmtN=(e,v)=>e.t==='y'?String(v):v.toLocaleString('fr-CA')+(e.u?'\u00a0'+e.u:'');
 const practiceSet=()=>shuffle([...PROMPTS.keys()].filter(i=>PROMPTS[i].hard<2),rng(Date.now())).slice(0,7);
