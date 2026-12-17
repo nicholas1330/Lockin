@@ -171,7 +171,7 @@ input#ans{font-size:20px;min-height:56px}
 .sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:0}
 .sug button{font:600 16px Outfit,sans-serif;padding:8px 13px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#eaf2ff;cursor:pointer;animation:chipin .22s both;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
 .sug button:hover,.sug button:focus-visible{background:rgba(255,255,255,.18)}
-.sug button.dym{border-color:#ffd23f;color:#ffe9a0}
+.sug button.dym{border-color:rgba(255,255,255,.22);color:#eaf2ff}
 .sug .lbl{align-self:center;font:600 14px Outfit,sans-serif;color:var(--dim)}
 @keyframes chipin{from{opacity:0;transform:translateY(6px)}}
 section.on{animation:scr .42s cubic-bezier(.2,.85,.25,1)}
@@ -252,6 +252,7 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
 .qpanel{transform:rotate(-.35deg);background-image:radial-gradient(circle at 80% 64%,transparent 0 21px,rgba(120,70,18,.26) 22px 25px,transparent 27px),radial-gradient(circle at 12% 78%,rgba(110,60,15,.22),transparent 32px),linear-gradient(90deg,transparent 49.6%,rgba(90,50,10,.24) 50%,rgba(255,245,215,.35) 50.5%,transparent 51.2%),linear-gradient(0deg,transparent 60%,rgba(90,50,10,.0)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .38 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 18% 8%,rgba(255,250,225,.4),transparent 55%),radial-gradient(ellipse at 92% 95%,rgba(95,50,10,.55),transparent 58%),linear-gradient(180deg,#e6cf98,#d2b27a 55%,#b98f55);box-shadow:inset 0 0 34px rgba(95,48,8,.75),inset 0 0 0 1px rgba(80,42,8,.65),0 12px 26px rgba(0,0,0,.5)}
 .qpanel .q{color:#1f1103}
 #play.flying .qpanel{transform:rotate(-.35deg) scale(.97)}
+.mbtn{font:400 10px var(--px);letter-spacing:.14em;color:var(--dim);background:rgba(5,12,36,.55);border:1px solid rgba(255,255,255,.2);padding:4px 10px;cursor:pointer;text-transform:uppercase}.mbtn:hover{color:#fff;border-color:rgba(255,255,255,.5)}
 @media(min-width:760px){.qpanel{margin-top:40px}.dock{background:rgba(3,8,26,.9);bottom:14px;padding:14px;border:2px solid rgba(255,255,255,.14)}}
 ::selection{background:rgba(255,210,63,.35);color:#fff}input{caret-color:#ffd23f}#hTot,#hNo,.yd,#eScore,.pt,.stats b,#stats b{font-variant-numeric:tabular-nums}.sug button{min-height:40px}.q{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -286,7 +287,7 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
 <section id="play">
   <div class="hud2">
     <div class="pnl glass"><small>ALTITUDE</small><div><b id="hTot">0</b><i>m</i></div></div>
-    <div class="mid"><div class="tiles" id="tiles"></div><small>QUESTION <b id="hNo">1</b> SUR 7 <span id="hMode"></span></small></div>
+    <div class="mid"><div class="tiles" id="tiles"></div><small>QUESTION <b id="hNo">1</b> SUR 7 <span id="hMode"></span></small><button type="button" class="mbtn" id="bMenu">↩ Menu</button></div>
     <div class="pnl sc glass"><small>DERNIER GAIN</small><div><b id="hGain">0</b><i>m</i></div></div>
   </div>
   <div class="stage qpanel" id="qpanel"><div class="seal" id="seal">1</div><h2 class="q" id="q"></h2>
@@ -321,6 +322,7 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
     <button class="btn" id="bShare">Partager</button>
     <button class="btn alt" id="bSeeBoard">Classement</button>
     <button class="btn alt" id="bAgain">Pratique</button>
+    <button class="btn alt" id="bMenuEnd">Retour au menu</button>
   </div>
   <div class="card">
     <div class="h"><span>Tes réponses</span><small>en rose : le Kirk a find</small></div>
@@ -393,7 +395,7 @@ const T=[
 const HEX=['#7c86a3','#3ddc84','#4aa3ff','#ff5a5a','#b98cff','#8a45ff','#ffd23f'];
 
 /* ---------- PARSE ---------- */
-const PROMPTS=(window.DQ_PROMPTS||[]).map(o=>({q:o.q,hard:o.h||0,people:!!o.p,sw:(o.sw||'').split(/\s+/).filter(Boolean),
+const PROMPTS=(window.DQ_PROMPTS||[]).map(o=>({q:o.q,x:!!o.x,hard:o.h||0,people:!!o.p,sw:(o.sw||'').split(/\s+/).filter(Boolean),
   ans:o.a.split(';').map(s=>s.trim()).filter(s=>/^\d\s+\S/.test(s)&&!/\?\s*$/.test(s)).map(s=>{const names=s.slice(2).split('/').map(x=>x.trim()).filter(Boolean);return{t:+s[0],name:names[0],names}})}));
 
 /* ---------- MATCH ---------- */
@@ -444,7 +446,9 @@ function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.flo
 /* ordre figé : questions accessibles d'abord, puis un peu plus pointues, puis les très régionales (jamais avant le jour 30) */
 const BYQ=new Map(PROMPTS.map((p,i)=>[p.q,i]));
 const ORDER=(()=>{const seen=new Set(),o=[];for(const q of (window.DQ_SCHEDULE||[])){const i=BYQ.get(q);if(i!=null&&!seen.has(i)){seen.add(i);o.push(i)}}
-  for(const h of [0,1,2])for(let i=0;i<PROMPTS.length;i++)if(!seen.has(i)&&PROMPTS[i].hard===h){seen.add(i);o.push(i)}return o})();
+  for(const h of [0,1,2])for(let i=0;i<PROMPTS.length;i++)if(!seen.has(i)&&!PROMPTS[i].x&&PROMPTS[i].hard===h){seen.add(i);o.push(i)}return o})();
+/* ronde #1 = les 7 premières du calendrier (déjà jouées, même si retirées depuis) ; ensuite seulement les questions « vivantes » (catégories fermées, listes complètes) */
+const LIVE=ORDER.slice(7).filter(i=>!PROMPTS[i].x);
 /* estimations : chiffres et années. Dès la ronde #2 : 5 questions + 2 estimations (rangs 3 et 6). Codes négatifs = estimations. */
 const EST=(window.DQ_EST||[]).map(e=>({...e,est:1,pts:[]}));
 const CODE=new Map([...PROMPTS.map((p,i)=>[p.q,i]),...EST.map((e,i)=>[e.q,-(i+1)])]);
@@ -453,7 +457,7 @@ const dailySet=n=>{
   if(n<=1||!EST.length)return Array.from({length:7},(_,i)=>ORDER[((n-1)*7+i)%ORDER.length]);
   const o=[],k=n-2;for(let i=0;i<7;i++){
     if(i===2||i===5){const j=(k*2+(i===5?1:0))%EST.length;o.push(-(j+1))}
-    else{const r=i<2?i:(i<5?i-1:i-2);o.push(ORDER[(7+k*5+r)%ORDER.length])}}
+    else{const r=i<2?i:(i<5?i-1:i-2);o.push(LIVE[(k*5+r)%LIVE.length])}}
   return o};
 /* score d'une estimation : écart → palier */
 function estTier(e,g){
@@ -461,7 +465,7 @@ function estTier(e,g){
   const d=Math.abs(g-e.v)/Math.abs(e.v);return d<=.005?6:d<=.02?5:d<=.05?4:d<=.15?3:d<=.4?2:1}
 function parseNum(raw){let x=raw.replace(/[\s\u00a0\u202f']/g,'').replace(',','.').replace(/[^0-9.\-]/g,'');if(!/^-?\d*\.?\d+$/.test(x))return null;return parseFloat(x)}
 const fmtN=(e,v)=>e.t==='y'?String(v):v.toLocaleString('fr-CA')+(e.u?'\u00a0'+e.u:'');
-const practiceSet=()=>shuffle([...PROMPTS.keys()].filter(i=>PROMPTS[i].hard<2),rng(Date.now())).slice(0,7);
+const practiceSet=()=>shuffle([...PROMPTS.keys()].filter(i=>PROMPTS[i].hard<2&&!PROMPTS[i].x),rng(Date.now())).slice(0,7);
 
 /* ---------- LOCAL ---------- */
 const LS={get(k,d){try{const v=localStorage.getItem('dailyqc:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('dailyqc:'+k,JSON.stringify(v))}catch(e){}}};
@@ -533,26 +537,32 @@ $('bPlay').onclick=()=>{
 };
 const practice=()=>{S={mode:'practice',set:practiceSet(),i:0,res:[]};startQ()};
 $('bPractice').onclick=practice;$('bAgain').onclick=practice;
-$('logo').onclick=()=>{clearInterval(timerId);clearTimeout(advanceId);home()};
+const toMenu=()=>{clearInterval(timerId);clearTimeout(advanceId);home()};
+$('logo').onclick=toMenu;$('bMenuEnd').onclick=toMenu;
+$('bMenu').onclick=()=>{
+  if(S&&S.mode==='daily'&&!S.done&&!$('play').classList.contains('answered')&&!$('ans').disabled){
+    if(!confirm("Quitter la ronde? La question en cours comptera pour 0 m. Tu pourras continuer avec les suivantes."))return;
+    S.res.push({t:0,ans:''});S.i++;if(S.i>=7)S.done=true;saveS()}
+  toMenu()};
 
 
 /* ---------- AIDE À LA SAISIE ---------- */
 function suggest(pr,raw){
-  const k=norm(raw,pr.sw);if(k.length<2)return{ac:[],dym:null};
+  const k=norm(raw,pr.sw);if(k.length<4)return{ac:[],dym:null};
   const idx=pr._i||(pr._i=buildIndex(pr)),ac=[],seen=new Set();
   const exact=idx.has(k);
   // complétion : seulement les réponses courantes (tiers 1 à 3), jamais les rares
-  for(const e of pr.ans){if(e.t>3||seen.has(e))continue;
-    if(e.names.some(n=>{const nk=norm(n,pr.sw);if(nk.startsWith(k))return true;return k.length>=3&&n.split(/[\s'’\-–]+/).some(w=>{const wk=norm(w,pr.sw);return wk.length>=3&&wk.startsWith(k.replace(/s$/,''))})})){seen.add(e);ac.push(e)}}
+  for(const e of pr.ans){if(e.t>2||seen.has(e))continue;
+    if(e.names.some(n=>{const nk=norm(n,pr.sw);if(nk.startsWith(k))return true;return k.length>=5&&n.split(/[\s'’\-–]+/).some(w=>{const wk=norm(w,pr.sw);return wk.length>=5&&wk.startsWith(k.replace(/s$/,''))})})){seen.add(e);ac.push(e)}}
   ac.sort((a,b)=>a.t-b.t);
   let dym=null;
-  if(!exact&&!match(pr,raw)&&k.length>=3){let bd=9,best=null,tie=false;
+  if(!exact&&!match(pr,raw)&&k.length>=5){let bd=9,best=null,tie=false;
     for(const[key,e]of idx){if(key.length<3)continue;
       let d=lev(k,key);
       if(key.startsWith(k)&&k.length>=Math.ceil(key.length*.7))d=Math.min(d,1);   // presque tout tapé
       if(d<bd){bd=d;best=e;tie=false}else if(d===bd&&best!==e)tie=true}
-    const tol=k.length>=7?2:1;if(best&&!tie&&bd<=tol&&!seen.has(best))dym=best}
-  return{ac:ac.slice(0,4),dym};
+    const tol=k.length>=9?2:1;if(best&&!tie&&bd<=tol&&!seen.has(best))dym=best}
+  return{ac:ac.slice(0,2),dym};
 }
 function renderSug(){
   const el=$('sug');if(!S||$('ans').disabled){el.innerHTML='';return}
