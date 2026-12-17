@@ -617,4 +617,4 @@ window.DQ_EST=[
 ];
 
 /* Juge IA (voir judge/README.md). url vide = désactivé : seules les questions fermées sortent. from = numéro de ronde à partir duquel les questions ouvertes sortent. */
-window.DQ_JUDGE={url:"",from:9999};
+window.DQ_JUDGE={url:"https://black-truth-f7c9.nicholasgirard.workers.dev",from:3};
