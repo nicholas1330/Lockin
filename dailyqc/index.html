@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#eef3fb;--dim:#a9b4cf;--red:#ff5a4e;--blue:#3d7bff;--card:rgba(255,255,255,.045);--line:rgba(238,243,251,.12);
---t0:#7c86a3;--t1:#3ddc84;--t2:#4aa3ff;--t3:#ff5a5a;--t4:#b98cff;--t5:#8a45ff;--t6:#ffd23f}
+--t0:#7c86a3;--t1:#3ddc84;--t2:#4aa3ff;--t3:#ff5a5a;--t4:#ff9f1c;--t5:#8a45ff;--t6:#ffd23f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:#0d1430;color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -390,10 +390,10 @@ const T=[
  {n:'Câlisse, tu fais dur',p:10,c:'var(--t1)',e:'🟩',d:'La réponse que tout le monde dit'},
  {n:'Bon OK',p:15,c:'var(--t2)',e:'🟦',d:'Le « niche » auquel tout le monde pense'},
  {n:'Y’a de quoi dans ce cerveau-là',p:30,c:'var(--t3)',e:'🟥',d:'Solide, avec la gang'},
- {n:'T’es creux de savoir ça',p:60,c:'var(--t4)',e:'🟪',d:'Moins commun, mais connu'},
+ {n:'T’es creux de savoir ça',p:60,c:'var(--t4)',e:'🟧',d:'Moins commun, mais connu'},
  {n:'Deep cut',p:85,c:'var(--t5)',e:'🟣',d:'Une vraie trouvaille'},
  {n:'Le Kirk a f‌ind',p:100,c:'var(--t6)',e:'🟨',d:'La perle cachée de la question'}];
-const HEX=['#7c86a3','#3ddc84','#4aa3ff','#ff5a5a','#b98cff','#8a45ff','#ffd23f'];
+const HEX=['#7c86a3','#3ddc84','#4aa3ff','#ff5a5a','#ff9f1c','#8a45ff','#ffd23f'];
 
 /* ---------- PARSE ---------- */
 const PROMPTS=(window.DQ_PROMPTS||[]).map(o=>({q:o.q,x:!!o.x,open:!!o.o,hard:o.h||0,people:!!o.p,sw:(o.sw||'').split(/\s+/).filter(Boolean),
