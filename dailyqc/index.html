@@ -607,6 +607,17 @@ function tick(){
   const s=Math.ceil(left/1000);if(s<=5&&s<lastTick){lastTick=s;if(s>0)sfx.tick()}
   if(left<=0)finish(null);
 }
+/* réponse qui existe dans UNE AUTRE question (ex. « Radisson » = station, pas ligne) : message clair au lieu de « connais pas » */
+function catNote(cur,raw){
+  try{let best=null;
+    for(const pr of PROMPTS){if(pr===cur||pr.x)continue;
+      const k=norm(raw,pr.sw);if(!k)continue;const idx=pr._i||(pr._i=buildIndex(pr));
+      const exact=idx.has(k);const e=exact?idx.get(k):match(pr,raw);
+      if(!e||e.name.length<4)continue;
+      const sc=(exact?0:1000)+pr.ans.length;if(!best||sc<best.sc)best={sc,e,pr}}
+    if(!best)return null;
+    const lab=best.pr.q.replace(/^Nomme\s+/i,'').replace(/\s*\(.*$/,'');
+    return `<b>${esc(best.e.name)}</b> existe, mais c'est ${esc(lab.charAt(0).toLowerCase()+lab.slice(1))}, pas ce qu'on cherche ici.`}catch(e){return null}}
 $('f').addEventListener('submit',e=>{
   e.preventDefault();if($('ans').disabled)return;
   const raw=$('ans').value.trim();if(!raw)return;
@@ -615,8 +626,7 @@ $('f').addEventListener('submit',e=>{
     return finish({name:fmtN(cur,g),t:estTier(cur,g),g})}
   const m=match(cur,raw);
   if(!m&&cur.open&&JUDGE_ON)return askJudge(cur,raw);
-  if(!m){$('fb').innerHTML=`« ${esc(raw)} » : connais pas. Vérifie l'orthographe ou essaie autre chose. <button type="button" class="contest" id="bCon">Je conteste!</button>`;$('fb').className='fb';void $('fb').offsetWidth;$('fb').className='fb bad';sfx.bad();$('ans').classList.remove('err');void $('ans').offsetWidth;$('ans').classList.add('err');renderSug();
-    const q=cur.q;$('bCon').onclick=()=>{api.dispute({name:LS.get('name','?'),day:fmt(today()),q,ans:raw.slice(0,60)}).catch(()=>{});$('bCon').disabled=true;$('bCon').textContent='Noté!';toast('Contestation envoyée. On va vérifier!');$('ans').focus({preventScroll:true})};return}
+  if(!m){refuse(cur,raw,catNote(cur,raw));return}
   finish(m);
 });
 /* ---------- JUGE IA : réponse hors liste d'une question OUVERTE ---------- */
