@@ -2,9 +2,12 @@ name = "dailyqc-judge"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
+[ai]
+binding = "AI"
+
 [[kv_namespaces]]
 binding = "CACHE"
 id = "REMPLACER_PAR_L_ID_DU_KV"
 
 [vars]
-MAX_DAILY = "400"
+MAX_DAILY = "300"
