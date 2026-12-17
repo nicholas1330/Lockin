@@ -634,7 +634,7 @@ async function askJudge(cur,raw){
   clearTimeout(to);
   if(!res||res.ok===false){resume();refuse(cur,raw,"le juge est indisponible. Essaie autre chose ou conteste.");return}
   if(!res.valid){resume();refuse(cur,raw,res.why?esc(res.why):undefined);return}
-  finish({name:String(res.name||raw).slice(0,60),t:Math.min(6,Math.max(1,res.tier|0||1)),why:res.why?String(res.why).slice(0,120):'',judged:1});
+  finish({name:String(res.name||raw).slice(0,60),t:Math.min(5,Math.max(1,res.tier|0||1)),why:res.why?String(res.why).slice(0,120):'',judged:1});
 }
 function finish(m){
   clearInterval(timerId);$('ans').disabled=true;$('bGo').disabled=true;$('fb').textContent='';
