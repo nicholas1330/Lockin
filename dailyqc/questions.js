@@ -246,6 +246,7 @@ window.DQ_EST=[
 "q": "Quelle est la hauteur de la tour du Stade olympique, en mètres?",
 "t": "n",
 "v": 165,
+"w": 1.5,
 "u": "m",
 "f": "Une tour inclinée de 165 m. On l'appelle le Big O… ou le Big Owe.",
 "s": "Wikipédia, Stade olympique de Montréal"
@@ -262,6 +263,7 @@ window.DQ_EST=[
 "q": "Quelle est l'altitude du mont Royal, en mètres?",
 "t": "n",
 "v": 233,
+"w": 1.5,
 "u": "m",
 "f": "La croix au sommet mesure 31,4 m et a été érigée en 1924.",
 "s": "Wikipédia, Mont Royal"
@@ -278,6 +280,7 @@ window.DQ_EST=[
 "q": "Quelle est la hauteur de la chute Montmorency, en mètres?",
 "t": "n",
 "v": 83,
+"w": 1.5,
 "u": "m",
 "f": "Elle est 30 m plus haute que les chutes du Niagara.",
 "s": "Wikipédia, Chute Montmorency"
@@ -294,6 +297,7 @@ window.DQ_EST=[
 "q": "Quelle est la longueur du rocher Percé, en mètres?",
 "t": "n",
 "v": 433,
+"w": 1.5,
 "u": "m",
 "f": "Il mesure aussi 88 m de haut et plus de 400 millions d'années. On peut le rejoindre à pied à marée basse.",
 "s": "Wikipédia, Rocher Percé"
@@ -310,6 +314,7 @@ window.DQ_EST=[
 "q": "Quelle est la hauteur du rocher Percé, en mètres?",
 "t": "n",
 "v": 88,
+"w": 1.5,
 "u": "m",
 "f": "Une des deux arches s'est effondrée en 1845.",
 "s": "Wikipédia, Rocher Percé"
@@ -326,6 +331,7 @@ window.DQ_EST=[
 "q": "Combien de millions de visiteurs l'Expo 67 a-t-elle attirés?",
 "t": "n",
 "v": 55,
+"w": 1.5,
 "u": "millions",
 "f": "54 991 806 entrées en 185 jours, avec un record de 569 500 visiteurs le troisième jour.",
 "s": "Wikipédia, Expo 67"
@@ -342,6 +348,7 @@ window.DQ_EST=[
 "q": "Quelle est la superficie du Québec, en milliers de km²?",
 "t": "n",
 "v": 1542,
+"w": 1.5,
 "u": "milliers de km²",
 "f": "1 542 057 km², soit près de trois fois la France.",
 "s": "Wikipédia, Québec"
@@ -374,6 +381,7 @@ window.DQ_EST=[
 "q": "Quelle est la longueur du Saint-Laurent, en km?",
 "t": "n",
 "v": 3058,
+"w": 1.5,
 "u": "km",
 "f": "3 058 km des sources jusqu'à l'embouchure. C'est le deuxième plus gros débit d'Amérique du Nord.",
 "s": "Wikipédia, Fleuve Saint-Laurent"
@@ -406,6 +414,7 @@ window.DQ_EST=[
 "q": "À quelle profondeur est le quai de la station Charlevoix, en mètres?",
 "t": "n",
 "v": 29.6,
+"w": 2,
 "u": "m",
 "f": "C'est la station la plus profonde du métro de Montréal.",
 "s": "Wikipédia, Métro de Montréal"
@@ -422,6 +431,7 @@ window.DQ_EST=[
 "q": "Quelle est l'altitude du mont d'Iberville, le plus haut sommet du Québec, en mètres?",
 "t": "n",
 "v": 1652,
+"w": 1.5,
 "u": "m",
 "f": "Il est à la frontière du Labrador et s'appelle aussi mont Caubvick.",
 "s": "Wikipédia, Québec"
@@ -438,6 +448,7 @@ window.DQ_EST=[
 "q": "Combien de travailleurs sont morts dans l'effondrement du pont de Québec en 1907?",
 "t": "n",
 "v": 75,
+"w": 1.5,
 "u": "morts",
 "f": "Une deuxième chute en 1916 a fait 13 morts de plus, pour un total de 88.",
 "s": "Wikipédia, Pont de Québec"
@@ -470,6 +481,7 @@ window.DQ_EST=[
 "q": "Quelle est la hauteur du Château Frontenac, en mètres?",
 "t": "n",
 "v": 80,
+"w": 1.5,
 "u": "m",
 "f": "18 étages, 610 chambres. Il est ouvert depuis 1893.",
 "s": "Wikipédia, Château Frontenac"
@@ -486,6 +498,7 @@ window.DQ_EST=[
 "q": "Quelle est la longueur du pont de Québec, en mètres?",
 "t": "n",
 "v": 987,
+"w": 1.5,
 "u": "m",
 "f": "Sa travée centrale de 549 m est la plus longue au monde pour un pont cantilever.",
 "s": "Wikipédia, Pont de Québec"
@@ -502,6 +515,7 @@ window.DQ_EST=[
 "q": "Combien de personnes ont été arrêtées en vertu de la Loi sur les mesures de guerre pendant la crise d'Octobre?",
 "t": "n",
 "v": 497,
+"w": 2,
 "u": "personnes",
 "f": "La loi a été invoquée le 16 octobre 1970.",
 "s": "Wikipédia, Crise d'octobre"
@@ -518,6 +532,7 @@ window.DQ_EST=[
 "q": "Par combien de votes le NON l'a-t-il emporté au référendum de 1995?",
 "t": "n",
 "v": 54288,
+"w": 2,
 "u": "votes",
 "f": "50,58 % contre 49,42 %, avec une participation de 93,52 %.",
 "s": "Wikipédia, Référendum de 1995 au Québec"
@@ -534,6 +549,7 @@ window.DQ_EST=[
 "q": "Combien de spectateurs y avait-il au tout premier match des Expos à domicile, au parc Jarry en 1969?",
 "t": "n",
 "v": 29184,
+"w": 2,
 "u": "spectateurs",
 "f": "Victoire de 8 à 7 contre les Cardinals de Saint-Louis.",
 "s": "Wikipédia, Expos de Montréal"
@@ -550,6 +566,7 @@ window.DQ_EST=[
 "q": "Combien de spectateurs y avait-il au dernier match des Expos au Stade olympique, en 2004?",
 "t": "n",
 "v": 31395,
+"w": 2,
 "u": "spectateurs",
 "f": "Une défaite de 9 à 1 contre les Marlins, le 29 septembre 2004.",
 "s": "Wikipédia, Expos de Montréal"
@@ -610,9 +627,9 @@ window.DQ_EST=[
 "f": "Dans l'AMH, avant de se joindre à la LNH en 1979.",
 "s": "Wikipédia"
 },
- {q:"Quelle est la hauteur de la Place Ville Marie, en mètres?",t:"n",v:188,u:"m",f:"Un gratte-ciel cruciforme conçu par I. M. Pei et Henry N. Cobb, construit entre 1958 et 1962.",s:"Wikipédia, Place Ville Marie"},
+ {q:"Quelle est la hauteur de la Place Ville Marie, en mètres?",t:"n",v:188,w:1.5,u:"m",f:"Un gratte-ciel cruciforme conçu par I. M. Pei et Henry N. Cobb, construit entre 1958 et 1962.",s:"Wikipédia, Place Ville Marie"},
  {q:"En quelle année a eu lieu la première vraie édition du Festival international de jazz de Montréal?",t:"y",v:1980,u:"",f:"Une première édition était prévue en 1979, mais elle a avorté faute de fonds. Le festival est né à l'île Sainte-Hélène.",s:"Wikipédia, Festival international de jazz de Montréal"},
- {q:"Combien de livres pèse chaque bloc de glace du palais de Bonhomme au Carnaval de Québec?",t:"n",v:300,u:"livres",f:"Plus de 2 000 blocs de glace servent à bâtir le palais.",s:"Wikipédia, Carnaval de Québec"},
+ {q:"Combien de livres pèse chaque bloc de glace du palais de Bonhomme au Carnaval de Québec?",t:"n",v:300,w:2,u:"livres",f:"Plus de 2 000 blocs de glace servent à bâtir le palais.",s:"Wikipédia, Carnaval de Québec"},
  {q:"En quelle année a eu lieu le tout premier Carnaval de Québec?",t:"y",v:1955,u:"",f:"Bonhomme Carnaval est apparu en public le 9 janvier 1955.",s:"Wikipédia, Carnaval de Québec"}
 ];
 
