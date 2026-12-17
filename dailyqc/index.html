@@ -226,6 +226,32 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
 .ring.low .rf{stroke:var(--red)}.ring.low b{color:#ff9a90}
 .ring b{font:700 20px Outfit;color:var(--ink);font-variant-numeric:tabular-nums}
 #bGo{min-width:96px;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+
+.qpanel{position:relative;clip-path:none;border-radius:0;margin-top:30px;padding:16px 18px 12px;background:linear-gradient(180deg,rgba(12,28,70,.8),rgba(4,10,32,.84));border:2px solid rgba(143,227,255,.5);box-shadow:0 0 0 2px rgba(3,8,26,.75),0 0 26px rgba(80,150,255,.28),inset 0 0 0 4px rgba(3,8,26,.5),inset 0 0 30px rgba(80,150,255,.12);transition:opacity .4s,transform .4s}
+.qpanel::before{content:attr(data-tab);position:absolute;top:-13px;left:14px;padding:4px 10px 3px;background:#0b1a4b;border:2px solid rgba(143,227,255,.6);font:400 10px var(--px);letter-spacing:.2em;color:#8fe3ff}
+.qpanel::after{content:'';position:absolute;right:8px;top:8px;width:8px;height:8px;background:#ffd23f;box-shadow:-14px 0 0 -2px rgba(255,210,63,.45)}
+.qpanel .q{font-size:clamp(23px,6.4vw,34px);margin:6px 0 10px}
+.qpanel .fb{min-height:0;margin-top:4px}
+.qpanel .eb{margin-bottom:6px}
+#play.flying .qpanel{opacity:.22;transform:scale(.97)}
+#play.flying .dock{opacity:.55;transition:opacity .3s}
+.shot{padding:14px 12px}
+
+/* parchemin du voyageur */
+.qpanel{border:0;border-radius:7px 15px 9px 13px/13px 7px 15px 9px;margin-top:34px;padding:20px 24px 14px;color:#2d1a08;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 18% 8%,rgba(255,250,225,.55),transparent 55%),radial-gradient(ellipse at 92% 95%,rgba(115,65,18,.4),transparent 55%),linear-gradient(180deg,#edd9a6,#dcc088 55%,#c8a266);
+ box-shadow:inset 0 0 26px rgba(105,58,14,.6),inset 0 0 0 1px rgba(90,50,10,.55),0 12px 26px rgba(0,0,0,.5)}
+.qpanel::before{content:'';position:absolute;top:-10px;left:-9px;right:-9px;height:20px;border-radius:10px;background:radial-gradient(circle at 9px 50%,#4a2e0f 0 3px,transparent 4px),radial-gradient(circle at calc(100% - 9px) 50%,#4a2e0f 0 3px,transparent 4px),linear-gradient(180deg,#7a4d20 0,#d9b57a 28%,#f6e5b8 50%,#c9a064 74%,#6a421a 100%);box-shadow:0 4px 7px rgba(0,0,0,.45);padding:0;border:0;font:0;letter-spacing:0;color:transparent}
+.qpanel::after{content:'';position:absolute;bottom:-10px;left:-9px;right:-9px;top:auto;width:auto;height:20px;border-radius:10px;background:radial-gradient(circle at 9px 50%,#4a2e0f 0 3px,transparent 4px),radial-gradient(circle at calc(100% - 9px) 50%,#4a2e0f 0 3px,transparent 4px),linear-gradient(180deg,#7a4d20 0,#d9b57a 28%,#f6e5b8 50%,#c9a064 74%,#6a421a 100%);box-shadow:0 5px 8px rgba(0,0,0,.5)}
+.qpanel .q{color:#2a1707;text-shadow:0 1px 0 rgba(255,245,215,.55);margin:2px 0 10px;padding-right:26px}
+.qpanel .q .eb{color:#8c2a1a;margin-bottom:5px}.qpanel .q .eb i{color:#a8391f;font-style:normal}
+.qpanel .hint{color:#6a4620;font-size:10px;letter-spacing:.16em}
+.qpanel .fb{color:#5b3a18}.qpanel .fb.bad{color:#8a1c10}.qpanel .fb .contest{color:#8a1c10}
+.seal{position:absolute;right:12px;top:11px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:400 12px var(--px);color:#ffe9dc;background:radial-gradient(circle at 35% 30%,#ef5a43,#b32a1a 60%,#7a160c);box-shadow:0 2px 4px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,140,110,.25);z-index:2}
+#play.flying .qpanel{opacity:.2}
+.qpanel{transform:rotate(-.35deg);background-image:radial-gradient(circle at 80% 64%,transparent 0 21px,rgba(120,70,18,.26) 22px 25px,transparent 27px),radial-gradient(circle at 12% 78%,rgba(110,60,15,.22),transparent 32px),linear-gradient(90deg,transparent 49.6%,rgba(90,50,10,.24) 50%,rgba(255,245,215,.35) 50.5%,transparent 51.2%),linear-gradient(0deg,transparent 60%,rgba(90,50,10,.0)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .38 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 18% 8%,rgba(255,250,225,.4),transparent 55%),radial-gradient(ellipse at 92% 95%,rgba(95,50,10,.55),transparent 58%),linear-gradient(180deg,#e6cf98,#d2b27a 55%,#b98f55);box-shadow:inset 0 0 34px rgba(95,48,8,.75),inset 0 0 0 1px rgba(80,42,8,.65),0 12px 26px rgba(0,0,0,.5)}
+.qpanel .q{color:#1f1103}
+#play.flying .qpanel{transform:rotate(-.35deg) scale(.97)}
 @media(min-width:760px){.qpanel{margin-top:40px}.dock{background:rgba(3,8,26,.9);bottom:14px;padding:14px;border:2px solid rgba(255,255,255,.14)}}
 ::selection{background:rgba(255,210,63,.35);color:#fff}input{caret-color:#ffd23f}#hTot,#hNo,.yd,#eScore,.pt,.stats b,#stats b{font-variant-numeric:tabular-nums}.sug button{min-height:40px}.q{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -263,7 +289,7 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
     <div class="mid"><div class="tiles" id="tiles"></div><small>QUESTION <b id="hNo">1</b> SUR 7 <span id="hMode"></span></small></div>
     <div class="pnl sc glass"><small>DERNIER GAIN</small><div><b id="hGain">0</b><i>m</i></div></div>
   </div>
-  <div class="glass stage qpanel"><h2 class="q" id="q"></h2>
+  <div class="stage qpanel" id="qpanel"><div class="seal" id="seal">1</div><h2 class="q" id="q"></h2>
     <div class="hint">▲ plus c'est rare, plus tu montes ▲</div>
     <div class="fb" id="fb"></div></div>
   <div class="shot" id="shot"></div>
@@ -550,7 +576,7 @@ function setQ(txt,est){const el=$('q');if(est){el.innerHTML=`<span class="eb"><i
 function startQ(){
   clearTimeout(advanceId);
   const pr=item(S.set[S.i]);
-  $('hNo').textContent=S.i+1;$('hMode').textContent=S.mode==='daily'?'· #'+S.day:'· PRATIQUE';$('play').classList.remove('answered');if(S.i===0)$('hGain').textContent='0';
+  $('hNo').textContent=S.i+1;$('hMode').textContent=S.mode==='daily'?'· #'+S.day:'· PRATIQUE';$('play').classList.remove('answered','flying');$('qpanel').dataset.tab='QUESTION '+(S.i+1)+' / 7';$('seal').textContent=S.i+1;if(S.i===0)$('hGain').textContent='0';
   $('hTot').textContent=(total()*10).toLocaleString('fr-CA');setQ(pr.q,pr.est?pr:null);drawTiles();$('sug').innerHTML='';
   $('ans').value='';$('ans').disabled=false;$('ans').placeholder=pr.est?(pr.t==='y'?'Une année (ex. 1976)…':'Un nombre…'):'Une seule réponse…';$('ans').inputMode=pr.est?(pr.t==='y'?'numeric':'decimal'):'text';$('bGo').disabled=false;
   $('fb').textContent='';$('fb').className='fb';$('shot').className='shot';$('shot').innerHTML='';
@@ -581,7 +607,7 @@ function finish(m){
   clearInterval(timerId);$('ans').disabled=true;$('bGo').disabled=true;$('fb').textContent='';
   const prevTot=total(),t=m?m.t:0;S.res.push({t,ans:m?m.name:''});const cur=item(S.set[S.i]);S.i++;if(S.i>=7)S.done=true;saveS();drawTiles();$('sug').innerHTML='';{const ti=$('tiles').children[S.i-1];ti&&ti.classList.add('pop')}
   const tier=T[t];
-  if(m)sfx.go();else sfx.ob();scene.drive(t);
+  if(m)sfx.go();else sfx.ob();scene.drive(t);if(t>0)$('play').classList.add('flying');
   setTimeout(()=>{
     if(m)sfx.tier(t);
     $('shot').innerHTML=`<div class="tn ${t===6?'glow':''}" style="color:${tier.c}">${[...tier.n.toUpperCase()].map((c,i)=>c===' '?' ':`<span style="animation-delay:${i*24}ms">${c}</span>`).join('')}</div>
@@ -589,12 +615,12 @@ function finish(m){
       <div class="yd">+${tier.p*10} m</div>
       ${(()=>{if(cur.est)return'';const g=cur.ans.find(a=>a.t===6);return g&&t<6?`<div class="gemline">Le Kirk a find : <b>${esc(g.name)}</b></div>`:''})()}
       <button class="btn alt tap" id="bNext">${S.done?'Voir ma ronde':'Prochaine question'}</button>`;
-    $('shot').classList.add('on');$('play').classList.add('answered');$('hGain').textContent=(tier.p*10).toLocaleString('fr-CA');countUp($('hTot'),prevTot*10,total()*10,900,v=>v.toLocaleString('fr-CA'));countUp($('shot').querySelector('.yd'),0,tier.p*10,600,v=>'+'+v.toLocaleString('fr-CA')+' m');
+    $('shot').classList.add('on');$('play').classList.remove('flying');$('play').classList.add('answered');$('hGain').textContent=(tier.p*10).toLocaleString('fr-CA');$('hTot').textContent=(total()*10).toLocaleString('fr-CA');countUp($('shot').querySelector('.yd'),0,tier.p*10,600,v=>'+'+v.toLocaleString('fr-CA')+' m');
     {const h=$('hTot');h.classList.add('bump');setTimeout(()=>h.classList.remove('bump'),260)}
     if(t>=3)burst(tier.c,t===6?70:t*7,t===6);const st=document.querySelector('.stage');st.classList.remove('hit','miss');void st.offsetWidth;if(t===0)st.classList.add('miss');else if(t>=4)st.classList.add('hit');
     $('bNext').onclick=next;$('bNext').focus({preventScroll:true});
     
-  },m?1100:400);
+  },t>0?[0,1300,1700,2300,3000,3700,4600][t]+350:400);
 }
 function next(){clearTimeout(advanceId);if(S.done)end();else startQ()}
 
@@ -683,7 +709,7 @@ const MAXM=7000;
 const scene={x:0,from:0,target:0,t0:0,dur:1000,tier:0,sp:[],flash:0,inten:0,lastX:0,lastT:0,
   setTo(v){this.x=this.from=this.target=v;this.t0=0;this.tier=0;this.inten=0;this.lastX=v;this.lit(0)},
   reset(){this.setTo(0)},
-  drive(t){this.from=this.x;this.target=Math.min(1,(S?total():0)/700);this.tier=t;this.dur=1000+t*70;this.t0=performance.now();if(t>=4)this.flash=t===6?1:.5;this.lit(t)},
+  drive(t){this.from=this.x;this.target=Math.min(1,(S?total():0)/700);this.tier=t;this.dur=[600,1300,1700,2300,3000,3700,4600][t];this.t0=performance.now();if(t>=4)this.flash=t===6?1:.5;this.lit(t)},
   lit(t){[...$('mrow').children].forEach((el,i)=>{clearTimeout(el._t);if(i<t)el._t=setTimeout(()=>el.classList.add('on'),i*90);else el.classList.remove('on')});
    [...$('mlab').children].forEach((el,i)=>el.classList.toggle('on',i<t))}};
 let SX0=0,SX1=0,GY=0;
@@ -751,11 +777,15 @@ const sy=(alt,cam,par=1)=>CY-(alt-cam)*K*par;
 function goose(x,y,s,fl){cx.beginPath();cx.moveTo(x-s*2.2,y-s*(.6+fl));cx.quadraticCurveTo(x-s,y+s*.1,x,y);cx.quadraticCurveTo(x+s,y+s*.1,x+s*2.2,y-s*(.6+fl));cx.stroke()}
 function draw(now){
   const t=now/1000,dt=Math.min(.05,scene.lastT?(now-scene.lastT)/1000:.016);scene.lastT=now;
-  if(scene.t0){const k=Math.min(1,(now-scene.t0)/scene.dur);scene.x=scene.from+(scene.target-scene.from)*(1-Math.pow(1-k,4));if(k>=1)scene.t0=0}
+  if(scene.t0){const k=Math.max(0,Math.min(1,(now-scene.t0)/scene.dur));scene.x=scene.from+(scene.target-scene.from)*((1-Math.cos(Math.PI*k))/2);if(k>=1)scene.t0=0}
   const spd=Math.abs(scene.x-scene.lastX)*MAXM/Math.max(dt,.001);scene.lastX=scene.x;
-  scene.inten=lerp(scene.inten,Math.min(1,spd/2200),.35);const I=scene.inten<.04?0:scene.inten;
-  CYv=CYv?lerp(CYv,$('home').classList.contains('on')?H*.8:H*.66,.08):H*.8;CY=CYv;
+  {const kk=scene.t0?Math.max(0,Math.min(1,(now-scene.t0)/scene.dur)):1,tI=[0,.22,.38,.58,.78,.92,1][scene.tier]||0;scene.inten=lerp(scene.inten,scene.t0?tI*Math.pow(Math.max(0,Math.sin(kk*Math.PI)),.7):0,.3)}const I=scene.inten<.04?0:scene.inten;
+  {const S0=Math.max(3,Math.round(3.3*U));let tgt=H*.66;
+    if($('home').classList.contains('on'))tgt=H*.8;
+    else if($('play').classList.contains('on')){const r=$('qpanel').getBoundingClientRect();const pb=($('play').classList.contains('answered')?$('shot'):$('qpanel')).getBoundingClientRect().bottom;tgt=Math.min(H-120-22*S0,Math.max(H*.66,pb+14+14*S0))}
+    CYv=CYv?lerp(CYv,tgt,.1):tgt;CY=CYv}
   const cam=scene.x*MAXM,hi=scene.tier===6;
+  if(scene.t0||scene.live){$('hTot').textContent=Math.round(cam).toLocaleString('fr-CA');scene.live=!!scene.t0}
   cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
   cx.save();if(I>.3)cx.translate((Math.random()-.5)*I*3,(Math.random()-.5)*I*3);
   // ciel
