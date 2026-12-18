@@ -259,6 +259,13 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
 @media(min-width:760px){.qpanel{margin-top:40px}.dock{background:rgba(3,8,26,.9);bottom:14px;padding:14px;border:2px solid rgba(255,255,255,.14)}}
 ::selection{background:rgba(255,210,63,.35);color:#fff}input{caret-color:#ffd23f}#hTot,#hNo,.yd,#eScore,.pt,.stats b,#stats b{font-variant-numeric:tabular-nums}.sug button{min-height:40px}.q{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* CHIFFRES LISIBLES (Nic, 18 déc.) : tout ce qui est un nombre = Outfit gras, chiffres de même largeur ; la police pixel reste pour les mots */
+.hud b,.stats b,.score .n,.lb .rk,.lb .pts,.hl .no,.hl .pt,.chip .n,.shot .yd,.tt .n,.mlab,.champ b{font-family:Outfit,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.lb .rk{font-weight:800}
+.mid small,.mid small b,.seal,.pnl small b{font-family:Outfit,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.mid small{font-size:10px;letter-spacing:.14em;font-weight:600}
+.eb i,.eb{font-family:Outfit,sans-serif;font-weight:700;letter-spacing:.14em}
+#roundName,#endTitle,.dayno{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
