@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icon512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;600;700&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#eef3fb;--dim:#a9b4cf;--red:#ff5a4e;--blue:#3d7bff;--card:rgba(255,255,255,.045);--line:rgba(238,243,251,.12);
 --t0:#7c86a3;--t1:#3ddc84;--t2:#4aa3ff;--t3:#ff9f1c;--t4:#ff5a5a;--t5:#8a45ff;--t6:#ffd23f}
@@ -136,7 +136,7 @@ textarea{width:100%;min-height:120px;font:15px/1.4 ui-monospace,monospace;backgr
 .stage{margin-top:6px;padding:20px 16px 12px}
 
 *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0,"dlig" 0}
-.mlab,.hud b,.stats b,.score .n,.lb .rk,.lb .pts,.hl .no,.hl .pt,.chip .n,.shot .yd,.tt .n{font-family:Outfit,sans-serif}
+.mlab,.pnl b,#hTot,#hGain,.hud b,.stats b,.score .n,.lb .rk,.lb .pts,.hl .no,.hl .pt,.chip .n,.shot .yd,.tt .n{font-family:Outfit,sans-serif}
 .mlab{font-weight:700;font-size:13px}
 /* ===== pixel propre : coins en escalier, boutons carrés, titres en police pixel ===== */
 :root{--px:'Pixelify Sans','Outfit',monospace}
@@ -259,6 +259,17 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
 @media(min-width:760px){.qpanel{margin-top:40px}.dock{background:rgba(3,8,26,.9);bottom:14px;padding:14px;border:2px solid rgba(255,255,255,.14)}}
 ::selection{background:rgba(255,210,63,.35);color:#fff}input{caret-color:#ffd23f}#hTot,#hNo,.yd,#eScore,.pt,.stats b,#stats b{font-variant-numeric:tabular-nums}.sug button{min-height:40px}.q{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* CHIFFRES LISIBLES (Nic, 18 déc.) : chiffres en « Jersey 10 », une police pixel nette et épaisse (5/8/1/7 bien distincts) ; les mots gardent Pixelify */
+:root{--num:'Jersey 10','Pixelify Sans','Outfit',sans-serif}
+.hud b,.stats b,.score .n,.lb .rk,.lb .pts,.hl .no,.hl .pt,.chip .n,.shot .yd,.tt .n,.mlab,.champ b,.seal,.mid small,.mid small b,.pnl small b,.eb i{font-family:var(--num);font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.lb .rk{font-size:30px;font-weight:400}.lb .pts{font-size:30px}.champ b{font-size:25px;color:#ffd35a}
+.hud b,.pnl b{font-size:44px;line-height:1}.stats b{font-size:36px}.score .n{font-size:104px;line-height:.85}
+.hl .no{font-size:28px}.hl .pt{font-size:24px}.shot .yd{font-size:26px}.mlab{font-size:18px}
+.chip .n,.tt .n{font-size:calc(1em*1.35)}
+.seal{font-size:19px}
+.mid small,.mid small b{font-size:15px;letter-spacing:.08em}
+.eb,.eb i{font-family:var(--num)!important;font-size:17px!important;letter-spacing:.1em}
+.eb i{font-style:normal}
 </style>
 </head>
 <body>
@@ -607,6 +618,17 @@ function tick(){
   const s=Math.ceil(left/1000);if(s<=5&&s<lastTick){lastTick=s;if(s>0)sfx.tick()}
   if(left<=0)finish(null);
 }
+/* réponse qui existe dans UNE AUTRE question (ex. « Radisson » = station, pas ligne) : message clair au lieu de « connais pas » */
+function catNote(cur,raw){
+  try{let best=null;
+    for(const pr of PROMPTS){if(pr===cur||pr.x)continue;
+      const k=norm(raw,pr.sw);if(!k)continue;const idx=pr._i||(pr._i=buildIndex(pr));
+      const exact=idx.has(k);const e=exact?idx.get(k):match(pr,raw);
+      if(!e||e.name.length<4)continue;
+      const sc=(exact?0:1000)+pr.ans.length;if(!best||sc<best.sc)best={sc,e,pr}}
+    if(!best)return null;
+    const lab=best.pr.q.replace(/^Nomme\s+/i,'').replace(/\s*\(.*$/,'');
+    return `<b>${esc(best.e.name)}</b> existe, mais c'est ${esc(lab.charAt(0).toLowerCase()+lab.slice(1))}, pas ce qu'on cherche ici.`}catch(e){return null}}
 $('f').addEventListener('submit',e=>{
   e.preventDefault();if($('ans').disabled)return;
   const raw=$('ans').value.trim();if(!raw)return;
@@ -615,8 +637,7 @@ $('f').addEventListener('submit',e=>{
     return finish({name:fmtN(cur,g),t:estTier(cur,g),g})}
   const m=match(cur,raw);
   if(!m&&cur.open&&JUDGE_ON)return askJudge(cur,raw);
-  if(!m){$('fb').innerHTML=`« ${esc(raw)} » : connais pas. Vérifie l'orthographe ou essaie autre chose. <button type="button" class="contest" id="bCon">Je conteste!</button>`;$('fb').className='fb';void $('fb').offsetWidth;$('fb').className='fb bad';sfx.bad();$('ans').classList.remove('err');void $('ans').offsetWidth;$('ans').classList.add('err');renderSug();
-    const q=cur.q;$('bCon').onclick=()=>{api.dispute({name:LS.get('name','?'),day:fmt(today()),q,ans:raw.slice(0,60)}).catch(()=>{});$('bCon').disabled=true;$('bCon').textContent='Noté!';toast('Contestation envoyée. On va vérifier!');$('ans').focus({preventScroll:true})};return}
+  if(!m){refuse(cur,raw,catNote(cur,raw));return}
   finish(m);
 });
 /* ---------- JUGE IA : réponse hors liste d'une question OUVERTE ---------- */
@@ -693,7 +714,7 @@ function drawRange(){
     g+=`<text x="2" y="${y+4}" fill="#a9b4cf" font-size="12" font-family="Outfit">Q${i+1}</text>`;
     g+=`<line x1="${L}" x2="${x}" y1="${y}" y2="${y}" stroke="${HEX[r.t]}" stroke-opacity=".55" stroke-width="3" stroke-dasharray="1 3"/>`;
     g+=`<rect x="${x-5}" y="${y-4}" width="10" height="7" rx="2" fill="${HEX[r.t]}"${r.t===6?' class="glow"':''}/>`;
-    if(v)g+=`<text x="${Math.min(x+9,R-26)}" y="${y+4}" fill="${HEX[r.t]}" font-size="11" font-family="Outfit">${v*10}</text>`}
+    if(v){const left=x+9>R-34;g+=`<text x="${left?x-9:x+9}" y="${y+5}" text-anchor="${left?'end':'start'}" fill="${HEX[r.t]}" font-size="16" font-family="'Jersey 10',Outfit">${v*10}</text>`}}
   svg.innerHTML=g;
 }
 new ResizeObserver(()=>{if(S&&$('end').classList.contains('on'))drawRange()}).observe($('end'));
