@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icon512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;600;700&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#eef3fb;--dim:#a9b4cf;--red:#ff5a4e;--blue:#3d7bff;--card:rgba(255,255,255,.045);--line:rgba(238,243,251,.12);
 --t0:#7c86a3;--t1:#3ddc84;--t2:#4aa3ff;--t3:#ff9f1c;--t4:#ff5a5a;--t5:#8a45ff;--t6:#ffd23f}
@@ -136,7 +136,7 @@ textarea{width:100%;min-height:120px;font:15px/1.4 ui-monospace,monospace;backgr
 .stage{margin-top:6px;padding:20px 16px 12px}
 
 *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0,"dlig" 0}
-.mlab,.hud b,.stats b,.score .n,.lb .rk,.lb .pts,.hl .no,.hl .pt,.chip .n,.shot .yd,.tt .n{font-family:Outfit,sans-serif}
+.mlab,.pnl b,#hTot,#hGain,.hud b,.stats b,.score .n,.lb .rk,.lb .pts,.hl .no,.hl .pt,.chip .n,.shot .yd,.tt .n{font-family:Outfit,sans-serif}
 .mlab{font-weight:700;font-size:13px}
 /* ===== pixel propre : coins en escalier, boutons carrés, titres en police pixel ===== */
 :root{--px:'Pixelify Sans','Outfit',monospace}
@@ -259,13 +259,17 @@ input.err{animation:miss .4s;border-color:#ff5a5a}
 @media(min-width:760px){.qpanel{margin-top:40px}.dock{background:rgba(3,8,26,.9);bottom:14px;padding:14px;border:2px solid rgba(255,255,255,.14)}}
 ::selection{background:rgba(255,210,63,.35);color:#fff}input{caret-color:#ffd23f}#hTot,#hNo,.yd,#eScore,.pt,.stats b,#stats b{font-variant-numeric:tabular-nums}.sug button{min-height:40px}.q{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* CHIFFRES LISIBLES (Nic, 18 déc.) : tout ce qui est un nombre = Outfit gras, chiffres de même largeur ; la police pixel reste pour les mots */
-.hud b,.stats b,.score .n,.lb .rk,.lb .pts,.hl .no,.hl .pt,.chip .n,.shot .yd,.tt .n,.mlab,.champ b{font-family:Outfit,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.01em}
-.lb .rk{font-weight:800}
-.mid small,.mid small b,.seal,.pnl small b{font-family:Outfit,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
-.mid small{font-size:10px;letter-spacing:.14em;font-weight:600}
-.eb i,.eb{font-family:Outfit,sans-serif;font-weight:700;letter-spacing:.14em}
-#roundName,#endTitle,.dayno{font-variant-numeric:tabular-nums}
+/* CHIFFRES LISIBLES (Nic, 18 déc.) : chiffres en « Jersey 10 », une police pixel nette et épaisse (5/8/1/7 bien distincts) ; les mots gardent Pixelify */
+:root{--num:'Jersey 10','Pixelify Sans','Outfit',sans-serif}
+.hud b,.stats b,.score .n,.lb .rk,.lb .pts,.hl .no,.hl .pt,.chip .n,.shot .yd,.tt .n,.mlab,.champ b,.seal,.mid small,.mid small b,.pnl small b,.eb i{font-family:var(--num);font-weight:400;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.lb .rk{font-size:30px;font-weight:400}.lb .pts{font-size:30px}.champ b{font-size:25px;color:#ffd35a}
+.hud b,.pnl b{font-size:44px;line-height:1}.stats b{font-size:36px}.score .n{font-size:104px;line-height:.85}
+.hl .no{font-size:28px}.hl .pt{font-size:24px}.shot .yd{font-size:26px}.mlab{font-size:18px}
+.chip .n,.tt .n{font-size:calc(1em*1.35)}
+.seal{font-size:19px}
+.mid small,.mid small b{font-size:15px;letter-spacing:.08em}
+.eb,.eb i{font-family:var(--num)!important;font-size:17px!important;letter-spacing:.1em}
+.eb i{font-style:normal}
 </style>
 </head>
 <body>
